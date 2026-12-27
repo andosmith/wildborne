@@ -26,6 +26,14 @@ body {
     #0a0a0f;
 }
 
+#forest {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 .glow {
   position: absolute;
   top: 35%;
@@ -73,10 +81,24 @@ body {
   margin: 2rem auto;
 }
 
-.tagline {
-  font-weight: 200;
-  font-size: clamp(0.9rem, 2vw, 1.2rem);
-  letter-spacing: 0.35em;
+.continue-btn {
+  display: inline-block;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 300;
+  font-size: clamp(0.85rem, 1.5vw, 1.1rem);
+  letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: rgba(200, 196, 183, 0.5);
+  text-decoration: none;
+  color: rgba(200, 184, 138, 0.7);
+  border: 1px solid rgba(200, 184, 138, 0.2);
+  padding: 0.8em 2.5em;
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+
+.continue-btn:hover {
+  color: rgba(200, 184, 138, 1);
+  border-color: rgba(200, 184, 138, 0.5);
+  background: rgba(200, 184, 138, 0.06);
+  box-shadow: 0 0 30px rgba(200, 184, 138, 0.08);
 }
