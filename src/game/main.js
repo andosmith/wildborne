@@ -36,6 +36,8 @@ function randInt(a, b) { return Math.floor(rand(a, b)); }
 function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
 function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 function lerp(a, b, t) { return a + (b - a) * t; }
+function hash(x, y) { let h = (x * 374761393 + y * 668265263) | 0; h = ((h ^ (h >> 13)) * 1274126177) | 0; return ((h ^ (h >> 16)) >>> 0); }
+function noiseAt(x, y) { const h = hash(x, y); return (h & 0xffff) / 65536; }
 
 // ============================================================
 // TILE THEMES
