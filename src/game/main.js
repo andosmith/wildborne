@@ -41,6 +41,9 @@ function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
 function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 function lerp(a, b, t) { return a + (b - a) * t; }
 function hash(x, y) { let h = (x * 374761393 + y * 668265263) | 0; h = ((h ^ (h >> 13)) * 1274126177) | 0; return ((h ^ (h >> 16)) >>> 0); }
+function terrainHeight(x, y) {
+  return 0.5 + 0.22 * Math.sin(x * 0.55 + y * 0.23) + 0.18 * Math.sin(y * 0.47 - x * 0.31 + 1.7) + 0.1 * Math.sin((x + y) * 0.9 + 4.1);
+}
 function noiseAt(x, y) { const h = hash(x, y); return (h & 0xffff) / 65536; }
 function hashf(x, y) { return (hash(x, y) & 0xffff) / 65536; }
 function hexRGB(hex) {
@@ -2260,8 +2263,9 @@ function updateCamera() {
   const targetY = G.player.y - canvas.height / 2;
   G.camera.x = lerp(G.camera.x, targetX, 0.1);
   G.camera.y = lerp(G.camera.y, targetY, 0.1);
-  G.camera.x = clamp(G.camera.x, 0, G.area.w * TILE - canvas.width);
-  G.camera.y = clamp(G.camera.y, 0, G.area.h * TILE - canvas.height);
+  const maxX = G.area.w * TILE - canvas.width, maxY = G.area.h * TILE - canvas.height;
+  G.camera.x = maxX < 0 ? maxX / 2 : clamp(G.camera.x, 0, maxX);
+  G.camera.y = maxY < 0 ? maxY / 2 : clamp(G.camera.y, 0, maxY);
 }
 
 // ============================================================
@@ -3368,6 +3372,39 @@ function renderDecorationsBelow() {
     const d = envDecorations[i];
     if (d.y < playerY) renderDecoration(d);
     else break;
+  }
+}
+
+function renderSecretWalls() {
+  for (const sw of G.secretWalls) {
+    if (sw.broken) continue;
+    const sx = sw.x * TILE - G.camera.x, sy = sw.y * TILE - G.camera.y;
+    if (sx < -TILE || sx > canvas.width || sy < -TILE || sy > canvas.height) continue;
+    const glint = 0.25 + Math.sin(G.time * 2 + sw.x) * 0.15;
+    ctx.strokeStyle = `rgba(255,205,90,${glint})`;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(sx + 9, sy + 7); ctx.lineTo(sx + 15, sy + 14); ctx.lineTo(sx + 12, sy + 20); ctx.lineTo(sx + 20, sy + 27);
+    ctx.moveTo(sx + 15, sy + 14); ctx.lineTo(sx + 23, sy + 11);
+    ctx.stroke();
+  }
+}
+
+function renderCoins() {
+  for (const c of G.coinPickups) {
+    if (c.life < 2 && Math.floor(c.life * 8) % 2 === 0) continue;
+    const sx = c.x - G.camera.x, sy = c.y - G.camera.y;
+    if (sx < -16 || sx > canvas.width + 16 || sy < -16 || sy > canvas.height + 16) continue;
+    const cy = sy - 4 + Math.sin(G.time * 3 + c.x * 0.1) * 2;
+    const spin = Math.max(0.2, Math.abs(Math.cos(G.time * 3 + c.x)));
+    ctx.fillStyle = 'rgba(0,0,0,0.3)';
+    ctx.beginPath(); ctx.ellipse(sx + 1, sy + 4, 4, 1.8, 0, 0, PI2); ctx.fill();
+    ctx.fillStyle = '#a87808';
+    ctx.beginPath(); ctx.ellipse(sx + 1, cy, 5 * spin, 5, 0, 0, PI2); ctx.fill();
+    ctx.fillStyle = '#ffd040';
+    ctx.beginPath(); ctx.ellipse(sx, cy, 5 * spin, 5, 0, 0, PI2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,220,0.7)';
+    ctx.beginPath(); ctx.ellipse(sx - 1.5 * spin, cy - 1.5, 1.5 * spin, 1.5, 0, 0, PI2); ctx.fill();
   }
 }
 
@@ -4623,40 +4660,19 @@ function renderTiles() {
       }
 
       // Terrain normal-map simulation with elevation
-      const vary = (n - 0.5) * 22;
-      const nLeft = noiseAt(x - 1, y), nRight = noiseAt(x + 1, y);
-      const nUp = noiseAt(x, y - 1), nDown = noiseAt(x, y + 1);
+      const vary = (n - 0.5) * 10;
+      const nLeft = terrainHeight(x - 1, y), nRight = terrainHeight(x + 1, y);
+      const nUp = terrainHeight(x, y - 1), nDown = terrainHeight(x, y + 1);
       const nDx = (nRight - nLeft) * 0.5;
       const nDy = (nDown - nUp) * 0.5;
-      const normalLight = clamp(0.5 + nDx * LIGHT_DIR_X * 28 + nDy * LIGHT_DIR_Y * 28, 0.15, 1.0) * globalLight;
-      const elevation = (n + noiseAt(x * 2, y * 2) * 0.5) * 0.67;
+      const normalLight = clamp(0.85 + nDx * LIGHT_DIR_X * 3 + nDy * LIGHT_DIR_Y * 3, 0.5, 1.2) * globalLight;
+      const elevation = terrainHeight(x, y);
       const elevBright = clamp(elevation * 18 - 4, -8, 12);
       const litR = clamp((baseR + vary + elevBright) * normalLight, 0, 255) | 0;
       const litG = clamp((baseG + vary + elevBright) * normalLight, 0, 255) | 0;
       const litB = clamp((baseB + vary + elevBright) * normalLight, 0, 255) | 0;
       ctx.fillStyle = `rgb(${litR},${litG},${litB})`;
       ctx.fillRect(sx, sy, TILE + 1, TILE + 1);
-      // Elevation highlight edge (pseudo-3D terrain ridge)
-      if (nDy < -0.08) {
-        const ridgeAlpha = clamp(-nDy * 2.5, 0, 0.18);
-        ctx.fillStyle = `rgba(255,255,230,${ridgeAlpha})`;
-        ctx.fillRect(sx, sy, TILE, 2);
-      }
-      if (nDy > 0.08) {
-        const valleyAlpha = clamp(nDy * 2, 0, 0.14);
-        ctx.fillStyle = `rgba(0,0,0,${valleyAlpha})`;
-        ctx.fillRect(sx, sy + TILE - 2, TILE, 2);
-      }
-      if (nDx < -0.08) {
-        const edgeAlpha = clamp(-nDx * 2, 0, 0.12);
-        ctx.fillStyle = `rgba(255,255,230,${edgeAlpha})`;
-        ctx.fillRect(sx, sy, 2, TILE);
-      }
-      if (nDx > 0.08) {
-        const edgeAlpha = clamp(nDx * 2, 0, 0.1);
-        ctx.fillStyle = `rgba(0,0,0,${edgeAlpha})`;
-        ctx.fillRect(sx + TILE - 2, sy, 2, TILE);
-      }
 
       // Micro-texture noise overlay (3 layers)
       for (let bn = 0; bn < 3; bn++) {
@@ -8117,7 +8133,7 @@ function renderPlayer() {
   const speedRatio = clamp(p.speed / 120, 0.5, 2.5);
   const time = G.time;
   const hpRatio = p.hp / p.maxHp;
-  const facing = p.dir;
+  const facing = { down: 0, up: 1, left: 2, right: 3 }[p.facing];
   const bodyTilt = moving ? Math.sin(time * 3) * 0.03 : 0;
   const PI2 = Math.PI * 2;
   const PI = Math.PI;
@@ -13671,7 +13687,7 @@ function renderShop() {
       ctx.strokeStyle = '#5a4a30'; ctx.lineWidth = 0.5;
       ctx.strokeRect(sx + 15, descY, shopW - 30, 45);
       ctx.fillStyle = '#c8b888'; ctx.font = '11px monospace'; ctx.textAlign = 'center';
-      const desc = selDef.description || `A fine ${selDef.type}.`;
+      const desc = selDef.desc;
       ctx.fillText(desc.length > 65 ? desc.substring(0, 64) + '...' : desc, sx + shopW / 2, descY + 20);
       ctx.fillStyle = '#8a7a5a'; ctx.font = '10px monospace';
       const owned2 = G.inventory.includes(selItem.id) || G.equipped === selItem.id;
@@ -13823,9 +13839,9 @@ function renderInventory() {
   ctx.beginPath(); ctx.moveTo(ix + invW / 2 - 80, iy + 42); ctx.lineTo(ix + invW / 2 + 80, iy + 42); ctx.stroke();
 
   // ===== INVENTORY GRID =====
-  const items = [G.equipped, ...G.inventory.filter(id => id !== G.equipped)];
+  const items = inventoryItems();
   const slotSize = 52, slotPad = 6;
-  const gridCols = Math.min(6, Math.floor((invW - 40) / (slotSize + slotPad)));
+  const gridCols = inventoryColumns();
   const gridX = ix + (invW - gridCols * (slotSize + slotPad)) / 2;
   const gridY = iy + 55;
 
@@ -13925,12 +13941,7 @@ function renderInventory() {
       ctx.fillStyle = '#e8d8a0'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'left';
       ctx.fillText(selDef.name || selId, ix + 30, detY + 16);
       ctx.fillStyle = '#a0a080'; ctx.font = '10px monospace';
-      const stats = [];
-      if (selDef.damage) stats.push(`ATK +${selDef.damage}`);
-      if (selDef.defense) stats.push(`DEF +${selDef.defense}`);
-      if (selDef.hp) stats.push(`HP +${selDef.hp}`);
-      if (selDef.speed) stats.push(`SPD +${selDef.speed}`);
-      ctx.fillText(stats.join('  |  '), ix + 30, detY + 32);
+      ctx.fillText(selDef.desc, ix + 30, detY + 32);
       const isEq = selId === G.equipped;
       ctx.fillStyle = '#8a7a5a'; ctx.textAlign = 'right';
       ctx.fillText(isEq ? 'Equipped' : '[E] Equip', ix + invW - 30, detY + 42);
@@ -14592,46 +14603,59 @@ function newGame() {
   loadArea('starting_glade', 15, 12);
 }
 
+function openShop(shopId) {
+  const ids = SHOP_INVENTORIES[shopId] || SHOP_INVENTORIES.treetop_village;
+  G.shopItems = ids.map(id => ({ id, ...ITEMS[id] }));
+  G.shopCursor = 0;
+  G.state = 'shop';
+}
+
+function moveCursor(cursor, count, cols) {
+  let next = cursor;
+  if (consumePress('ArrowLeft') || consumePress('a') || consumePress('A')) next -= 1;
+  if (consumePress('ArrowRight') || consumePress('d') || consumePress('D')) next += 1;
+  if (consumePress('ArrowUp') || consumePress('w') || consumePress('W')) next -= cols;
+  if (consumePress('ArrowDown') || consumePress('s') || consumePress('S')) next += cols;
+  return next >= 0 && next < count ? next : cursor;
+}
+
 function updateShop() {
-  if (consumePress('Escape') || consumePress('e') || consumePress('E')) {
+  if (consumePress('Escape')) {
     G.state = 'playing';
     return;
   }
-  const items = G.shopItems || [];
-  if (consumePress('ArrowUp') || consumePress('w') || consumePress('W')) {
-    G.shopSel = Math.max(0, (G.shopSel || 0) - 1);
-  }
-  if (consumePress('ArrowDown') || consumePress('s') || consumePress('S')) {
-    G.shopSel = Math.min(items.length - 1, (G.shopSel || 0) + 1);
-  }
-  if (consumePress(' ') || consumePress('Enter')) {
-    const sel = G.shopSel || 0;
-    if (items[sel] && G.coins >= items[sel].cost) {
-      G.coins -= items[sel].cost;
-      G.inventory.push(items[sel].id);
-      G.notifications.push({ text: `Bought ${items[sel].name}!`, timer: 2 });
-    }
+  G.shopCursor = moveCursor(G.shopCursor, G.shopItems.length, 3);
+  const buy = [' ', 'Enter', 'e', 'E'].filter(consumePress).length > 0;
+  const item = G.shopItems[G.shopCursor];
+  if (buy && item && !G.inventory.includes(item.id) && G.coins >= item.cost) {
+    G.coins -= item.cost;
+    G.inventory.push(item.id);
+    addNotification(`Bought ${item.name}!`);
   }
 }
 
+function inventoryColumns() {
+  const invW = Math.min(canvas.width - 40, 560);
+  return Math.min(6, Math.floor((invW - 40) / 58));
+}
+
+function inventoryItems() {
+  return [G.equipped, ...G.inventory.filter(id => id !== G.equipped)].filter(Boolean);
+}
+
 function updateInventory() {
-  if (consumePress('Escape') || consumePress('i') || consumePress('I')) {
+  if (['Escape', 'r', 'R', 'i', 'I'].filter(consumePress).length > 0) {
     G.state = 'playing';
     return;
   }
-  const inv = G.inventory || [];
-  if (consumePress('ArrowUp') || consumePress('w') || consumePress('W')) {
-    G.invSel = Math.max(0, (G.invSel || 0) - 1);
-  }
-  if (consumePress('ArrowDown') || consumePress('s') || consumePress('S')) {
-    G.invSel = Math.min(inv.length - 1, (G.invSel || 0) + 1);
-  }
-  if (consumePress(' ') || consumePress('Enter')) {
-    const sel = G.invSel || 0;
-    if (inv[sel]) {
-      G.equipped = inv[sel];
-      G.notifications.push({ text: `Equipped ${inv[sel]}`, timer: 2 });
-    }
+  const items = inventoryItems();
+  G.invCursor = moveCursor(G.invCursor, items.length, inventoryColumns());
+  const equip = [' ', 'Enter', 'e', 'E'].filter(consumePress).length > 0;
+  const id = items[G.invCursor];
+  if (equip && id) {
+    G.equipped = id;
+    G.invCursor = 0;
+    addNotification(`Equipped ${ITEMS[id].name}`);
   }
 }
 
