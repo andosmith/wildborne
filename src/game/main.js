@@ -3925,6 +3925,60 @@ function renderTiles() {
         ctx.fillStyle = `rgb(${bR},${bG},${bB})`;
         ctx.fillRect(sx, sy, TILE + 1, TILE + 1);
 
+        // 3D sky reflection gradient (lighter at top, darker at bottom for depth)
+        const skyGrad = ctx.createLinearGradient(sx, sy, sx, sy + TILE);
+        skyGrad.addColorStop(0, `rgba(${clamp(bR + 45, 0, 255)},${clamp(bG + 55, 0, 255)},${clamp(bB + 65, 0, 255)},0.35)`);
+        skyGrad.addColorStop(0.4, `rgba(${clamp(bR + 15, 0, 255)},${clamp(bG + 20, 0, 255)},${clamp(bB + 30, 0, 255)},0.15)`);
+        skyGrad.addColorStop(1, `rgba(0,5,20,0.25)`);
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(sx, sy, TILE + 1, TILE + 1);
+
+        // Directional specular highlights on wave peaks (sun reflection)
+        const waveHeight = w1 + w2 + w3;
+        if (waveHeight > 0.08) {
+          const specIntensity = clamp((waveHeight - 0.08) * 5, 0, 0.45);
+          const wNdx = (noiseAt(x + 1, y) - noiseAt(x - 1, y)) * 0.5;
+          const wNdy = (noiseAt(x, y + 1) - noiseAt(x, y - 1)) * 0.5;
+          const specDotX = LIGHT_DIR_X * 0.6 + wNdx * 0.4;
+          const specDotY = LIGHT_DIR_Y * 0.6 + wNdy * 0.4;
+          const specDot = clamp(specDotX + specDotY, 0, 1);
+          const specAlpha = specIntensity * specDot;
+          if (specAlpha > 0.02) {
+            const specGrad = ctx.createRadialGradient(
+              sx + TILE * (0.3 + LIGHT_DIR_X * 0.4), sy + TILE * (0.2 + LIGHT_DIR_Y * 0.3), 0,
+              sx + TILE * 0.5, sy + TILE * 0.5, TILE * 0.6
+            );
+            specGrad.addColorStop(0, `rgba(255,255,240,${specAlpha})`);
+            specGrad.addColorStop(0.4, `rgba(220,240,255,${specAlpha * 0.4})`);
+            specGrad.addColorStop(1, 'rgba(200,230,255,0)');
+            ctx.fillStyle = specGrad;
+            ctx.fillRect(sx, sy, TILE + 1, TILE + 1);
+          }
+        }
+        // Wave trough shadows (darken between wave peaks for 3D volume)
+        if (waveHeight < -0.06) {
+          const troughAlpha = clamp((-waveHeight - 0.06) * 4, 0, 0.3);
+          ctx.fillStyle = `rgba(0,5,20,${troughAlpha})`;
+          ctx.fillRect(sx, sy, TILE + 1, TILE + 1);
+        }
+
+        // Underwater parallax - faint rocks/sand shifted by refraction
+        if (depthMul > 0.6) {
+          const refractX = Math.sin(G.time * 0.8 + x * 1.5) * 2;
+          const refractY = Math.cos(G.time * 0.6 + y * 1.3) * 1.5;
+          const parCount = 2 + (hash(x * 401, y * 409) % 3);
+          for (let pi = 0; pi < parCount; pi++) {
+            const prX = sx + (hash(x * 419 + pi * 23, y * 421) % (TILE - 4)) + 2 + refractX;
+            const prY = sy + (hash(x * 431 + pi * 17, y * 433) % (TILE - 4)) + 2 + refractY;
+            const prR = 1.5 + (hash(x * 439 + pi, y * 443) % 3);
+            const prAlpha = clamp(0.08 * depthMul, 0, 0.12);
+            ctx.fillStyle = `rgba(60,50,35,${prAlpha})`;
+            ctx.beginPath(); ctx.ellipse(prX, prY, prR, prR * 0.5, hashf(x + pi, y) * 3.14, 0, PI2); ctx.fill();
+            ctx.fillStyle = `rgba(80,70,50,${prAlpha * 0.5})`;
+            ctx.beginPath(); ctx.ellipse(prX - 0.5, prY - 0.3, prR * 0.4, prR * 0.2, 0, 0, PI2); ctx.fill();
+          }
+        }
+
         // Depth gradient overlay (darker center, lighter edges)
         const depthGrad = ctx.createRadialGradient(sx + TILE * 0.5, sy + TILE * 0.5, 2, sx + TILE * 0.5, sy + TILE * 0.5, TILE * 0.7);
         depthGrad.addColorStop(0, `rgba(0,10,30,${0.15 * depthMul})`);
@@ -4029,14 +4083,67 @@ function renderTiles() {
         drawShore(sx, sy, TILE, 6, adjUp, 'h');
         drawShore(sx, sy + TILE - 6, TILE, 6, adjDown, 'h');
 
+        // 3D water edge banks (visible depth where water meets land)
+        if (adjUp !== undefined && adjUp !== 2) {
+          const bankGrad = ctx.createLinearGradient(sx, sy, sx, sy + 5);
+          bankGrad.addColorStop(0, 'rgba(60,45,30,0.3)');
+          bankGrad.addColorStop(0.4, 'rgba(50,40,25,0.15)');
+          bankGrad.addColorStop(1, `rgba(${bR},${bG},${bB},0)`);
+          ctx.fillStyle = bankGrad;
+          ctx.fillRect(sx, sy, TILE, 5);
+        }
+        if (adjDown !== undefined && adjDown !== 2) {
+          const bankGrad = ctx.createLinearGradient(sx, sy + TILE - 4, sx, sy + TILE);
+          bankGrad.addColorStop(0, `rgba(${bR},${bG},${bB},0)`);
+          bankGrad.addColorStop(0.6, 'rgba(40,30,20,0.12)');
+          bankGrad.addColorStop(1, 'rgba(60,45,30,0.25)');
+          ctx.fillStyle = bankGrad;
+          ctx.fillRect(sx, sy + TILE - 4, TILE, 4);
+        }
+        if (adjLeft !== undefined && adjLeft !== 2) {
+          const bankGrad = ctx.createLinearGradient(sx, sy, sx + 4, sy);
+          bankGrad.addColorStop(0, 'rgba(55,42,28,0.25)');
+          bankGrad.addColorStop(1, `rgba(${bR},${bG},${bB},0)`);
+          ctx.fillStyle = bankGrad;
+          ctx.fillRect(sx, sy, 4, TILE);
+        }
+        if (adjRight !== undefined && adjRight !== 2) {
+          const bankGrad = ctx.createLinearGradient(sx + TILE - 4, sy, sx + TILE, sy);
+          bankGrad.addColorStop(0, `rgba(${bR},${bG},${bB},0)`);
+          bankGrad.addColorStop(1, 'rgba(55,42,28,0.25)');
+          ctx.fillStyle = bankGrad;
+          ctx.fillRect(sx + TILE - 4, sy, 4, TILE);
+        }
+
+        // Animated spray particles along shore edges
+        if (edgeDist < 0.5) {
+          const sprayCount = 3 + (h1 % 3);
+          for (let sp = 0; sp < sprayCount; sp++) {
+            const spPhase = G.time * 3.5 + sp * 2.1 + hashf(x + sp, y) * 6.28;
+            const spLife = (spPhase % 2.5) / 2.5;
+            if (spLife < 0.8) {
+              const spX = sx + (hash(x * 503 + sp * 7, y * 509) % TILE);
+              const spY = sy + (hash(x * 521 + sp * 13, y * 523) % TILE) - spLife * 6;
+              const spAlpha = clamp((0.8 - spLife) * 0.3, 0, 0.2);
+              const spR = 0.5 + spLife * 1.5;
+              ctx.fillStyle = `rgba(220,240,255,${spAlpha})`;
+              ctx.beginPath(); ctx.arc(spX, spY, spR, 0, PI2); ctx.fill();
+            }
+          }
+        }
+
         // Corner foam blobs (diagonal adjacency)
         if (adjUL !== undefined && adjUL !== 2) {
-          ctx.fillStyle = `rgba(210,240,250,${foamBase * 0.4})`;
-          ctx.beginPath(); ctx.arc(sx + 3, sy + 3, 3, 0, PI2); ctx.fill();
+          ctx.fillStyle = `rgba(210,240,250,${foamBase * 0.5})`;
+          ctx.beginPath(); ctx.arc(sx + 3, sy + 3, 4, 0, PI2); ctx.fill();
+          ctx.fillStyle = 'rgba(55,42,28,0.15)';
+          ctx.beginPath(); ctx.arc(sx + 2, sy + 2, 3, 0, PI2); ctx.fill();
         }
         if (adjUR !== undefined && adjUR !== 2) {
-          ctx.fillStyle = `rgba(210,240,250,${foamBase * 0.4})`;
-          ctx.beginPath(); ctx.arc(sx + TILE - 3, sy + 3, 3, 0, PI2); ctx.fill();
+          ctx.fillStyle = `rgba(210,240,250,${foamBase * 0.5})`;
+          ctx.beginPath(); ctx.arc(sx + TILE - 3, sy + 3, 4, 0, PI2); ctx.fill();
+          ctx.fillStyle = 'rgba(55,42,28,0.15)';
+          ctx.beginPath(); ctx.arc(sx + TILE - 2, sy + 2, 3, 0, PI2); ctx.fill();
         }
 
         // Animated reeds at water edges (more detailed)
@@ -4627,33 +4734,67 @@ function renderTiles() {
           const gG3 = clamp(baseG + 25 + gShade, 0, 255);
           const gB3 = clamp(baseB - 10 + (hash(x + g * 11, y + g * 13) % 12), 0, 255);
 
+          // Wind parallax: blades further from camera center lean more
+          const camDistX = (gx - canvas.width * 0.5) * 0.003;
+          const parallaxSway = sway + camDistX * h * 0.15;
+
+          const midX1 = gx + parallaxSway * 0.15;
+          const midY1 = gy - h * 0.33;
+          const midX2 = gx + parallaxSway * 0.5;
+          const midY2 = gy - h * 0.66;
+          const tipX = gx + parallaxSway * 1.3;
+          const tipY = gy - h;
+
+          // Ground shadow at blade base
+          ctx.fillStyle = 'rgba(0,0,0,0.1)';
+          ctx.beginPath();
+          ctx.ellipse(gx + LIGHT_DIR_X * 2, gy + 1, thickness + 1.2, 0.7, 0, 0, PI2);
+          ctx.fill();
+
+          // Dark side stroke (shadow edge away from light)
+          ctx.strokeStyle = `rgba(${clamp(gR2 - 30, 0, 255)},${clamp(gG3 - 15, 0, 255)},${clamp(gB3 - 20, 0, 255)},${tile === 5 ? 0.35 : 0.4})`;
+          ctx.lineWidth = thickness + 0.6;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(gx - LIGHT_DIR_X * 0.4, gy);
+          ctx.bezierCurveTo(midX1 - LIGHT_DIR_X * 0.3, midY1, midX2 - LIGHT_DIR_X * 0.2, midY2, tipX, tipY);
+          ctx.stroke();
+
+          // Main blade stroke - thicker at base, thinner at tip (two segments)
           ctx.strokeStyle = `rgba(${gR2},${gG3},${gB3},${tile === 5 ? 0.65 : 0.7})`;
-          ctx.lineWidth = thickness;
+          ctx.lineWidth = thickness + 0.3;
           ctx.lineCap = 'round';
           ctx.beginPath();
           ctx.moveTo(gx, gy);
-          const midX1 = gx + sway * 0.15;
-          const midY1 = gy - h * 0.33;
-          const midX2 = gx + sway * 0.5;
-          const midY2 = gy - h * 0.66;
-          const tipX = gx + sway * 1.3;
-          const tipY = gy - h;
-          ctx.bezierCurveTo(midX1, midY1, midX2, midY2, tipX, tipY);
+          ctx.quadraticCurveTo(midX1, midY1, (midX1 + midX2) * 0.5, (midY1 + midY2) * 0.5);
+          ctx.stroke();
+          ctx.lineWidth = thickness * 0.5;
+          ctx.beginPath();
+          ctx.moveTo((midX1 + midX2) * 0.5, (midY1 + midY2) * 0.5);
+          ctx.quadraticCurveTo(midX2, midY2, tipX, tipY);
+          ctx.stroke();
+
+          // Highlight edge (lit side facing LIGHT_DIR)
+          ctx.strokeStyle = `rgba(${clamp(gR2 + 40, 0, 255)},${clamp(gG3 + 50, 0, 255)},${clamp(gB3 + 25, 0, 255)},${tile === 5 ? 0.3 : 0.35})`;
+          ctx.lineWidth = thickness * 0.35;
+          ctx.beginPath();
+          ctx.moveTo(gx + LIGHT_DIR_X * 0.5, gy);
+          ctx.bezierCurveTo(midX1 + LIGHT_DIR_X * 0.4, midY1, midX2 + LIGHT_DIR_X * 0.3, midY2, tipX, tipY);
           ctx.stroke();
 
           // Drooping tip on tall blades
           if (h > 8) {
             ctx.strokeStyle = `rgba(${gR2},${gG3 + 12},${gB3},0.45)`;
-            ctx.lineWidth = thickness * 0.45;
+            ctx.lineWidth = thickness * 0.4;
             ctx.beginPath(); ctx.moveTo(tipX, tipY);
-            ctx.quadraticCurveTo(tipX + sway * 0.3, tipY + 0.5, tipX + sway * 0.5, tipY + 2.5);
+            ctx.quadraticCurveTo(tipX + parallaxSway * 0.3, tipY + 0.5, tipX + parallaxSway * 0.5, tipY + 2.5);
             ctx.stroke();
           }
 
           // Tip highlight (catching light)
           if (g % 3 === 0) {
-            ctx.fillStyle = `rgba(${gG3 + 60},${gG3 + 80},${gB3 + 30},0.2)`;
-            ctx.beginPath(); ctx.arc(tipX, tipY, 0.6, 0, PI2); ctx.fill();
+            ctx.fillStyle = `rgba(${clamp(gG3 + 60, 0, 255)},${clamp(gG3 + 80, 0, 255)},${clamp(gB3 + 30, 0, 255)},0.25)`;
+            ctx.beginPath(); ctx.arc(tipX, tipY, 0.8, 0, PI2); ctx.fill();
           }
 
           // Dew drop
@@ -5378,6 +5519,50 @@ function renderTiles() {
 
       // ========== PATH TILES (type 3) ==========
       if (tile === 3) {
+        // --- Sunken path edge darkening (carved into ground) ---
+        const pUp = G.area.tiles[y - 1]?.[x], pDn = G.area.tiles[y + 1]?.[x];
+        const pLt = G.area.tiles[y]?.[x - 1], pRt = G.area.tiles[y]?.[x + 1];
+        if (pUp !== 3) {
+          const eg = ctx.createLinearGradient(sx, sy, sx, sy + 5);
+          eg.addColorStop(0, 'rgba(0,0,0,0.28)'); eg.addColorStop(0.5, 'rgba(0,0,0,0.1)'); eg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = eg; ctx.fillRect(sx, sy, TILE, 5);
+          ctx.fillStyle = 'rgba(255,255,230,0.1)'; ctx.fillRect(sx, sy + TILE - 2, TILE, 2);
+        }
+        if (pDn !== 3) {
+          const eg = ctx.createLinearGradient(sx, sy + TILE, sx, sy + TILE - 4);
+          eg.addColorStop(0, 'rgba(255,255,230,0.12)'); eg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = eg; ctx.fillRect(sx, sy + TILE - 4, TILE, 4);
+        }
+        if (pLt !== 3) {
+          const eg = ctx.createLinearGradient(sx, sy, sx + 5, sy);
+          eg.addColorStop(0, 'rgba(0,0,0,0.22)'); eg.addColorStop(0.5, 'rgba(0,0,0,0.08)'); eg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = eg; ctx.fillRect(sx, sy, 5, TILE);
+        }
+        if (pRt !== 3) {
+          const eg = ctx.createLinearGradient(sx + TILE, sy, sx + TILE - 4, sy);
+          eg.addColorStop(0, 'rgba(0,0,0,0.15)'); eg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = eg; ctx.fillRect(sx + TILE - 4, sy, 4, TILE);
+        }
+
+        // --- Drainage grooves along path direction ---
+        const isHoriz = (pLt === 3 || pRt === 3);
+        const isVert = (pUp === 3 || pDn === 3);
+        if (isHoriz && !isVert) {
+          for (let dg = 0; dg < 3; dg++) {
+            const dgY = sy + 6 + dg * (TILE - 12) / 2 + (hash(x * 2111 + dg, y * 2113) % 3) - 1;
+            ctx.strokeStyle = `rgba(0,0,0,${0.04 + dg * 0.01})`;
+            ctx.lineWidth = 0.4;
+            ctx.beginPath(); ctx.moveTo(sx, dgY); ctx.lineTo(sx + TILE, dgY + (hash(x + dg, y * 2131) % 3) - 1); ctx.stroke();
+          }
+        } else if (isVert && !isHoriz) {
+          for (let dg = 0; dg < 3; dg++) {
+            const dgX = sx + 6 + dg * (TILE - 12) / 2 + (hash(x * 2137 + dg, y * 2141) % 3) - 1;
+            ctx.strokeStyle = `rgba(0,0,0,${0.04 + dg * 0.01})`;
+            ctx.lineWidth = 0.4;
+            ctx.beginPath(); ctx.moveTo(dgX, sy); ctx.lineTo(dgX + (hash(x * 2143, y + dg) % 3) - 1, sy + TILE); ctx.stroke();
+          }
+        }
+
         const stoneCount = 9 + (h1 % 5);
         for (let s = 0; s < stoneCount; s++) {
           const stSeed = hashf(x * 9 + s * 967, y * 17 + s * 971);
@@ -5388,33 +5573,44 @@ function renderTiles() {
           const stAng = (hash(x * 1009 + s, y * 1013) % 100) * 0.0628;
           const stShade = (hash(x + s * 3, y + s * 7) % 24) - 12;
 
-          // Stone shadow
-          ctx.fillStyle = `rgba(0,0,0,0.16)`;
-          ctx.beginPath(); ctx.ellipse(stX + 0.9, stY + 0.9, stRx, stRy, stAng, 0, PI2); ctx.fill();
-          // Stone body with individual gradient
-          const stoneGrad = ctx.createRadialGradient(stX - stRx * 0.3, stY - stRy * 0.25, stRx * 0.1, stX, stY, stRx);
-          const stBright = s < stoneCount / 2 ? 18 : 6;
-          stoneGrad.addColorStop(0, `rgb(${clamp(baseR + 30 + stShade + stBright, 0, 255)},${clamp(baseG + 25 + stShade + stBright, 0, 255)},${clamp(baseB + 20 + stShade, 0, 255)})`);
-          stoneGrad.addColorStop(1, `rgb(${clamp(baseR + 10 + stShade, 0, 255)},${clamp(baseG + 8 + stShade, 0, 255)},${clamp(baseB + 5 + stShade, 0, 255)})`);
+          // Stone shadow (directional, using LIGHT_DIR)
+          const shOX = LIGHT_DIR_X * 1.8, shOY = LIGHT_DIR_Y * 1.8;
+          ctx.fillStyle = `rgba(0,0,0,0.22)`;
+          ctx.beginPath(); ctx.ellipse(stX + shOX, stY + shOY, stRx + 0.3, stRy + 0.2, stAng, 0, PI2); ctx.fill();
+          // Stone body with directional gradient
+          const hlOX = -LIGHT_DIR_X * stRx * 0.5, hlOY = -LIGHT_DIR_Y * stRy * 0.5;
+          const stoneGrad = ctx.createRadialGradient(stX + hlOX, stY + hlOY, stRx * 0.1, stX, stY, stRx);
+          const stBright = s < stoneCount / 2 ? 22 : 8;
+          stoneGrad.addColorStop(0, `rgb(${clamp(baseR + 38 + stShade + stBright, 0, 255)},${clamp(baseG + 32 + stShade + stBright, 0, 255)},${clamp(baseB + 26 + stShade, 0, 255)})`);
+          stoneGrad.addColorStop(0.7, `rgb(${clamp(baseR + 12 + stShade, 0, 255)},${clamp(baseG + 10 + stShade, 0, 255)},${clamp(baseB + 6 + stShade, 0, 255)})`);
+          stoneGrad.addColorStop(1, `rgb(${clamp(baseR - 5 + stShade, 0, 255)},${clamp(baseG - 5 + stShade, 0, 255)},${clamp(baseB - 3 + stShade, 0, 255)})`);
           ctx.fillStyle = stoneGrad;
           ctx.beginPath(); ctx.ellipse(stX, stY, stRx, stRy, stAng, 0, PI2); ctx.fill();
-          // Top-left highlight
-          ctx.fillStyle = `rgba(255,255,255,0.1)`;
-          ctx.beginPath(); ctx.ellipse(stX - stRx * 0.25, stY - stRy * 0.25, stRx * 0.4, stRy * 0.35, stAng, 0, PI2); ctx.fill();
+          // Directional highlight (opposite to light)
+          ctx.fillStyle = `rgba(255,255,230,0.18)`;
+          ctx.beginPath(); ctx.ellipse(stX + hlOX * 0.5, stY + hlOY * 0.5, stRx * 0.35, stRy * 0.3, stAng, 0, PI2); ctx.fill();
+          // Bottom-right shadow crescent
+          ctx.fillStyle = `rgba(0,0,0,0.08)`;
+          ctx.beginPath(); ctx.ellipse(stX + shOX * 0.4, stY + shOY * 0.4, stRx * 0.5, stRy * 0.4, stAng, 0, PI2); ctx.fill();
         }
 
-        // Mortar gap shadows
-        ctx.strokeStyle = `rgba(0,0,0,0.05)`;
-        ctx.lineWidth = 0.5;
-        for (let m = 0; m < 5; m++) {
+        // Mortar gap shadows (deeper for 3D)
+        for (let m = 0; m < 6; m++) {
           const mx = sx + (hash(x * 1019 + m, y * 1021) % TILE);
           const my = sy + (hash(x * 1031 + m, y * 1033) % TILE);
-          ctx.beginPath(); ctx.arc(mx, my, 1, 0, PI2); ctx.stroke();
+          ctx.fillStyle = `rgba(0,0,0,0.1)`;
+          ctx.beginPath(); ctx.arc(mx + LIGHT_DIR_X * 0.5, my + LIGHT_DIR_Y * 0.5, 1.2, 0, PI2); ctx.fill();
+          ctx.fillStyle = `rgba(255,255,230,0.06)`;
+          ctx.beginPath(); ctx.arc(mx - LIGHT_DIR_X * 0.3, my - LIGHT_DIR_Y * 0.3, 0.8, 0, PI2); ctx.fill();
         }
 
-        // Worn center
-        ctx.fillStyle = `rgba(${clamp(baseR + 14, 0, 255)},${clamp(baseG + 12, 0, 255)},${clamp(baseB + 10, 0, 255)},0.08)`;
-        ctx.beginPath(); ctx.ellipse(sx + TILE / 2, sy + TILE / 2, TILE * 0.3, TILE * 0.3, 0, 0, PI2); ctx.fill();
+        // Worn center (polished, lighter from foot traffic)
+        const wcGrad = ctx.createRadialGradient(sx + TILE / 2, sy + TILE / 2, 0, sx + TILE / 2, sy + TILE / 2, TILE * 0.4);
+        wcGrad.addColorStop(0, `rgba(${clamp(baseR + 25, 0, 255)},${clamp(baseG + 22, 0, 255)},${clamp(baseB + 18, 0, 255)},0.16)`);
+        wcGrad.addColorStop(0.6, `rgba(${clamp(baseR + 15, 0, 255)},${clamp(baseG + 12, 0, 255)},${clamp(baseB + 10, 0, 255)},0.08)`);
+        wcGrad.addColorStop(1, `rgba(${baseR},${baseG},${baseB},0)`);
+        ctx.fillStyle = wcGrad;
+        ctx.beginPath(); ctx.ellipse(sx + TILE / 2, sy + TILE / 2, TILE * 0.4, TILE * 0.35, 0, 0, PI2); ctx.fill();
 
         // Cart wheel ruts
         if (hash(x * 1039, y * 1049) % 5 === 0) {
@@ -5574,6 +5770,11 @@ function renderTiles() {
 
       // ========== DOOR TILES (type 4) ==========
       if (tile === 4) {
+        // Recessed doorway depth shadow
+        ctx.fillStyle = 'rgba(0,0,0,0.25)';
+        ctx.fillRect(sx + 2, sy + 1, TILE - 4, TILE - 1);
+        ctx.fillStyle = 'rgba(0,0,0,0.12)';
+        ctx.fillRect(sx + 1, sy, TILE - 2, TILE);
         // Stone arch frame
         ctx.fillStyle = `rgb(${clamp(baseR - 10, 0, 255)},${clamp(baseG - 10, 0, 255)},${clamp(baseB - 10, 0, 255)})`;
         ctx.fillRect(sx, sy, TILE, TILE);
@@ -5920,20 +6121,24 @@ function renderTiles() {
             if (bx < sx || bx + brickW > sx + TILE + 1) continue;
             const bw = Math.min(brickW, sx + TILE - bx);
             const brickShade = (hash(x * 7 + col, y * 11 + row) % 16) - 8;
-            ctx.fillStyle = `rgba(255,255,255,0.05)`;
+            ctx.fillStyle = `rgba(255,255,255,0.14)`;
             ctx.fillRect(bx + 1, by + 1, bw - 2, 1);
-            ctx.fillStyle = `rgba(0,0,0,0.06)`;
+            ctx.fillStyle = `rgba(0,0,0,0.16)`;
             ctx.fillRect(bx + 1, by + brickH - 1, bw - 2, 1);
+            ctx.fillStyle = `rgba(255,255,255,0.08)`;
+            ctx.fillRect(bx + 1, by + 1, 1, brickH - 2);
+            ctx.fillStyle = `rgba(0,0,0,0.1)`;
+            ctx.fillRect(bx + bw - 2, by + 1, 1, brickH - 2);
             if (brickShade > 3) {
-              ctx.fillStyle = `rgba(255,255,255,0.03)`;
+              ctx.fillStyle = `rgba(255,255,255,0.08)`;
               ctx.fillRect(bx + 1, by + 1, bw - 2, brickH - 2);
             } else if (brickShade < -3) {
-              ctx.fillStyle = `rgba(0,0,0,0.03)`;
+              ctx.fillStyle = `rgba(0,0,0,0.08)`;
               ctx.fillRect(bx + 1, by + 1, bw - 2, brickH - 2);
             }
           }
-          ctx.strokeStyle = 'rgba(0,0,0,0.12)';
-          ctx.lineWidth = 0.8;
+          ctx.strokeStyle = 'rgba(0,0,0,0.22)';
+          ctx.lineWidth = 1;
           const my = sy + (row + 1) * brickH;
           if (my < sy + TILE) {
             ctx.beginPath(); ctx.moveTo(sx, my); ctx.lineTo(sx + TILE, my); ctx.stroke();
@@ -7942,20 +8147,22 @@ function renderPlayer() {
   // 1. SHADOW SYSTEM (3 layers + contact patches)
   // ==========================================
   const shadowScale = 1 + (moving ? Math.sin(time * 6) * 0.08 : 0);
-  // Outer penumbra
-  const outerShadow = ctx.createRadialGradient(4, 15, 2, 4, 15, 28 * shadowScale);
-  outerShadow.addColorStop(0, 'rgba(0,0,0,0.12)');
-  outerShadow.addColorStop(0.5, 'rgba(0,0,0,0.06)');
+  // Outer penumbra (deep)
+  const shDirX = LIGHT_DIR_X * 10;
+  const shDirY = LIGHT_DIR_Y * 8;
+  const outerShadow = ctx.createRadialGradient(shDirX + 4, shDirY + 15, 2, shDirX + 4, shDirY + 15, 34 * shadowScale);
+  outerShadow.addColorStop(0, 'rgba(0,0,0,0.2)');
+  outerShadow.addColorStop(0.5, 'rgba(0,0,0,0.1)');
   outerShadow.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = outerShadow;
-  ctx.beginPath(); ctx.ellipse(4, 16, 28 * shadowScale, 11, 0.12, 0, PI2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(shDirX + 4, shDirY + 16, 34 * shadowScale, 13, 0.12, 0, PI2); ctx.fill();
   // Mid shadow
-  ctx.fillStyle = 'rgba(0,0,0,0.18)';
-  ctx.beginPath(); ctx.ellipse(2.5, 13, 18 * shadowScale, 7, 0.06, 0, PI2); ctx.fill();
+  ctx.fillStyle = 'rgba(0,0,0,0.28)';
+  ctx.beginPath(); ctx.ellipse(shDirX * 0.5 + 2.5, shDirY * 0.5 + 13, 22 * shadowScale, 9, 0.06, 0, PI2); ctx.fill();
   // Core contact shadow
-  const coreShadow = ctx.createRadialGradient(1, 11, 1, 1, 11, 13);
-  coreShadow.addColorStop(0, 'rgba(0,0,0,0.42)');
-  coreShadow.addColorStop(0.7, 'rgba(0,0,0,0.25)');
+  const coreShadow = ctx.createRadialGradient(1, 11, 1, 1, 11, 15);
+  coreShadow.addColorStop(0, 'rgba(0,0,0,0.55)');
+  coreShadow.addColorStop(0.7, 'rgba(0,0,0,0.3)');
   coreShadow.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = coreShadow;
   ctx.beginPath(); ctx.ellipse(1, 11, 13, 5, 0, 0, PI2); ctx.fill();
@@ -8936,9 +9143,19 @@ function renderNPCs() {
     ctx.save();
     ctx.translate(sx, sy + bob);
 
-    // Shadow
+    // 3-layer directional shadow
+    const nShX = LIGHT_DIR_X * 8;
+    const nShY = LIGHT_DIR_Y * 6;
+    const nShGrad = ctx.createRadialGradient(nShX, 12 - bob + nShY, 1, nShX, 12 - bob + nShY, 22);
+    nShGrad.addColorStop(0, 'rgba(0,0,0,0.18)');
+    nShGrad.addColorStop(0.6, 'rgba(0,0,0,0.06)');
+    nShGrad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = nShGrad;
+    ctx.beginPath(); ctx.ellipse(nShX, 12 - bob + nShY, 22, 7, 0.1, 0, PI2); ctx.fill();
     ctx.fillStyle = 'rgba(0,0,0,0.35)';
-    ctx.beginPath(); ctx.ellipse(1, 11 - bob, 11, 4.5, 0, 0, PI2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(1, 11 - bob, 13, 5, 0, 0, PI2); ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,0.5)';
+    ctx.beginPath(); ctx.ellipse(0, 10 - bob, 7, 2.5, 0, 0, PI2); ctx.fill();
 
     const sp = npc.sprite;
 
@@ -9953,12 +10170,20 @@ function renderEnemies() {
       ctx.translate(Math.sin(time * 15 + e.x) * 2, Math.cos(time * 12 + e.y) * 1);
     }
 
-    // 2-layer shadow
+    // 3-layer directional shadow
     const shadowPulse = enraged ? 1 + Math.sin(time * 6) * 0.12 : 1;
-    ctx.fillStyle = 'rgba(0,0,0,0.12)';
-    ctx.beginPath(); ctx.ellipse(2, sz + 5 - bob, sz * 1.3 * shadowPulse, sz * 0.4, 0.05, 0, PI2); ctx.fill();
-    ctx.fillStyle = 'rgba(0,0,0,0.3)';
-    ctx.beginPath(); ctx.ellipse(1, sz + 2 - bob, sz * 0.9, sz * 0.28, 0, 0, PI2); ctx.fill();
+    const eShadowX = LIGHT_DIR_X * sz * 0.5;
+    const eShadowY = LIGHT_DIR_Y * sz * 0.3;
+    const eShadowGrad = ctx.createRadialGradient(eShadowX + 2, sz + 5 - bob + eShadowY, 1, eShadowX + 2, sz + 5 - bob + eShadowY, sz * 1.6 * shadowPulse);
+    eShadowGrad.addColorStop(0, 'rgba(0,0,0,0.22)');
+    eShadowGrad.addColorStop(0.6, 'rgba(0,0,0,0.08)');
+    eShadowGrad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = eShadowGrad;
+    ctx.beginPath(); ctx.ellipse(eShadowX + 2, sz + 5 - bob + eShadowY, sz * 1.6 * shadowPulse, sz * 0.5, 0.08, 0, PI2); ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    ctx.beginPath(); ctx.ellipse(1, sz + 2 - bob, sz * 0.9, sz * 0.3, 0, 0, PI2); ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,0.5)';
+    ctx.beginPath(); ctx.ellipse(0, sz + 1 - bob, sz * 0.5, sz * 0.15, 0, 0, PI2); ctx.fill();
 
     // Threat aura
     if (enraged) {
@@ -10322,19 +10547,22 @@ function renderBoss() {
   // ==========================================
   // 1. 3-LAYER SHADOW WITH GROUND CRACKS
   // ==========================================
-  // Outer
-  const outerS = ctx.createRadialGradient(6, sz + 12, 2, 6, sz + 12, sz * 1.8);
-  outerS.addColorStop(0, 'rgba(0,0,0,0.12)');
+  // Outer (directional)
+  const bShX = LIGHT_DIR_X * sz * 0.6;
+  const bShY = LIGHT_DIR_Y * sz * 0.4;
+  const outerS = ctx.createRadialGradient(bShX + 6, sz + 12 + bShY, 2, bShX + 6, sz + 12 + bShY, sz * 2.2);
+  outerS.addColorStop(0, 'rgba(0,0,0,0.22)');
+  outerS.addColorStop(0.5, 'rgba(0,0,0,0.08)');
   outerS.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = outerS;
-  ctx.beginPath(); ctx.ellipse(6, sz + 12, sz * 1.8, sz * 0.6, 0.1, 0, PI2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(bShX + 6, sz + 12 + bShY, sz * 2.2, sz * 0.7, 0.1, 0, PI2); ctx.fill();
   // Mid
-  ctx.fillStyle = 'rgba(0,0,0,0.22)';
-  ctx.beginPath(); ctx.ellipse(3, sz + 7, sz * 1.3, sz * 0.45, 0.05, 0, PI2); ctx.fill();
+  ctx.fillStyle = 'rgba(0,0,0,0.32)';
+  ctx.beginPath(); ctx.ellipse(3, sz + 7, sz * 1.5, sz * 0.5, 0.05, 0, PI2); ctx.fill();
   // Core
-  const coreS = ctx.createRadialGradient(1, sz + 3, 1, 1, sz + 3, sz);
-  coreS.addColorStop(0, 'rgba(0,0,0,0.45)');
-  coreS.addColorStop(0.7, 'rgba(0,0,0,0.2)');
+  const coreS = ctx.createRadialGradient(1, sz + 3, 1, 1, sz + 3, sz * 1.1);
+  coreS.addColorStop(0, 'rgba(0,0,0,0.6)');
+  coreS.addColorStop(0.7, 'rgba(0,0,0,0.3)');
   coreS.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = coreS;
   ctx.beginPath(); ctx.ellipse(1, sz + 3, sz, sz * 0.35, 0, 0, PI2); ctx.fill();
