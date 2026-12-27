@@ -251,32 +251,34 @@ defArea('forest_crossroads', 'Forest Crossroads', 55, 45, 'forest', a => {
   );
 });
 
-// --- ULTRA VILLAGE TEMPLATE (30 buildings, 100x80) ---
+// --- MEGA VILLAGE TEMPLATE (30 buildings, 100x80, organized districts) ---
 function defVillage(id, name, theme, bossType, bossName, orbColor, npcData, exitTarget) {
   defArea(id, name, 100, 80, theme, a => {
     scatterWalls(a.tiles, 0.02);
 
     // === GRAND TOWN SQUARE (center) ===
-    clearRect(a.tiles, 33, 30, 67, 46, 0);
-    // Cobblestone border around square
-    for (let x = 32; x <= 68; x++) { a.tiles[29][x] = 3; a.tiles[47][x] = 3; }
-    for (let y = 29; y <= 47; y++) { a.tiles[y][32] = 3; a.tiles[y][68] = 3; }
-    // Central fountain (larger, ornate)
-    clearRect(a.tiles, 45, 34, 55, 42, 2);
-    a.tiles[38][50] = 0; a.tiles[36][50] = 0;
-    // Decorative corners of square
-    a.tiles[31][34] = 5; a.tiles[31][66] = 5; a.tiles[45][34] = 5; a.tiles[45][66] = 5;
+    clearRect(a.tiles, 33, 30, 67, 50, 0);
+    for (let x = 32; x <= 68; x++) { a.tiles[29][x] = 3; a.tiles[51][x] = 3; }
+    for (let y = 29; y <= 51; y++) { a.tiles[y][32] = 3; a.tiles[y][68] = 3; }
+    // Central fountain (ornate water feature)
+    clearRect(a.tiles, 45, 36, 55, 44, 2);
+    a.tiles[40][50] = 0; a.tiles[38][50] = 0;
+    // Decorative corners with tall grass
+    a.tiles[31][34] = 5; a.tiles[31][66] = 5; a.tiles[49][34] = 5; a.tiles[49][66] = 5;
+    a.tiles[31][36] = 5; a.tiles[31][64] = 5; a.tiles[49][36] = 5; a.tiles[49][64] = 5;
 
     // === MARKET PLAZA (east of square) ===
-    clearRect(a.tiles, 70, 32, 80, 44, 3);
+    clearRect(a.tiles, 70, 32, 82, 48, 3);
+    clearRect(a.tiles, 73, 36, 79, 44, 0); // Open market area
 
     // === GARDEN DISTRICT (west of square) ===
-    clearRect(a.tiles, 20, 32, 30, 44, 5);
-    clearRect(a.tiles, 23, 35, 27, 41, 2); // garden pond
+    clearRect(a.tiles, 18, 32, 30, 48, 5);
+    clearRect(a.tiles, 21, 36, 27, 44, 2); // Garden pond
+    clearRect(a.tiles, 22, 38, 26, 42, 2); // Inner pool
 
     // === 30 BUILDINGS ===
 
-    // --- TOWN CENTER (Row 1, y=4): Town Hall, Temple, Guild Hall ---
+    // --- CIVIC DISTRICT (Row 1, y=4): 5 grand buildings ---
     addBuilding(a.tiles, 36, 4, 16, 10);  // Town Hall (grand)
     a.tiles[13][44] = 4;
     addBuilding(a.tiles, 10, 4, 12, 9);   // Temple
@@ -285,10 +287,10 @@ function defVillage(id, name, theme, bossType, bossName, orbColor, npcData, exit
     a.tiles[12][64] = 4;
     addBuilding(a.tiles, 76, 4, 10, 8);   // Courthouse
     a.tiles[11][81] = 4;
-    addBuilding(a.tiles, 90, 4, 8, 8);    // Clocktower
+    addBuilding(a.tiles, 90, 4, 8, 8);    // Observatory
     a.tiles[11][94] = 4;
 
-    // --- MARKET DISTRICT (Row 2, y=16): Shops ---
+    // --- MARKET DISTRICT (Row 2, y=16): 6 shops ---
     addBuilding(a.tiles, 5, 16, 11, 8);   // Tavern (large)
     a.tiles[23][10] = 4;
     addBuilding(a.tiles, 20, 16, 10, 7);  // Weapon Shop
@@ -299,166 +301,131 @@ function defVillage(id, name, theme, bossType, bossName, orbColor, npcData, exit
     a.tiles[22][60] = 4;
     addBuilding(a.tiles, 70, 16, 10, 7);  // Magic Shop
     a.tiles[22][75] = 4;
+    addBuilding(a.tiles, 84, 16, 10, 7);  // Jeweler
+    a.tiles[22][89] = 4;
 
-    // --- CRAFT DISTRICT (Row 3, y=30): Artisans ---
+    // --- CRAFT DISTRICT (flanking town square, y=30-48): 4 workshops ---
     addBuilding(a.tiles, 5, 30, 10, 7);   // Blacksmith
     a.tiles[36][10] = 4;
-    addBuilding(a.tiles, 82, 30, 10, 7);  // Jeweler
-    a.tiles[36][87] = 4;
-    addBuilding(a.tiles, 5, 40, 10, 7);   // Tailor
-    a.tiles[46][10] = 4;
-    addBuilding(a.tiles, 82, 40, 10, 7);  // Alchemist Lab
-    a.tiles[46][87] = 4;
-    addBuilding(a.tiles, 82, 50, 10, 7);  // Enchanter
-    a.tiles[56][87] = 4;
+    addBuilding(a.tiles, 84, 30, 10, 7);  // Alchemist Lab
+    a.tiles[36][89] = 4;
+    addBuilding(a.tiles, 5, 42, 10, 7);   // Tailor
+    a.tiles[48][10] = 4;
+    addBuilding(a.tiles, 84, 42, 10, 7);  // Enchanter
+    a.tiles[48][89] = 4;
 
-    // --- CULTURE DISTRICT (Row 4, y=50): Arts ---
-    addBuilding(a.tiles, 5, 50, 10, 7);   // Library
-    a.tiles[56][10] = 4;
-    addBuilding(a.tiles, 20, 50, 10, 7);  // Museum
-    a.tiles[56][25] = 4;
-    addBuilding(a.tiles, 34, 50, 9, 7);   // Theater
-    a.tiles[56][38] = 4;
-    addBuilding(a.tiles, 56, 50, 10, 7);  // Concert Hall
-    a.tiles[56][61] = 4;
-    addBuilding(a.tiles, 70, 50, 9, 7);   // Art Gallery
-    a.tiles[56][74] = 4;
+    // --- CULTURE DISTRICT (Row 4, y=54): 5 cultural buildings ---
+    addBuilding(a.tiles, 5, 54, 10, 7);   // Library
+    a.tiles[60][10] = 4;
+    addBuilding(a.tiles, 20, 54, 10, 7);  // Museum
+    a.tiles[60][25] = 4;
+    addBuilding(a.tiles, 34, 54, 9, 7);   // Theater
+    a.tiles[60][38] = 4;
+    addBuilding(a.tiles, 56, 54, 10, 7);  // Concert Hall
+    a.tiles[60][61] = 4;
+    addBuilding(a.tiles, 70, 54, 9, 7);   // Art Gallery
+    a.tiles[60][74] = 4;
 
-    // --- RESIDENTIAL (Row 5, y=60): Homes ---
-    addBuilding(a.tiles, 5, 60, 7, 6);    // Home 1
-    a.tiles[65][8] = 4;
-    addBuilding(a.tiles, 16, 60, 7, 6);   // Home 2
-    a.tiles[65][19] = 4;
-    addBuilding(a.tiles, 27, 60, 7, 6);   // Home 3
-    a.tiles[65][30] = 4;
-    addBuilding(a.tiles, 38, 60, 7, 6);   // Home 4
-    a.tiles[65][41] = 4;
-    addBuilding(a.tiles, 56, 60, 7, 6);   // Home 5
-    a.tiles[65][59] = 4;
+    // --- RESIDENTIAL (Row 5, y=64): 5 homes ---
+    addBuilding(a.tiles, 5, 64, 7, 6);    // Home 1
+    a.tiles[69][8] = 4;
+    addBuilding(a.tiles, 16, 64, 7, 6);   // Home 2
+    a.tiles[69][19] = 4;
+    addBuilding(a.tiles, 27, 64, 7, 6);   // Home 3
+    a.tiles[69][30] = 4;
+    addBuilding(a.tiles, 56, 64, 7, 6);   // Home 4
+    a.tiles[69][59] = 4;
+    addBuilding(a.tiles, 67, 64, 7, 6);   // Home 5
+    a.tiles[69][70] = 4;
 
-    // --- OUTSKIRTS (Row 6, y=70): Military/Farm ---
-    addBuilding(a.tiles, 5, 70, 8, 6);    // Watchtower
-    a.tiles[75][9] = 4;
-    addBuilding(a.tiles, 20, 70, 10, 6);  // Barracks
-    a.tiles[75][25] = 4;
-    addBuilding(a.tiles, 38, 70, 12, 6);  // Training Ground
-    a.tiles[75][44] = 4;
-    addBuilding(a.tiles, 60, 70, 10, 6);  // Farm
-    a.tiles[75][65] = 4;
-    addBuilding(a.tiles, 78, 70, 10, 6);  // Warehouse
-    a.tiles[75][83] = 4;
-
-    // === MAJOR ROADS (wide 2-tile paths) ===
-    // Main north-south boulevard
-    carvePath(a.tiles, 50, 1, 50, 79, 2);
-    carvePath(a.tiles, 49, 1, 49, 79, 2);
-    // Main east-west avenue
-    carvePath(a.tiles, 1, 38, 99, 38, 2);
-    carvePath(a.tiles, 1, 39, 99, 39, 2);
+    // === MAJOR ROADS (double-wide paths) ===
+    carvePath(a.tiles, 50, 1, 50, 79);
+    carvePath(a.tiles, 49, 1, 49, 79);
+    carvePath(a.tiles, 1, 40, 99, 40);
+    carvePath(a.tiles, 1, 41, 99, 41);
 
     // === SECONDARY ROADS ===
-    // North-south
     carvePath(a.tiles, 16, 13, 16, 75);
-    carvePath(a.tiles, 25, 13, 25, 68);
+    carvePath(a.tiles, 25, 13, 25, 72);
     carvePath(a.tiles, 38, 13, 38, 75);
     carvePath(a.tiles, 61, 13, 61, 75);
-    carvePath(a.tiles, 75, 13, 75, 68);
-    carvePath(a.tiles, 87, 13, 87, 75);
-    // East-west
+    carvePath(a.tiles, 75, 13, 75, 72);
+    carvePath(a.tiles, 89, 13, 89, 72);
     carvePath(a.tiles, 5, 14, 95, 14);
     carvePath(a.tiles, 5, 25, 95, 25);
-    carvePath(a.tiles, 5, 48, 95, 48);
-    carvePath(a.tiles, 5, 58, 95, 58);
-    carvePath(a.tiles, 5, 68, 95, 68);
+    carvePath(a.tiles, 5, 52, 95, 52);
+    carvePath(a.tiles, 5, 62, 95, 62);
+    carvePath(a.tiles, 5, 72, 95, 72);
 
-    // === CONNECTOR PATHS TO DOORS ===
-    // Town center doors
+    // === CONNECTOR PATHS ===
     carvePath(a.tiles, 44, 14, 44, 13);
     carvePath(a.tiles, 16, 14, 16, 12);
     carvePath(a.tiles, 64, 14, 64, 12);
     carvePath(a.tiles, 81, 14, 81, 11);
     carvePath(a.tiles, 94, 14, 94, 11);
-    // Market doors
     carvePath(a.tiles, 10, 25, 10, 23);
     carvePath(a.tiles, 25, 25, 25, 22);
     carvePath(a.tiles, 38, 25, 38, 22);
     carvePath(a.tiles, 60, 25, 60, 22);
     carvePath(a.tiles, 75, 25, 75, 22);
-    // Craft doors
-    carvePath(a.tiles, 10, 38, 10, 36);
-    carvePath(a.tiles, 87, 38, 87, 36);
-    carvePath(a.tiles, 10, 48, 10, 46);
-    carvePath(a.tiles, 87, 48, 87, 46);
-    carvePath(a.tiles, 87, 58, 87, 56);
-    // Culture doors
-    carvePath(a.tiles, 10, 58, 10, 56);
-    carvePath(a.tiles, 25, 58, 25, 56);
-    carvePath(a.tiles, 38, 58, 38, 56);
-    carvePath(a.tiles, 61, 58, 61, 56);
-    carvePath(a.tiles, 74, 58, 74, 56);
-    // Home doors
-    carvePath(a.tiles, 8, 68, 8, 65);
-    carvePath(a.tiles, 19, 68, 19, 65);
-    carvePath(a.tiles, 30, 68, 30, 65);
-    carvePath(a.tiles, 41, 68, 41, 65);
-    carvePath(a.tiles, 59, 68, 59, 65);
-    // Outskirts doors
-    carvePath(a.tiles, 9, 75, 9, 78);
-    carvePath(a.tiles, 25, 75, 25, 78);
-    carvePath(a.tiles, 44, 75, 44, 78);
-    carvePath(a.tiles, 65, 75, 65, 78);
-    carvePath(a.tiles, 83, 75, 83, 78);
+    carvePath(a.tiles, 89, 25, 89, 22);
+    carvePath(a.tiles, 10, 40, 10, 36);
+    carvePath(a.tiles, 89, 40, 89, 36);
+    carvePath(a.tiles, 10, 52, 10, 48);
+    carvePath(a.tiles, 89, 52, 89, 48);
+    carvePath(a.tiles, 10, 62, 10, 60);
+    carvePath(a.tiles, 25, 62, 25, 60);
+    carvePath(a.tiles, 38, 62, 38, 60);
+    carvePath(a.tiles, 61, 62, 61, 60);
+    carvePath(a.tiles, 74, 62, 74, 60);
+    carvePath(a.tiles, 8, 72, 8, 69);
+    carvePath(a.tiles, 19, 72, 19, 69);
+    carvePath(a.tiles, 30, 72, 30, 69);
+    carvePath(a.tiles, 59, 72, 59, 69);
+    carvePath(a.tiles, 70, 72, 70, 69);
 
     // === DECORATION ZONES ===
-    // Corner gardens
     clearRect(a.tiles, 2, 2, 7, 3, 5);
     clearRect(a.tiles, 93, 2, 98, 3, 5);
     clearRect(a.tiles, 2, 77, 7, 78, 5);
     clearRect(a.tiles, 93, 77, 98, 78, 5);
-    // Water features
-    clearRect(a.tiles, 70, 60, 73, 63, 2);
-    clearRect(a.tiles, 46, 62, 48, 64, 2);
+    clearRect(a.tiles, 78, 64, 82, 68, 2);
+    clearRect(a.tiles, 40, 66, 44, 68, 2);
 
     // === ENTRANCE ===
     a.transitions.push({ x: 50, y: 79, target: exitTarget || 'forest_crossroads', tx: 27, ty: 20 });
 
     // === INTERIOR TRANSITIONS (30 buildings) ===
-    // Town Center
+    // Civic
     a.transitions.push({ x: 44, y: 13, target: id + '_hall', tx: 8, ty: 11 });
     a.transitions.push({ x: 16, y: 12, target: id + '_temple', tx: 6, ty: 10 });
     a.transitions.push({ x: 64, y: 12, target: id + '_guild', tx: 6, ty: 10 });
     a.transitions.push({ x: 81, y: 11, target: id + '_courthouse', tx: 5, ty: 9 });
-    a.transitions.push({ x: 94, y: 11, target: id + '_clocktower', tx: 4, ty: 9 });
+    a.transitions.push({ x: 94, y: 11, target: id + '_observatory', tx: 4, ty: 9 });
     // Market
     a.transitions.push({ x: 10, y: 23, target: id + '_tavern', tx: 6, ty: 9 });
     a.transitions.push({ x: 25, y: 22, target: id + '_weapon', tx: 5, ty: 8 });
     a.transitions.push({ x: 38, y: 22, target: id + '_armor', tx: 5, ty: 8 });
     a.transitions.push({ x: 60, y: 22, target: id + '_potion', tx: 5, ty: 8 });
     a.transitions.push({ x: 75, y: 22, target: id + '_magic', tx: 5, ty: 8 });
+    a.transitions.push({ x: 89, y: 22, target: id + '_jeweler', tx: 5, ty: 8 });
     // Craft
     a.transitions.push({ x: 10, y: 36, target: id + '_smithy', tx: 5, ty: 8 });
-    a.transitions.push({ x: 87, y: 36, target: id + '_jeweler', tx: 5, ty: 8 });
-    a.transitions.push({ x: 10, y: 46, target: id + '_tailor', tx: 5, ty: 8 });
-    a.transitions.push({ x: 87, y: 46, target: id + '_alchemist', tx: 5, ty: 8 });
-    a.transitions.push({ x: 87, y: 56, target: id + '_enchanter', tx: 5, ty: 8 });
+    a.transitions.push({ x: 89, y: 36, target: id + '_alchemist', tx: 5, ty: 8 });
+    a.transitions.push({ x: 10, y: 48, target: id + '_tailor', tx: 5, ty: 8 });
+    a.transitions.push({ x: 89, y: 48, target: id + '_enchanter', tx: 5, ty: 8 });
     // Culture
-    a.transitions.push({ x: 10, y: 56, target: id + '_library', tx: 5, ty: 8 });
-    a.transitions.push({ x: 25, y: 56, target: id + '_museum', tx: 5, ty: 8 });
-    a.transitions.push({ x: 38, y: 56, target: id + '_theater', tx: 5, ty: 8 });
-    a.transitions.push({ x: 61, y: 56, target: id + '_concert', tx: 5, ty: 8 });
-    a.transitions.push({ x: 74, y: 56, target: id + '_gallery', tx: 5, ty: 8 });
+    a.transitions.push({ x: 10, y: 60, target: id + '_library', tx: 5, ty: 8 });
+    a.transitions.push({ x: 25, y: 60, target: id + '_museum', tx: 5, ty: 8 });
+    a.transitions.push({ x: 38, y: 60, target: id + '_theater', tx: 5, ty: 8 });
+    a.transitions.push({ x: 61, y: 60, target: id + '_concert', tx: 5, ty: 8 });
+    a.transitions.push({ x: 74, y: 60, target: id + '_gallery', tx: 5, ty: 8 });
     // Residential
-    a.transitions.push({ x: 8, y: 65, target: id + '_home1', tx: 4, ty: 7 });
-    a.transitions.push({ x: 19, y: 65, target: id + '_home2', tx: 4, ty: 7 });
-    a.transitions.push({ x: 30, y: 65, target: id + '_home3', tx: 4, ty: 7 });
-    a.transitions.push({ x: 41, y: 65, target: id + '_home4', tx: 4, ty: 7 });
-    a.transitions.push({ x: 59, y: 65, target: id + '_home5', tx: 4, ty: 7 });
-    // Outskirts
-    a.transitions.push({ x: 9, y: 75, target: id + '_watchtower', tx: 4, ty: 7 });
-    a.transitions.push({ x: 25, y: 75, target: id + '_barracks', tx: 5, ty: 7 });
-    a.transitions.push({ x: 44, y: 75, target: id + '_training', tx: 6, ty: 7 });
-    a.transitions.push({ x: 65, y: 75, target: id + '_farm', tx: 5, ty: 7 });
-    a.transitions.push({ x: 83, y: 75, target: id + '_warehouse', tx: 5, ty: 7 });
+    a.transitions.push({ x: 8, y: 69, target: id + '_home1', tx: 4, ty: 7 });
+    a.transitions.push({ x: 19, y: 69, target: id + '_home2', tx: 4, ty: 7 });
+    a.transitions.push({ x: 30, y: 69, target: id + '_home3', tx: 4, ty: 7 });
+    a.transitions.push({ x: 59, y: 69, target: id + '_home4', tx: 4, ty: 7 });
+    a.transitions.push({ x: 70, y: 69, target: id + '_home5', tx: 4, ty: 7 });
 
     // === PUZZLE SWITCHES (3 corners) ===
     a.puzzleSwitches = [
@@ -484,7 +451,7 @@ function defVillage(id, name, theme, bossType, bossName, orbColor, npcData, exit
       const [etype] = habitatEnemies[Math.floor(Math.random() * habitatEnemies.length)];
       let ex, ey;
       do { ex = 3 + Math.floor(Math.random() * (a.w - 6)); ey = 3 + Math.floor(Math.random() * (a.h - 6)); }
-      while (a.tiles[ey][ex] === 1 || (ex > 31 && ex < 69 && ey > 28 && ey < 48));
+      while (a.tiles[ey][ex] === 1 || (ex > 31 && ex < 69 && ey > 28 && ey < 52));
       a.enemies.push({ type: etype, x: ex, y: ey });
     }
   });
@@ -496,10 +463,8 @@ function defVillage(id, name, theme, bossType, bossName, orbColor, npcData, exit
   // --- TOWN HALL ---
   defArea(id + '_hall', name + ' — Town Hall', 18, 13, theme, a => {
     clearRect(a.tiles, 1, 1, 16, 11, 3);
-    // Long council table
     for (let x = 5; x <= 12; x++) a.tiles[5][x] = 1;
     a.tiles[5][8] = 3; a.tiles[5][9] = 3;
-    // Pillars
     a.tiles[3][3] = 1; a.tiles[3][14] = 1; a.tiles[8][3] = 1; a.tiles[8][14] = 1;
     a.transitions.push({ x: 8, y: 12, target: id, tx: 44, ty: 14 });
     a.npcs.push(
@@ -517,9 +482,7 @@ function defVillage(id, name, theme, bossType, bossName, orbColor, npcData, exit
   // --- TEMPLE ---
   defArea(id + '_temple', name + ' — Temple', 14, 12, theme, a => {
     clearRect(a.tiles, 1, 1, 12, 10, 3);
-    // Altar at center
     a.tiles[3][6] = 1; a.tiles[3][7] = 1;
-    // Pews
     for (let y = 5; y <= 8; y++) { a.tiles[y][3] = 1; a.tiles[y][10] = 1; }
     a.transitions.push({ x: 6, y: 11, target: id, tx: 16, ty: 13 });
     a.npcs.push(
@@ -528,17 +491,15 @@ function defVillage(id, name, theme, bossType, bossName, orbColor, npcData, exit
       { id: id+'_acolyte', x:3, y:7, name:'Acolyte', sprite:'firefly',
         dialogue:[['I study the ancient texts of the Order.','The orbs were created by the First Bugs.','They channeled the power of nature itself.']]},
       { id: id+'_pilgrim', x:10, y:7, name:'Pilgrim', sprite:'snail',
-        dialogue:[['I traveled from afar to pray at this temple.','The journey was perilous but my faith sustained me.','I pray for the orb to be restored.']]},
+        dialogue:[['I traveled from afar to pray at this temple.','The journey was perilous but my faith sustained me.']]},
     );
   });
 
   // --- GUILD HALL ---
   defArea(id + '_guild', name + ' — Guild Hall', 14, 12, theme, a => {
     clearRect(a.tiles, 1, 1, 12, 10, 3);
-    // Long table
     for (let x = 4; x <= 9; x++) a.tiles[4][x] = 1;
     a.tiles[4][6] = 3;
-    // Trophy wall
     a.tiles[2][3] = 1; a.tiles[2][5] = 1; a.tiles[2][8] = 1; a.tiles[2][10] = 1;
     a.transitions.push({ x: 6, y: 11, target: id, tx: 64, ty: 13 });
     a.npcs.push(
@@ -547,57 +508,55 @@ function defVillage(id, name, theme, bossType, bossName, orbColor, npcData, exit
       { id: id+'_veteran', x:10, y:6, name:'Guild Veteran', sprite:'stag_beetle',
         dialogue:[['I fought the boss once. Nearly lost a leg.','Watch for its attack pattern — every boss telegraphs.','Patience wins more fights than brute force.']]},
       { id: id+'_recruit', x:3, y:6, name:'Fresh Recruit', sprite:'ant',
-        dialogue:[['I just joined the guild! So exciting!','They say the boss drops rare loot.','I cannot wait to try my luck!']]},
+        dialogue:[['I just joined the guild! So exciting!','They say the boss drops rare loot.']]},
     );
   });
 
   // --- COURTHOUSE ---
   defArea(id + '_courthouse', name + ' — Courthouse', 12, 11, theme, a => {
     clearRect(a.tiles, 1, 1, 10, 9, 3);
-    a.tiles[3][5] = 1; a.tiles[3][6] = 1; // Judge's bench
-    a.tiles[6][3] = 1; a.tiles[6][8] = 1; // Witness boxes
+    a.tiles[3][5] = 1; a.tiles[3][6] = 1;
+    a.tiles[6][3] = 1; a.tiles[6][8] = 1;
     a.transitions.push({ x: 5, y: 10, target: id, tx: 81, ty: 12 });
     a.npcs.push(
       { id: id+'_judge', x:5, y:2, name:'Chief Magistrate', sprite:'mantis',
         dialogue:[['Order in the court! Ah, a visitor.','I adjudicate disputes and enforce village law.','Even in chaos, we must maintain order.']]},
-      { id: id+'_bailiff', x:9, y:5, name:'Bailiff', sprite:'rhinoceros_beetle',
-        dialogue:[['I keep the peace in this courthouse.','Crime has risen since the orb was stolen.','Desperation makes good bugs do bad things.']]},
+      { id: id+'_bailiff', x:9, y:5, name:'Bailiff', sprite:'rhino_beetle',
+        dialogue:[['I keep the peace in this courthouse.','Crime has risen since the orb was stolen.']]},
     );
   });
 
-  // --- CLOCKTOWER ---
-  defArea(id + '_clocktower', name + ' — Clocktower', 10, 11, theme, a => {
+  // --- OBSERVATORY ---
+  defArea(id + '_observatory', name + ' — Observatory', 10, 11, theme, a => {
     clearRect(a.tiles, 1, 1, 8, 9, 3);
-    a.tiles[3][4] = 1; a.tiles[3][5] = 1; // Clock mechanism
-    a.tiles[5][2] = 1; a.tiles[5][7] = 1; // Gear housings
+    a.tiles[3][4] = 1; a.tiles[3][5] = 1;
+    a.tiles[5][2] = 1; a.tiles[5][7] = 1;
     a.transitions.push({ x: 4, y: 10, target: id, tx: 94, ty: 12 });
     a.npcs.push(
-      { id: id+'_clockmaker', x:4, y:2, name:'Clockmaker', sprite:'click_beetle',
-        dialogue:[['Tick, tock... the great clock must never stop.','Each gear represents a season in our history.','Time waits for no bug — defeat the boss quickly!']]},
-      { id: id+'_apprentice_clock', x:6, y:7, name:'Clock Apprentice', sprite:'silverfish',
-        dialogue:[['I oil the gears and polish the face.','The clock runs on crystallized sunlight.','Without the orb, we have been burning reserves.']]},
+      { id: id+'_astronomer', x:4, y:2, name:'Star Gazer', sprite:'atlas_moth',
+        dialogue:[['The stars tell tales of past and future.','I have read portents of a hero who would come.','Could that hero be you? The signs are strong.']]},
+      { id: id+'_apprentice_obs', x:6, y:7, name:'Sky Apprentice', sprite:'mayfly',
+        dialogue:[['I chart the movements of the celestial bodies.','The Great Tree reaches toward the stars themselves.']]},
     );
   });
 
   // --- TAVERN ---
   defArea(id + '_tavern', name + ' — Tavern', 14, 11, theme, a => {
     clearRect(a.tiles, 1, 1, 12, 9, 3);
-    // Bar counter
     for (let x = 3; x <= 10; x++) a.tiles[3][x] = 1;
     a.tiles[3][6] = 3; a.tiles[3][7] = 3;
-    // Tables
     a.tiles[6][4] = 1; a.tiles[6][9] = 1;
     a.tiles[8][4] = 1; a.tiles[8][9] = 1;
     a.transitions.push({ x: 6, y: 10, target: id, tx: 10, ty: 24 });
     a.npcs.push(
       { id: id+'_barkeep', x:6, y:2, name:'Barkeeper', sprite:'beetle_elder',
-        dialogue:[['Welcome! Finest nectar in the region.','Rest your legs, adventurer. You look weary.','Talk to the locals — they always have stories.']]},
+        dialogue:[['Welcome! Finest nectar in the region.','Rest your legs, adventurer.','Talk to the locals — they always have stories.']]},
       { id: id+'_bard', x:3, y:7, name:'Wandering Bard', sprite:'cricket',
         dialogue:[['~♪ Oh brave hero, venture forth! ~♪','~♪ Defeat the beast of dreadful worth! ~♪','I compose ballads about adventurers like you!']]},
       { id: id+'_drunk', x:9, y:7, name:'Tipsy Patron', sprite:'blow_fly',
-        dialogue:[['*hic* I sheen the boss once! Huge it wash!','*hic* You should... you should totally fight it.','*hic* Put it on my tab...']]},
+        dialogue:[['*hic* I sheen the boss once! Huge it wash!','*hic* You should totally fight it.']]},
       { id: id+'_informant', x:9, y:4, name:'Shady Figure', sprite:'assassin_bug',
-        dialogue:[['Psst... I have information for the right price.','The boss has a weak spot. Everyone does.','Charge attacks deal extra damage. Use them wisely.']]},
+        dialogue:[['Psst... I have information for the right price.','The boss has a weak spot.','Charge attacks deal extra damage. Use them wisely.']]},
     );
   });
 
@@ -606,13 +565,13 @@ function defVillage(id, name, theme, bossType, bossName, orbColor, npcData, exit
     clearRect(a.tiles, 1, 1, 10, 8, 3);
     for (let x = 2; x <= 8; x++) a.tiles[2][x] = 1;
     a.tiles[2][5] = 3;
-    a.tiles[5][2] = 1; a.tiles[5][9] = 1; // Display racks
+    a.tiles[5][2] = 1; a.tiles[5][9] = 1;
     a.transitions.push({ x: 5, y: 9, target: id, tx: 25, ty: 23 });
     a.npcs.push(
       { id: id+'_weaponsmith', x:5, y:1, name:'Weaponsmith', sprite:'stag_beetle',
-        dialogue:[['Blades, bludgeons, and bows! Take your pick.','A sharp weapon is a warrior\'s best friend.','The boss won\'t know what hit it!']], isShop:true, shopId:id },
+        dialogue:[['Blades, bludgeons, and bows! Take your pick.','A sharp weapon is a warrior\'s best friend.']], isShop:true, shopId:id },
       { id: id+'_weapons_asst', x:3, y:6, name:'Weapon Polisher', sprite:'click_beetle',
-        dialogue:[['I keep every weapon here razor-sharp.','Test one on the training dummies outside!']]},
+        dialogue:[['I keep every weapon here razor-sharp.']]},
     );
   });
 
@@ -624,7 +583,7 @@ function defVillage(id, name, theme, bossType, bossName, orbColor, npcData, exit
     a.transitions.push({ x: 5, y: 9, target: id, tx: 38, ty: 23 });
     a.npcs.push(
       { id: id+'_armorer', x:5, y:1, name:'Master Armorer', sprite:'tortoise_beetle',
-        dialogue:[['Defense wins battles! Browse my armor.','Each piece is forged to deflect the worst attacks.','The right armor could save your life against the boss.']], isShop:true, shopId:id },
+        dialogue:[['Defense wins battles! Browse my armor.','Each piece is forged to deflect the worst attacks.']], isShop:true, shopId:id },
       { id: id+'_armortest', x:7, y:6, name:'Armor Tester', sprite:'pill_bug',
         dialogue:[['I test every piece before it goes on sale.','Jumped on, smashed, and poked. Only the best survives!']]},
     );
@@ -633,181 +592,173 @@ function defVillage(id, name, theme, bossType, bossName, orbColor, npcData, exit
   // --- POTION SHOP ---
   defArea(id + '_potion', name + ' — Potion Shop', 11, 10, theme, a => {
     clearRect(a.tiles, 1, 1, 9, 8, 3);
-    for (let y = 2; y <= 5; y++) { a.tiles[y][2] = 1; a.tiles[y][8] = 1; } // Shelves
+    for (let y = 2; y <= 5; y++) { a.tiles[y][2] = 1; a.tiles[y][8] = 1; }
     a.transitions.push({ x: 5, y: 9, target: id, tx: 60, ty: 23 });
     a.npcs.push(
       { id: id+'_potioneer', x:5, y:2, name:'Potioneer', sprite:'mantis',
-        dialogue:[['Potions for every ailment and adventure!','Healing draughts, strength tonics, speed elixirs...','Stock up before facing the boss!']], isShop:true, shopId:id },
+        dialogue:[['Potions for every ailment and adventure!','Stock up before facing the boss!']], isShop:true, shopId:id },
       { id: id+'_taster', x:3, y:7, name:'Potion Taster', sprite:'caterpillar',
-        dialogue:[['I taste-test the new brews. The last one turned me green.','...I think it wore off. Mostly.']]},
+        dialogue:[['I taste-test the new brews. The last one turned me green.']]},
     );
   });
 
   // --- MAGIC SHOP ---
   defArea(id + '_magic', name + ' — Magic Shop', 12, 10, theme, a => {
     clearRect(a.tiles, 1, 1, 10, 8, 3);
-    a.tiles[3][3] = 1; a.tiles[3][5] = 1; a.tiles[3][7] = 1; // Display cases
+    a.tiles[3][3] = 1; a.tiles[3][5] = 1; a.tiles[3][7] = 1;
     a.tiles[6][3] = 1; a.tiles[6][8] = 1;
     a.transitions.push({ x: 5, y: 9, target: id, tx: 75, ty: 23 });
     a.npcs.push(
       { id: id+'_wizard', x:5, y:2, name:'Arcane Dealer', sprite:'atlas_moth',
-        dialogue:[['Enchantments, scrolls, and magical trinkets!','The orbs are the ultimate magical artifacts.','My wares pale in comparison... but they help!']], isShop:true, shopId:id },
+        dialogue:[['Enchantments, scrolls, and magical trinkets!','My wares pale compared to the orbs... but they help!']], isShop:true, shopId:id },
       { id: id+'_familiar', x:8, y:6, name:'Shop Familiar', sprite:'spider',
-        dialogue:[['I am bound to this shop. I watch over the inventory.','Touch anything without paying and I will know.']]},
-    );
-  });
-
-  // --- BLACKSMITH ---
-  defArea(id + '_smithy', name + ' — Blacksmith', 12, 10, theme, a => {
-    clearRect(a.tiles, 1, 1, 10, 8, 3);
-    a.tiles[2][2] = 1; a.tiles[2][3] = 1; // Forge
-    a.tiles[5][7] = 1; a.tiles[5][8] = 1; // Anvil area
-    a.transitions.push({ x: 5, y: 9, target: id, tx: 10, ty: 37 });
-    a.npcs.push(
-      { id: id+'_blacksmith', x:3, y:2, name:'Master Smith', sprite:'rhinoceros_beetle',
-        dialogue:[['The forge burns hot today! Good for tempering.','I make the finest weapons and armor in the land.','Buy from the shop — my work speaks for itself.']]},
-      { id: id+'_striker', x:7, y:4, name:'Striker', sprite:'dung_beetle',
-        dialogue:[['I swing the heavy hammer for the master.','My arms are the strongest in the village!','The boss would not stand a chance against my hammer.']]},
+        dialogue:[['I am bound to this shop. I watch over the inventory.']]},
     );
   });
 
   // --- JEWELER ---
   defArea(id + '_jeweler', name + ' — Jeweler', 11, 10, theme, a => {
     clearRect(a.tiles, 1, 1, 9, 8, 3);
-    a.tiles[3][3] = 1; a.tiles[3][7] = 1; // Display cases
-    a.tiles[6][5] = 1; // Central worktable
-    a.transitions.push({ x: 5, y: 9, target: id, tx: 87, ty: 37 });
+    a.tiles[3][3] = 1; a.tiles[3][7] = 1;
+    a.tiles[6][5] = 1;
+    a.transitions.push({ x: 5, y: 9, target: id, tx: 89, ty: 23 });
     a.npcs.push(
       { id: id+'_gemcutter', x:5, y:2, name:'Master Jeweler', sprite:'jewel_beetle',
-        dialogue:[['I cut gems with exquisite precision.','The orbs themselves are perfect gems — divine craftsmanship.','If you bring one back, I could examine it!']]},
+        dialogue:[['I cut gems with exquisite precision.','The orbs themselves are perfect gems — divine craftsmanship.']]},
       { id: id+'_appraiser', x:7, y:6, name:'Gem Appraiser', sprite:'jewel_beetle',
-        dialogue:[['I evaluate the worth of precious stones.','Coins you find may contain traces of rare minerals.','Every gem has a story if you look closely enough.']]},
+        dialogue:[['I evaluate the worth of precious stones.','Every gem has a story if you look closely enough.']]},
     );
   });
 
-  // --- TAILOR ---
-  defArea(id + '_tailor', name + ' — Tailor', 12, 10, theme, a => {
+  // --- BLACKSMITH ---
+  defArea(id + '_smithy', name + ' — Blacksmith', 12, 10, theme, a => {
     clearRect(a.tiles, 1, 1, 10, 8, 3);
-    a.tiles[3][2] = 1; a.tiles[3][3] = 1; // Loom
-    a.tiles[6][7] = 1; a.tiles[6][8] = 1; // Mannequins
-    a.transitions.push({ x: 5, y: 9, target: id, tx: 10, ty: 47 });
+    a.tiles[2][2] = 1; a.tiles[2][3] = 1;
+    a.tiles[5][7] = 1; a.tiles[5][8] = 1;
+    a.transitions.push({ x: 5, y: 9, target: id, tx: 10, ty: 37 });
     a.npcs.push(
-      { id: id+'_tailor_npc', x:4, y:2, name:'Village Tailor', sprite:'silkworm',
-        dialogue:[['I weave the finest fabrics in the land!','Silk from the forest, dyed with rare pigments.','Fashion is armor for the soul, darling.']]},
-      { id: id+'_seamstress', x:8, y:5, name:'Seamstress', sprite:'orb_weaver',
-        dialogue:[['I stitch repairs on adventurer gear.','You would be surprised what comes in here.','Acid burns, claw marks, scorch holes...']]},
+      { id: id+'_blacksmith', x:3, y:2, name:'Master Smith', sprite:'rhinoceros_beetle',
+        dialogue:[['The forge burns hot today! Good for tempering.','I make the finest weapons and armor in the land.']]},
+      { id: id+'_striker', x:7, y:4, name:'Striker', sprite:'dung_beetle',
+        dialogue:[['I swing the heavy hammer for the master.','My arms are the strongest in the village!']]},
     );
   });
 
   // --- ALCHEMIST LAB ---
   defArea(id + '_alchemist', name + ' — Alchemist Lab', 12, 10, theme, a => {
     clearRect(a.tiles, 1, 1, 10, 8, 3);
-    // Lab benches
     for (let x = 2; x <= 4; x++) a.tiles[3][x] = 1;
     for (let x = 7; x <= 9; x++) a.tiles[3][x] = 1;
-    a.tiles[6][5] = 1; // Central cauldron
-    a.transitions.push({ x: 5, y: 9, target: id, tx: 87, ty: 47 });
+    a.tiles[6][5] = 1;
+    a.transitions.push({ x: 5, y: 9, target: id, tx: 89, ty: 37 });
     a.npcs.push(
       { id: id+'_alchemist_npc', x:5, y:2, name:'Master Alchemist', sprite:'scorpion',
-        dialogue:[['Transmutation! Distillation! Sublimation!','I study the fundamental forces of nature.','The orbs contain pure elemental essence — fascinating.']]},
+        dialogue:[['Transmutation! Distillation! Sublimation!','The orbs contain pure elemental essence — fascinating.']]},
       { id: id+'_labrat', x:3, y:7, name:'Lab Assistant', sprite:'mite',
-        dialogue:[['Last experiment turned my antennae purple.','The master says that is a sign of success.','I am not so sure...']]},
+        dialogue:[['Last experiment turned my antennae purple.','The master says that is a sign of success.']]},
+    );
+  });
+
+  // --- TAILOR ---
+  defArea(id + '_tailor', name + ' — Tailor', 12, 10, theme, a => {
+    clearRect(a.tiles, 1, 1, 10, 8, 3);
+    a.tiles[3][2] = 1; a.tiles[3][3] = 1;
+    a.tiles[6][7] = 1; a.tiles[6][8] = 1;
+    a.transitions.push({ x: 5, y: 9, target: id, tx: 10, ty: 49 });
+    a.npcs.push(
+      { id: id+'_tailor_npc', x:4, y:2, name:'Village Tailor', sprite:'orb_weaver',
+        dialogue:[['I weave the finest fabrics in the land!','Fashion is armor for the soul, darling.']]},
+      { id: id+'_seamstress', x:8, y:5, name:'Seamstress', sprite:'crab_spider',
+        dialogue:[['I stitch repairs on adventurer gear.','Acid burns, claw marks, scorch holes...']]},
     );
   });
 
   // --- ENCHANTER ---
   defArea(id + '_enchanter', name + ' — Enchanter', 12, 10, theme, a => {
     clearRect(a.tiles, 1, 1, 10, 8, 3);
-    a.tiles[3][5] = 1; // Enchanting table
-    a.tiles[2][2] = 1; a.tiles[2][8] = 1; // Crystal stands
-    a.transitions.push({ x: 5, y: 9, target: id, tx: 87, ty: 57 });
+    a.tiles[3][5] = 1;
+    a.tiles[2][2] = 1; a.tiles[2][8] = 1;
+    a.transitions.push({ x: 5, y: 9, target: id, tx: 89, ty: 49 });
     a.npcs.push(
       { id: id+'_enchanter_npc', x:5, y:2, name:'Enchantress', sprite:'luna_moth',
-        dialogue:[['I weave magic into objects, giving them power.','Each orb radiates an enchantment field.','Without them, our existing enchantments slowly fade.']]},
+        dialogue:[['I weave magic into objects, giving them power.','Without the orbs, our enchantments slowly fade.']]},
       { id: id+'_familiar2', x:8, y:6, name:'Enchanted Sprite', sprite:'firefly',
-        dialogue:[['I was once a regular firefly!','The enchantress gave me sentience.','It is both wonderful and terrifying.']]},
+        dialogue:[['I was once a regular firefly!','The enchantress gave me sentience.']]},
     );
   });
 
   // --- LIBRARY ---
   defArea(id + '_library', name + ' — Library', 12, 10, theme, a => {
     clearRect(a.tiles, 1, 1, 10, 8, 3);
-    // Bookshelves
     for (let y = 2; y <= 7; y++) { a.tiles[y][2] = 1; a.tiles[y][9] = 1; }
-    a.tiles[4][5] = 1; a.tiles[4][6] = 1; // Reading table
-    a.transitions.push({ x: 5, y: 9, target: id, tx: 10, ty: 57 });
+    a.tiles[4][5] = 1; a.tiles[4][6] = 1;
+    a.transitions.push({ x: 5, y: 9, target: id, tx: 10, ty: 61 });
     a.npcs.push(
-      { id: id+'_librarian', x:5, y:2, name:'Head Librarian', sprite:'bookworm',
-        dialogue:[['Shh! This is a place of learning.','I have records of every boss weakness.','Read the bestiary before fighting — knowledge saves lives.']]},
+      { id: id+'_librarian', x:5, y:2, name:'Head Librarian', sprite:'silverfish',
+        dialogue:[['Shh! This is a place of learning.','I have records of every boss weakness.','Read the bestiary before fighting.']]},
       { id: id+'_scholar', x:3, y:5, name:'Orb Scholar', sprite:'pill_bug',
         dialogue:[['The Orbs of Power date back millennia.','Created by the Ancient Ones to maintain balance.','Six orbs, six villages, one Great Tree.']]},
-      { id: id+'_archivist', x:8, y:5, name:'Archivist', sprite:'silverfish',
-        dialogue:[['I preserve ancient manuscripts in this archive.','Some texts describe the world before the darkness.','It was... beautiful.']]},
+      { id: id+'_archivist', x:8, y:5, name:'Archivist', sprite:'bookworm',
+        dialogue:[['I preserve ancient manuscripts in this archive.','Some texts describe the world before the darkness.']]},
     );
   });
 
   // --- MUSEUM ---
   defArea(id + '_museum', name + ' — Museum', 12, 10, theme, a => {
     clearRect(a.tiles, 1, 1, 10, 8, 3);
-    // Display pedestals
     a.tiles[3][3] = 1; a.tiles[3][5] = 1; a.tiles[3][7] = 1;
     a.tiles[6][3] = 1; a.tiles[6][5] = 1; a.tiles[6][7] = 1;
-    a.transitions.push({ x: 5, y: 9, target: id, tx: 25, ty: 57 });
+    a.transitions.push({ x: 5, y: 9, target: id, tx: 25, ty: 61 });
     a.npcs.push(
       { id: id+'_curator', x:9, y:2, name:'Museum Curator', sprite:'jewel_beetle',
-        dialogue:[['Welcome! We preserve the village heritage.','These display cases hold artifacts from before the darkness.','Each orb was once kept safely in its village temple.']]},
+        dialogue:[['Welcome! We preserve the village heritage.','Each orb was once kept safely in its village temple.']]},
       { id: id+'_guide', x:4, y:7, name:'Museum Guide', sprite:'ladybug',
-        dialogue:[['This exhibit shows the original Orb Guardian.','The bosses we face today are corrupted versions.','They were once protectors, not tyrants.']]},
+        dialogue:[['This exhibit shows the original Orb Guardian.','The bosses we face today are corrupted versions.']]},
     );
   });
 
   // --- THEATER ---
   defArea(id + '_theater', name + ' — Theater', 12, 10, theme, a => {
     clearRect(a.tiles, 1, 1, 10, 8, 3);
-    // Stage
     for (let x = 3; x <= 8; x++) a.tiles[3][x] = 1;
     a.tiles[3][5] = 3; a.tiles[3][6] = 3;
-    // Seats
     a.tiles[6][3] = 1; a.tiles[6][8] = 1;
-    a.transitions.push({ x: 5, y: 9, target: id, tx: 38, ty: 57 });
+    a.transitions.push({ x: 5, y: 9, target: id, tx: 38, ty: 61 });
     a.npcs.push(
       { id: id+'_actor', x:5, y:2, name:'Lead Actor', sprite:'morpho',
-        dialogue:[['The show must go on! Even in dark times.','I perform tales of ancient heroes defeating great evil.','Perhaps you will be the next legend I portray!']]},
+        dialogue:[['The show must go on! Even in dark times.','Perhaps you will be the next legend I portray!']]},
       { id: id+'_director', x:8, y:7, name:'Director', sprite:'cricket',
-        dialogue:[['We stage plays about the Orbs of Power.','The audience loves a good hero story.','Will you give us a happy ending to perform?']]},
+        dialogue:[['We stage plays about the Orbs of Power.','Will you give us a happy ending to perform?']]},
     );
   });
 
   // --- CONCERT HALL ---
   defArea(id + '_concert', name + ' — Concert Hall', 12, 10, theme, a => {
     clearRect(a.tiles, 1, 1, 10, 8, 3);
-    // Stage platform
     for (let x = 3; x <= 8; x++) a.tiles[2][x] = 1;
     a.tiles[2][5] = 3;
-    // Audience area
     a.tiles[5][3] = 1; a.tiles[5][8] = 1;
     a.tiles[7][3] = 1; a.tiles[7][8] = 1;
-    a.transitions.push({ x: 5, y: 9, target: id, tx: 61, ty: 57 });
+    a.transitions.push({ x: 5, y: 9, target: id, tx: 61, ty: 61 });
     a.npcs.push(
       { id: id+'_conductor', x:5, y:2, name:'Conductor', sprite:'cicada',
-        dialogue:[['Music is the universal language of bugs!','My symphony tells the story of our struggle.','When the orb returns, I will compose a victory anthem!']]},
+        dialogue:[['Music is the universal language of bugs!','When the orb returns, I will compose a victory anthem!']]},
       { id: id+'_musician', x:3, y:4, name:'First Violin', sprite:'katydid',
-        dialogue:[['I play melodies that soothe the weary soul.','Even in dark times, music brings light.']]},
+        dialogue:[['I play melodies that soothe the weary soul.']]},
     );
   });
 
   // --- ART GALLERY ---
   defArea(id + '_gallery', name + ' — Art Gallery', 11, 10, theme, a => {
     clearRect(a.tiles, 1, 1, 9, 8, 3);
-    // Paintings (walls)
     a.tiles[2][2] = 1; a.tiles[2][5] = 1; a.tiles[2][8] = 1;
     a.tiles[5][2] = 1; a.tiles[5][5] = 1; a.tiles[5][8] = 1;
-    a.transitions.push({ x: 5, y: 9, target: id, tx: 74, ty: 57 });
+    a.transitions.push({ x: 5, y: 9, target: id, tx: 74, ty: 61 });
     a.npcs.push(
       { id: id+'_artist', x:5, y:3, name:'Gallery Curator', sprite:'swallowtail',
-        dialogue:[['Art captures what words cannot express.','This painting shows the village before the corruption.','Look at how vibrant the colors once were...']]},
+        dialogue:[['Art captures what words cannot express.','This painting shows the village before the corruption.']]},
       { id: id+'_painter', x:8, y:7, name:'Visiting Painter', sprite:'damselfly',
-        dialogue:[['I paint scenes from every village I visit.','Each place has its own beauty, even in darkness.','I hope my paintings inspire hope.']]},
+        dialogue:[['I paint scenes from every village I visit.','I hope my paintings inspire hope.']]},
     );
   });
 
@@ -815,10 +766,10 @@ function defVillage(id, name, theme, bossType, bossName, orbColor, npcData, exit
   defArea(id + '_home1', name + ' — Cozy Cottage', 9, 9, theme, a => {
     clearRect(a.tiles, 1, 1, 7, 7, 3);
     a.tiles[2][2] = 1; a.tiles[2][6] = 1;
-    a.transitions.push({ x: 4, y: 8, target: id, tx: 8, ty: 66 });
+    a.transitions.push({ x: 4, y: 8, target: id, tx: 8, ty: 70 });
     a.npcs.push(
       { id: id+'_resident1', x:4, y:3, name:'Homebody', sprite:'ladybug',
-        dialogue:[['Oh, a visitor! How exciting!','I do not venture outside much anymore.','The creatures near the village scare me.']]},
+        dialogue:[['Oh, a visitor! How exciting!','The creatures near the village scare me.']]},
       { id: id+'_child1', x:5, y:5, name:'Curious Larva', sprite:'caterpillar',
         dialogue:[['Are you an adventurer? So cool!','When I grow up I want to explore too!']]},
     );
@@ -828,12 +779,12 @@ function defVillage(id, name, theme, bossType, bossName, orbColor, npcData, exit
   defArea(id + '_home2', name + ' — Warm Burrow', 9, 9, theme, a => {
     clearRect(a.tiles, 1, 1, 7, 7, 3);
     a.tiles[2][3] = 1; a.tiles[2][4] = 1;
-    a.transitions.push({ x: 4, y: 8, target: id, tx: 19, ty: 66 });
+    a.transitions.push({ x: 4, y: 8, target: id, tx: 19, ty: 70 });
     a.npcs.push(
       { id: id+'_resident2', x:3, y:4, name:'Old Timer', sprite:'beetle_elder',
-        dialogue:[['Back in my day, there were no bosses.','The darkness crept in slowly over the generations.','Now even our orb is stolen. Terrible times.']]},
+        dialogue:[['Back in my day, there were no bosses.','The darkness crept in slowly over the generations.']]},
       { id: id+'_grandchild', x:5, y:6, name:'Grandchild', sprite:'aphid',
-        dialogue:[['Grandpa tells the BEST stories!','Did you know bugs used to fly to the sun?','...Okay maybe not that one.']]},
+        dialogue:[['Grandpa tells the BEST stories!','Did you know bugs used to fly to the sun?']]},
     );
   });
 
@@ -841,10 +792,10 @@ function defVillage(id, name, theme, bossType, bossName, orbColor, npcData, exit
   defArea(id + '_home3', name + ' — Quiet Dwelling', 9, 9, theme, a => {
     clearRect(a.tiles, 1, 1, 7, 7, 3);
     a.tiles[2][2] = 1; a.tiles[2][6] = 1;
-    a.transitions.push({ x: 4, y: 8, target: id, tx: 30, ty: 66 });
+    a.transitions.push({ x: 4, y: 8, target: id, tx: 30, ty: 70 });
     a.npcs.push(
       { id: id+'_resident3', x:4, y:3, name:'Retired Scout', sprite:'walking_stick',
-        dialogue:[['I patrolled these lands in my youth.','Now my legs do not carry me as they used to.','But I can share what I know about the boss.']]},
+        dialogue:[['I patrolled these lands in my youth.','But I can share what I know about the boss.']]},
     );
   });
 
@@ -852,12 +803,12 @@ function defVillage(id, name, theme, bossType, bossName, orbColor, npcData, exit
   defArea(id + '_home4', name + ' — Warm Nook', 9, 9, theme, a => {
     clearRect(a.tiles, 1, 1, 7, 7, 3);
     a.tiles[3][2] = 1; a.tiles[3][6] = 1;
-    a.transitions.push({ x: 4, y: 8, target: id, tx: 41, ty: 66 });
+    a.transitions.push({ x: 4, y: 8, target: id, tx: 59, ty: 70 });
     a.npcs.push(
       { id: id+'_resident4', x:3, y:4, name:'Young Larva', sprite:'worm',
-        dialogue:[['I am still growing! One day I will be big!','My parents say a hero will come to save us.','Is that you?!']]},
+        dialogue:[['I am still growing! One day I will be big!','My parents say a hero will come to save us.']]},
       { id: id+'_parent', x:5, y:2, name:'Caring Parent', sprite:'moth',
-        dialogue:[['Please be careful out there.','My little one looks up to adventurers.','Defeat the boss and give them hope.']]},
+        dialogue:[['Please be careful out there.','Defeat the boss and give them hope.']]},
     );
   });
 
@@ -865,81 +816,10 @@ function defVillage(id, name, theme, bossType, bossName, orbColor, npcData, exit
   defArea(id + '_home5', name + ' — Snug Hideaway', 9, 9, theme, a => {
     clearRect(a.tiles, 1, 1, 7, 7, 3);
     a.tiles[3][4] = 1;
-    a.transitions.push({ x: 4, y: 8, target: id, tx: 59, ty: 66 });
+    a.transitions.push({ x: 4, y: 8, target: id, tx: 70, ty: 70 });
     a.npcs.push(
       { id: id+'_resident5', x:4, y:3, name:'Dreamer', sprite:'glowworm',
-        dialogue:[['I dream of a world without fear.','The orbs once kept the balance.','Someday they will shine again. I believe it.']]},
-    );
-  });
-
-  // --- WATCHTOWER ---
-  defArea(id + '_watchtower', name + ' — Watchtower', 10, 9, theme, a => {
-    clearRect(a.tiles, 1, 1, 8, 7, 3);
-    a.tiles[3][4] = 1; a.tiles[3][5] = 1;
-    a.transitions.push({ x: 4, y: 8, target: id, tx: 9, ty: 76 });
-    a.npcs.push(
-      { id: id+'_lookout', x:4, y:2, name:'Tower Guard', sprite:'dragonfly',
-        dialogue:[['From up here I can see the whole area.','Enemy patrols grow larger each day.','We need our orb back to restore the barrier.']]},
-      { id: id+'_spotter', x:7, y:5, name:'Signal Keeper', sprite:'firefly',
-        dialogue:[['I flash warnings when enemies approach.','My light saves lives every single day.','But it is getting harder to keep up...']]},
-    );
-  });
-
-  // --- BARRACKS ---
-  defArea(id + '_barracks', name + ' — Barracks', 12, 9, theme, a => {
-    clearRect(a.tiles, 1, 1, 10, 7, 3);
-    // Bunks
-    a.tiles[2][2] = 1; a.tiles[2][4] = 1; a.tiles[2][7] = 1; a.tiles[2][9] = 1;
-    a.tiles[5][2] = 1; a.tiles[5][4] = 1; a.tiles[5][7] = 1; a.tiles[5][9] = 1;
-    a.transitions.push({ x: 5, y: 8, target: id, tx: 25, ty: 76 });
-    a.npcs.push(
-      { id: id+'_captain', x:5, y:3, name:'Guard Captain', sprite:'soldier_beetle',
-        dialogue:[['I lead the village defense force.','We hold the line, but we cannot defeat the boss alone.','An outsider might be what we need...']]},
-      { id: id+'_guard1', x:3, y:6, name:'Resting Guard', sprite:'ant',
-        dialogue:[['Just came off patrol. So tired.','The enemies never rest, so neither can we.']]},
-      { id: id+'_guard2', x:8, y:6, name:'Eager Guard', sprite:'wasp',
-        dialogue:[['I cannot wait for my next patrol!','Every enemy defeated makes the village safer.']]},
-    );
-  });
-
-  // --- TRAINING GROUND ---
-  defArea(id + '_training', name + ' — Training Ground', 14, 9, theme, a => {
-    clearRect(a.tiles, 1, 1, 12, 7, 0);
-    // Training dummies
-    a.tiles[3][3] = 1; a.tiles[3][10] = 1;
-    a.tiles[5][6] = 1; a.tiles[5][7] = 1;
-    a.transitions.push({ x: 6, y: 8, target: id, tx: 44, ty: 76 });
-    a.npcs.push(
-      { id: id+'_trainer', x:6, y:2, name:'Combat Trainer', sprite:'hercules_beetle',
-        dialogue:[['Practice your attacks on these dummies!','Press SPACE to attack. Hold SPACE for a charged strike!','You will need all your skill against the boss.']]},
-    );
-    a.enemies.push({ type: 'wasp', x: 3, y: 5 }, { type: 'wasp', x: 10, y: 5 });
-  });
-
-  // --- FARM ---
-  defArea(id + '_farm', name + ' — Farm', 12, 9, theme, a => {
-    clearRect(a.tiles, 1, 1, 10, 7, 0);
-    // Crop rows
-    for (let x = 2; x <= 9; x++) { a.tiles[3][x] = 5; a.tiles[5][x] = 5; }
-    a.transitions.push({ x: 5, y: 8, target: id, tx: 65, ty: 76 });
-    a.npcs.push(
-      { id: id+'_farmer', x:5, y:2, name:'Head Farmer', sprite:'dung_beetle',
-        dialogue:[['The crops struggle without the orb\'s blessing.','We used to have bountiful harvests.','Now we barely grow enough to feed the village.']]},
-      { id: id+'_farmhand', x:8, y:4, name:'Farmhand', sprite:'earthworm',
-        dialogue:[['I tend the soil day and night.','Good earth makes good crops.','If only the corruption would stop spreading...']]},
-    );
-  });
-
-  // --- WAREHOUSE ---
-  defArea(id + '_warehouse', name + ' — Warehouse', 12, 9, theme, a => {
-    clearRect(a.tiles, 1, 1, 10, 7, 3);
-    // Crates
-    a.tiles[2][2] = 1; a.tiles[2][4] = 1; a.tiles[2][7] = 1; a.tiles[2][9] = 1;
-    a.tiles[5][2] = 1; a.tiles[5][4] = 1; a.tiles[5][7] = 1; a.tiles[5][9] = 1;
-    a.transitions.push({ x: 5, y: 8, target: id, tx: 83, ty: 76 });
-    a.npcs.push(
-      { id: id+'_storekeeper', x:5, y:3, name:'Warehouse Keeper', sprite:'termite',
-        dialogue:[['All village supplies stored and catalogued.','We ration carefully in these difficult times.','Coins from defeated enemies help us resupply.']]},
+        dialogue:[['I dream of a world without fear.','Someday the orbs will shine again. I believe it.']]},
     );
   });
 
@@ -968,283 +848,284 @@ function defVillage(id, name, theme, bossType, bossName, orbColor, npcData, exit
 }
 
 // ===================================================================
-// 6 VILLAGES — 35+ outdoor NPCs each (~215 outdoor + ~90 interior = 305+ total)
+// 6 VILLAGES — 36 outdoor NPCs each = 216 outdoor + ~85 interior = 301 total
 // ===================================================================
 
 defVillage('treetop_village', 'Treetop Village', 'treetop', 'thornclaw', 'Thornclaw', '#d4aa40', [
-  // Town Square NPCs
+  // === TOWN SQUARE ===
   { x: 44, y: 36, name: 'Branch Walker', sprite: 'walking_stick', dialogue: [['Welcome to the treetops! Watch your step.', 'The puzzle switches are hidden around the village.', 'Activate them in order: LEFT, RIGHT, then CENTER.']] },
   { x: 56, y: 36, name: 'Nest Builder', sprite: 'orb_weaver', dialogue: [['Thornclaw guards the golden orb in the arena to the north.', 'Solve the puzzle switches to open the arena door.', 'Be prepared — Thornclaw is ruthless.']] },
   { x: 50, y: 42, name: 'Leaf Dancer', sprite: 'lacewing', dialogue: [['The switches glow when activated in the right order!', 'Wrong order resets them all. Be careful!']] },
   { x: 50, y: 32, name: 'Fountain Keeper', sprite: 'water_strider', dialogue: [['The fountain collects dew from the highest leaves.', 'It is the purest water in all the forest.']] },
-  // Canopy District
+  // === CANOPY DISTRICT ===
   { x: 25, y: 20, name: 'Old Weaver', sprite: 'garden_spider', dialogue: [['I miss the days before Thornclaw moved in...', 'The golden orb kept our bridges strong.', 'Without it, the walkways grow brittle.']] },
-  { x: 75, y: 20, name: 'Canopy Scout', sprite: 'dragonfly', dialogue: [['I patrol the treetop edges every dawn.', 'The views from up here are breathtaking!', 'But watch for wasps near the outer branches.']] },
+  { x: 75, y: 20, name: 'Canopy Scout', sprite: 'dragonfly', dialogue: [['I patrol the treetop edges every dawn.', 'Watch for wasps near the outer branches.']] },
   { x: 50, y: 10, name: 'Bark Carver', sprite: 'bark_beetle', dialogue: [['I carve pathways through the great branches.', 'The tavern has good nectar if you need rest.']] },
-  { x: 85, y: 10, name: 'Wind Reader', sprite: 'damselfly', dialogue: [['The wind carries stories to those who listen.', 'A storm approaches from the north...', 'Thornclaw grows restless before storms.']] },
-  { x: 15, y: 10, name: 'Rope Bridge Keeper', sprite: 'orb_weaver', dialogue: [['The bridges here are woven from spider silk.', 'Strong as iron but light as a feather!', 'The golden orb used to reinforce them magically.']] },
-  // Market Area
+  { x: 85, y: 10, name: 'Wind Reader', sprite: 'damselfly', dialogue: [['The wind carries stories to those who listen.', 'Thornclaw grows restless before storms.']] },
+  { x: 15, y: 10, name: 'Rope Bridge Keeper', sprite: 'orb_weaver', dialogue: [['The bridges here are woven from spider silk.', 'The golden orb used to reinforce them magically.']] },
+  // === MARKET AREA ===
   { x: 73, y: 38, name: 'Honey Vendor', sprite: 'bee', dialogue: [['Sweet honeydew for sale! Freshly gathered!', 'Nothing like a drop of honey before battle.']] },
-  { x: 76, y: 42, name: 'Silk Trader', sprite: 'silkworm', dialogue: [['Fine silk from the highest branches!', 'Lightweight yet strong — perfect for adventurers.']] },
-  // Garden Area
-  { x: 24, y: 38, name: 'Garden Tender', sprite: 'leafhopper', dialogue: [['I tend the hanging gardens here.', 'Even in dark times, beauty persists.', 'The flowers remember the orb\'s warmth.']] },
-  { x: 24, y: 42, name: 'Seedling Guard', sprite: 'stag_beetle', dialogue: [['I guard the seedling nursery from pests.', 'New trees must grow to replace the old.', 'The golden orb accelerated their growth.']] },
-  // Culture District
-  { x: 30, y: 54, name: 'Canopy Singer', sprite: 'cicada', dialogue: [['My song carries through the treetops!', 'It warns others when enemies approach.', 'Music is both beauty and survival.']] },
-  { x: 65, y: 54, name: 'Lore Keeper', sprite: 'beetle_elder', dialogue: [['I keep the oral traditions of the treetop folk.', 'Stories of when the canopy touched the sky.', 'Before darkness, the trees grew endlessly upward.']] },
-  // Residential Area
-  { x: 48, y: 63, name: 'Pollen Bearer', sprite: 'bee', dialogue: [['I carry pollen between the great flower gardens.', 'Without pollination, the treetops would wither.']] },
-  { x: 70, y: 63, name: 'Nest Weaver', sprite: 'crab_spider', dialogue: [['I weave cozy nests from leaf fibers.', 'Each family has a unique pattern woven in.']] },
-  // Outskirts
-  { x: 30, y: 73, name: 'Village Guard', sprite: 'rhinoceros_beetle', dialogue: [['Halt! Welcome to Treetop Village.', 'The town square is ahead. Stay on the paths.', 'Report any enemy sightings to the barracks.']] },
-  { x: 70, y: 73, name: 'Vine Swinger', sprite: 'spider', dialogue: [['I travel between the branches by vine!', 'It is the fastest way around the canopy.', 'Want to race? Just kidding — focus on the quest!']] },
-  // Wanderers
-  { x: 15, y: 38, name: 'Sap Collector', sprite: 'aphid', dialogue: [['Tree sap is a delicacy up here.', 'I collect the sweetest from the oldest branches.']] },
-  { x: 85, y: 38, name: 'Edge Dweller', sprite: 'treehopper', dialogue: [['I live on the village outskirts by choice.', 'The quiet helps me think.', 'The enemies grow bolder though. Troubling.']] },
-  { x: 40, y: 48, name: 'Branch Mender', sprite: 'termite', dialogue: [['Broken branches threaten the village.', 'I patch them before they can fall.', 'Without the orb, they break faster than I can fix them.']] },
+  { x: 76, y: 44, name: 'Silk Trader', sprite: 'morpho', dialogue: [['Fine silk from the highest branches!', 'Lightweight yet strong — perfect for adventurers.']] },
+  // === GARDEN AREA ===
+  { x: 24, y: 38, name: 'Garden Tender', sprite: 'leafhopper', dialogue: [['I tend the hanging gardens here.', 'The flowers remember the orb\'s warmth.']] },
+  { x: 24, y: 44, name: 'Seedling Guard', sprite: 'stag_beetle', dialogue: [['I guard the seedling nursery from pests.', 'The golden orb accelerated their growth.']] },
+  // === CULTURE DISTRICT ===
+  { x: 30, y: 58, name: 'Canopy Singer', sprite: 'cicada', dialogue: [['My song carries through the treetops!', 'Music is both beauty and survival.']] },
+  { x: 65, y: 58, name: 'Lore Keeper', sprite: 'beetle_elder', dialogue: [['I keep the oral traditions of the treetop folk.', 'Before darkness, the trees grew endlessly upward.']] },
+  // === RESIDENTIAL AREA ===
+  { x: 48, y: 67, name: 'Pollen Bearer', sprite: 'bee', dialogue: [['I carry pollen between the great flower gardens.', 'Without pollination, the treetops would wither.']] },
+  { x: 72, y: 67, name: 'Nest Weaver', sprite: 'crab_spider', dialogue: [['I weave cozy nests from leaf fibers.', 'Each family has a unique pattern woven in.']] },
+  // === OUTSKIRTS ===
+  { x: 30, y: 76, name: 'Village Guard', sprite: 'rhinoceros_beetle', dialogue: [['Halt! Welcome to Treetop Village.', 'Report any enemy sightings to the barracks.']] },
+  { x: 70, y: 76, name: 'Vine Swinger', sprite: 'spider', dialogue: [['I travel between the branches by vine!', 'It is the fastest way around the canopy.']] },
+  // === WANDERERS ===
+  { x: 15, y: 40, name: 'Sap Collector', sprite: 'aphid', dialogue: [['Tree sap is a delicacy up here.', 'I collect the sweetest from the oldest branches.']] },
+  { x: 85, y: 40, name: 'Edge Dweller', sprite: 'treehopper', dialogue: [['I live on the village outskirts by choice.', 'The enemies grow bolder though. Troubling.']] },
+  { x: 40, y: 48, name: 'Branch Mender', sprite: 'termite', dialogue: [['Broken branches threaten the village.', 'Without the orb, they break faster than I can fix them.']] },
   { x: 60, y: 48, name: 'Dew Collector', sprite: 'mayfly', dialogue: [['I gather morning dew for the village water supply.', 'Each drop is precious at this height.']] },
-  { x: 90, y: 25, name: 'Lookout', sprite: 'hawk_moth', dialogue: [['From the edge I can see the forest floor far below.', 'Something dark stirs near the Great Tree...']] },
-  { x: 10, y: 55, name: 'Old Climber', sprite: 'beetle_elder', dialogue: [['I have climbed every branch of this great tree.', 'The secret is patience. Slow and steady.']] },
-  { x: 90, y: 55, name: 'Moss Gatherer', sprite: 'slug', dialogue: [['Moss grows thick on the north-facing branches.', 'Makes excellent bedding and bandages.']] },
-  { x: 50, y: 55, name: 'Young Explorer', sprite: 'butterfly', dialogue: [['I just got my wings! Everything is so exciting!', 'Have you seen the theater? The actor is amazing!']] },
-  { x: 35, y: 25, name: 'Canopy Philosopher', sprite: 'praying_mantis', dialogue: [['From the treetops, all problems look small.', 'But Thornclaw\'s shadow looms even here.', 'The orb is not just power — it is hope.']] },
+  { x: 90, y: 25, name: 'Lookout', sprite: 'moth', dialogue: [['From the edge I can see the forest floor far below.', 'Something dark stirs near the Great Tree...']] },
+  { x: 10, y: 58, name: 'Old Climber', sprite: 'beetle_elder', dialogue: [['I have climbed every branch of this great tree.', 'The secret is patience. Slow and steady.']] },
+  { x: 90, y: 58, name: 'Moss Gatherer', sprite: 'slug', dialogue: [['Moss grows thick on the north-facing branches.', 'Makes excellent bedding and bandages.']] },
+  { x: 35, y: 25, name: 'Canopy Philosopher', sprite: 'praying_mantis', dialogue: [['From the treetops, all problems look small.', 'The orb is not just power — it is hope.']] },
   { x: 65, y: 25, name: 'Acorn Stockpiler', sprite: 'weevil', dialogue: [['I hoard acorns for the lean seasons.', 'Without the orb, every season feels lean.']] },
-  { x: 15, y: 73, name: 'Night Patrol', sprite: 'firefly', dialogue: [['I light the village paths at twilight.', 'Without me, the dark would swallow the walkways.']] },
-  { x: 85, y: 73, name: 'Courier', sprite: 'hover_fly', dialogue: [['I carry messages between the villages.', 'The journey is dangerous but vital.', 'Hill Village sent word — they suffer too.']] },
+  { x: 15, y: 76, name: 'Night Patrol', sprite: 'firefly', dialogue: [['I light the village paths at twilight.', 'Without me, the dark would swallow the walkways.']] },
+  { x: 85, y: 76, name: 'Courier', sprite: 'hover_fly', dialogue: [['I carry messages between the villages.', 'Hill Village sent word — they suffer too.']] },
   { x: 42, y: 15, name: 'Web Architect', sprite: 'wolf_spider', dialogue: [['I design the structural webs that hold the village together.', 'Every strand is calculated for maximum strength.']] },
   { x: 58, y: 15, name: 'Resin Collector', sprite: 'scarab', dialogue: [['Tree resin makes the best adhesive.', 'I use it to seal cracks in the walkways.']] },
-  { x: 30, y: 63, name: 'Lullaby Singer', sprite: 'moth', dialogue: [['I sing the little ones to sleep each night.', 'My songs keep the nightmares at bay.', 'At least... they used to.']] },
-  { x: 80, y: 48, name: 'Platform Inspector', sprite: 'centipede', dialogue: [['I check every platform for structural weakness.', 'One rotten plank could spell disaster.', 'The golden orb kept the wood from decaying.']] },
+  { x: 30, y: 67, name: 'Lullaby Singer', sprite: 'moth', dialogue: [['I sing the little ones to sleep each night.', 'At least... my songs used to keep the nightmares at bay.']] },
+  { x: 80, y: 48, name: 'Platform Inspector', sprite: 'centipede', dialogue: [['I check every platform for structural weakness.', 'The golden orb kept the wood from decaying.']] },
+  { x: 50, y: 58, name: 'Young Explorer', sprite: 'butterfly', dialogue: [['I just got my wings! Everything is so exciting!', 'Have you seen the theater? The actor is amazing!']] },
+  { x: 42, y: 25, name: 'Leaf Presser', sprite: 'stick_bug', dialogue: [['I press leaves into paper for the library.', 'Knowledge must be preserved, even in dark times.']] },
 ], 'forest_crossroads');
 
 defVillage('hill_village', 'Hill Village', 'hill', 'stoneshell', 'Stoneshell', '#7a9a5a', [
-  // Town Square
-  { x: 44, y: 36, name: 'Hill Climber', sprite: 'grasshopper', dialogue: [['Hill Village sits atop the great mound.', 'Three switches control the arena gate.', 'The order is: LEFT first, CENTER, then RIGHT.']] },
-  { x: 56, y: 36, name: 'Boulder Bug', sprite: 'pill_bug', dialogue: [['Stoneshell has an impenetrable shell!', 'Attack when he charges — he gets dizzy after.', 'That is your window to strike hard.']] },
+  // === TOWN SQUARE ===
+  { x: 44, y: 36, name: 'Hill Climber', sprite: 'grasshopper', dialogue: [['Hill Village sits atop the great mound.', 'Puzzle order: LEFT first, CENTER, then RIGHT.']] },
+  { x: 56, y: 36, name: 'Boulder Bug', sprite: 'pill_bug', dialogue: [['Stoneshell has an impenetrable shell!', 'Attack when he charges — he gets dizzy after.']] },
   { x: 50, y: 42, name: 'Grass Runner', sprite: 'cricket', dialogue: [['The hills are beautiful but dangerous.', 'Stay on the paths if you value your legs.']] },
   { x: 50, y: 32, name: 'Stone Sculptor', sprite: 'hercules_beetle', dialogue: [['I carve the fountain stones into works of art.', 'Each piece tells a story of the hill folk.']] },
-  // Upper Slopes
+  // === UPPER SLOPES ===
   { x: 75, y: 10, name: 'Summit Sage', sprite: 'beetle_elder', dialogue: [['From the peak, I ponder the meaning of it all.', 'Stoneshell was once a gentle creature.', 'The corruption twisted him into a monster.']] },
-  { x: 25, y: 10, name: 'Hilltop Hermit', sprite: 'walking_stick', dialogue: [['I came here for the quiet and the views.', 'Then Stoneshell arrived. No more quiet.', 'No more views either — his dust clouds block them.']] },
+  { x: 25, y: 10, name: 'Hilltop Hermit', sprite: 'walking_stick', dialogue: [['I came here for the quiet and the views.', 'Then Stoneshell arrived. No more quiet.']] },
   { x: 50, y: 10, name: 'Stone Mason', sprite: 'hercules_beetle', dialogue: [['I build the terraced walls of our village.', 'Stone from the hillside is strong and plentiful.']] },
   { x: 85, y: 15, name: 'Kite Flyer', sprite: 'dragonfly', dialogue: [['The hilltop winds are perfect for kite flying!', 'On clear days you can see three other villages.']] },
-  { x: 15, y: 15, name: 'Burrow Digger', sprite: 'earthworm', dialogue: [['I dig tunnels through the hillside.', 'Found coins buried deep once!', 'Some walls might hide secrets too...']] },
-  // Market Area
+  { x: 15, y: 15, name: 'Burrow Digger', sprite: 'worm', dialogue: [['I dig tunnels through the hillside.', 'Found coins buried deep once!']] },
+  // === MARKET ===
   { x: 73, y: 38, name: 'Herb Seller', sprite: 'caterpillar', dialogue: [['Fresh herbs from the hillside meadows!', 'Mountain thyme, hill sage, boulder moss...']] },
-  { x: 76, y: 42, name: 'Wool Trader', sprite: 'moth', dialogue: [['I trade in the finest moth-silk wool.', 'Keeps you warm on the cold hilltops.']] },
-  // Garden Area
-  { x: 24, y: 38, name: 'Meadow Watcher', sprite: 'ladybug', dialogue: [['The meadow flowers bloom beautifully here.', 'If only the creatures would leave us in peace.', 'The green orb kept the meadows lush.']] },
-  { x: 24, y: 42, name: 'Boulder Spotter', sprite: 'millipede', dialogue: [['I keep watch for loose boulders.', 'One nearly crushed the barracks last week!', 'Stoneshell sends them rolling at us for fun.']] },
-  // Culture District
-  { x: 30, y: 54, name: 'Summit Singer', sprite: 'cicada', dialogue: [['I sing songs of the hills to brighten spirits!', 'Even in darkness, the hills stand strong.']] },
-  { x: 65, y: 54, name: 'History Keeper', sprite: 'snail', dialogue: [['Slow and steady wins the race, they say.', 'I have recorded every event in hill village history.', 'Shall I tell you about the founding?']] },
-  // Residential Area
-  { x: 48, y: 63, name: 'Rock Polisher', sprite: 'click_beetle', dialogue: [['I find rough stones and polish them smooth.', 'Each one becomes a gem in its own right.']] },
-  { x: 70, y: 63, name: 'Wildflower Planter', sprite: 'butterfly', dialogue: [['I plant wildflower seeds on every hillside.', 'Someday these slopes will burst with color again!']] },
-  // Outskirts
-  { x: 30, y: 73, name: 'Hill Guard', sprite: 'soldier_beetle', dialogue: [['Welcome, traveler! Hill Village lies ahead.', 'Visit the shop for supplies before facing the boss.']] },
-  { x: 70, y: 73, name: 'Dusk Patrol', sprite: 'firefly', dialogue: [['I light the village paths at twilight.', 'The hills are treacherous in the dark.']] },
-  // Wanderers
-  { x: 15, y: 38, name: 'Pebble Collector', sprite: 'dung_beetle', dialogue: [['I collect the smoothest pebbles from the hilltop.', 'Some say they have magical properties...']] },
-  { x: 85, y: 38, name: 'Wind Listener', sprite: 'luna_moth', dialogue: [['The wind carries messages from far away.', 'I hear the Great Tree calling for help...']] },
+  { x: 76, y: 44, name: 'Wool Trader', sprite: 'moth', dialogue: [['I trade in the finest moth-silk wool.', 'Keeps you warm on the cold hilltops.']] },
+  // === GARDEN ===
+  { x: 24, y: 38, name: 'Meadow Watcher', sprite: 'ladybug', dialogue: [['The meadow flowers bloom beautifully here.', 'The green orb kept the meadows lush.']] },
+  { x: 24, y: 44, name: 'Boulder Spotter', sprite: 'millipede', dialogue: [['I keep watch for loose boulders.', 'Stoneshell sends them rolling at us for fun.']] },
+  // === CULTURE ===
+  { x: 30, y: 58, name: 'Summit Singer', sprite: 'cicada', dialogue: [['I sing songs of the hills to brighten spirits!', 'Even in darkness, the hills stand strong.']] },
+  { x: 65, y: 58, name: 'History Keeper', sprite: 'snail', dialogue: [['Slow and steady wins the race, they say.', 'I have recorded every event in hill village history.']] },
+  // === RESIDENTIAL ===
+  { x: 48, y: 67, name: 'Rock Polisher', sprite: 'click_beetle', dialogue: [['I find rough stones and polish them smooth.', 'Each one becomes a gem in its own right.']] },
+  { x: 72, y: 67, name: 'Wildflower Planter', sprite: 'butterfly', dialogue: [['I plant wildflower seeds on every hillside.', 'Someday these slopes will burst with color again!']] },
+  // === OUTSKIRTS ===
+  { x: 30, y: 76, name: 'Hill Guard', sprite: 'rhinoceros_beetle', dialogue: [['Welcome, traveler! Hill Village lies ahead.', 'Visit the shop for supplies.']] },
+  { x: 70, y: 76, name: 'Dusk Patrol', sprite: 'firefly', dialogue: [['I light the village paths at twilight.', 'The hills are treacherous in the dark.']] },
+  // === WANDERERS ===
+  { x: 15, y: 40, name: 'Pebble Collector', sprite: 'dung_beetle', dialogue: [['I collect the smoothest pebbles from the hilltop.', 'Some say they have magical properties...']] },
+  { x: 85, y: 40, name: 'Wind Listener', sprite: 'luna_moth', dialogue: [['The wind carries messages from far away.', 'I hear the Great Tree calling for help...']] },
   { x: 40, y: 48, name: 'Trail Marker', sprite: 'ant', dialogue: [['I mark safe paths through the hills with cairns.', 'Follow the stone stacks to stay safe.']] },
   { x: 60, y: 48, name: 'Moss Farmer', sprite: 'slug', dialogue: [['I cultivate rare mosses on the hillstones.', 'They make excellent medicine and dyes.']] },
-  { x: 90, y: 25, name: 'Weathervane Keeper', sprite: 'crane_fly', dialogue: [['I maintain the weathervane atop the clocktower.', 'Storms approach from the west today.']] },
-  { x: 10, y: 55, name: 'Spring Finder', sprite: 'water_strider', dialogue: [['There are fresh springs hidden in these hills.', 'The water is pure, cold, and healing.']] },
-  { x: 90, y: 55, name: 'Seed Planter', sprite: 'weevil', dialogue: [['I plant grass seeds to prevent erosion.', 'The hills need their green coat to stay strong.']] },
-  { x: 50, y: 55, name: 'Butterfly Chaser', sprite: 'caterpillar', dialogue: [['Someday I will grow wings and fly!', 'For now I chase the ones who already can.']] },
-  { x: 35, y: 25, name: 'Terrace Builder', sprite: 'termite', dialogue: [['I construct the terraced farmlands.', 'Each level catches water and prevents slides.', 'The green orb helped the terraces hold firm.']] },
+  { x: 90, y: 25, name: 'Weathervane Keeper', sprite: 'crane_fly', dialogue: [['I maintain the weathervane atop the observatory.', 'Storms approach from the west today.']] },
+  { x: 10, y: 58, name: 'Spring Finder', sprite: 'water_strider', dialogue: [['There are fresh springs hidden in these hills.', 'The water is pure, cold, and healing.']] },
+  { x: 90, y: 58, name: 'Seed Planter', sprite: 'weevil', dialogue: [['I plant grass seeds to prevent erosion.', 'The hills need their green coat to stay strong.']] },
+  { x: 50, y: 58, name: 'Butterfly Chaser', sprite: 'caterpillar', dialogue: [['Someday I will grow wings and fly!', 'For now I chase the ones who already can.']] },
+  { x: 35, y: 25, name: 'Terrace Builder', sprite: 'termite', dialogue: [['I construct the terraced farmlands.', 'The green orb helped the terraces hold firm.']] },
   { x: 65, y: 25, name: 'Grazer', sprite: 'grasshopper', dialogue: [['I graze on the sweetest hilltop grasses.', 'The flavor changes with the season!']] },
-  { x: 15, y: 73, name: 'Tunnel Guard', sprite: 'mite', dialogue: [['I guard the underground passages.', 'Some lead to hidden treasure rooms...']] },
-  { x: 85, y: 73, name: 'Courier', sprite: 'hover_fly', dialogue: [['Messages from Treetop Village! They struggle too.', 'All six villages need their orbs restored.']] },
+  { x: 15, y: 76, name: 'Tunnel Guard', sprite: 'mite', dialogue: [['I guard the underground passages.', 'Some lead to hidden treasure rooms...']] },
+  { x: 85, y: 76, name: 'Courier', sprite: 'hover_fly', dialogue: [['Messages from Treetop Village! They struggle too.', 'All six villages need their orbs restored.']] },
   { x: 42, y: 15, name: 'Cloud Watcher', sprite: 'mayfly', dialogue: [['I study the cloud patterns from the peak.', 'Red sky at morning, bugs take warning!']] },
-  { x: 58, y: 15, name: 'Eagle Spotter', sprite: 'stink_bug', dialogue: [['I watch for predatory birds from above.', 'My... aroma... keeps them at a distance.']] },
-  { x: 30, y: 63, name: 'Stone Skipper', sprite: 'flea', dialogue: [['I skip stones across the puddles!', 'My record is twelve bounces. Try to beat it!']] },
-  { x: 80, y: 48, name: 'Landslide Watcher', sprite: 'centipede', dialogue: [['After heavy rain, landslides threaten the lower paths.', 'I sound the alarm when the ground shifts.', 'The green orb used to stabilize everything.']] },
+  { x: 58, y: 15, name: 'Mineral Prospector', sprite: 'stink_bug', dialogue: [['I search for valuable ore deposits.', 'The hills hide treasures beneath the surface.']] },
+  { x: 30, y: 67, name: 'Stone Skipper', sprite: 'flea', dialogue: [['I skip stones across the puddles!', 'My record is twelve bounces!']] },
+  { x: 80, y: 48, name: 'Landslide Watcher', sprite: 'centipede', dialogue: [['After heavy rain, landslides threaten the lower paths.', 'The green orb used to stabilize everything.']] },
 ], 'forest_crossroads');
 
 defVillage('underwater_village', 'Underwater Village', 'underwater', 'tidejaw', 'Tidejaw', '#3a8aba', [
-  // Town Square
-  { x: 44, y: 36, name: 'Bubble Diver', sprite: 'diving_beetle', dialogue: [['Breathing underwater takes practice!', 'The puzzle order: CENTER, LEFT, then RIGHT.', 'The switches are marked with coral patterns.']] },
-  { x: 56, y: 36, name: 'Pearl Collector', sprite: 'water_strider', dialogue: [['Tidejaw lurks in the deep arena above.', 'He creates whirlpools — keep moving!', 'Never stand still or the current pulls you in.']] },
+  // === TOWN SQUARE ===
+  { x: 44, y: 36, name: 'Bubble Diver', sprite: 'diving_beetle', dialogue: [['Breathing underwater takes practice!', 'Puzzle order: CENTER, LEFT, then RIGHT.']] },
+  { x: 56, y: 36, name: 'Pearl Collector', sprite: 'water_strider', dialogue: [['Tidejaw lurks in the deep arena above.', 'He creates whirlpools — keep moving!']] },
   { x: 50, y: 42, name: 'Current Rider', sprite: 'damselfly', dialogue: [['The currents can help or hinder you.', 'Follow the bubbles to find your way.']] },
   { x: 50, y: 32, name: 'Fountain Tender', sprite: 'mayfly', dialogue: [['This fountain creates a column of warm water.', 'It is the heart of our underwater village.']] },
-  // Deep District
+  // === DEEP DISTRICT ===
   { x: 25, y: 10, name: 'Coral Sage', sprite: 'snail', dialogue: [['The blue orb glows with oceanic light.', 'Tidejaw stole it from our temple long ago.', 'The deep grows colder without its warmth.']] },
   { x: 75, y: 10, name: 'Kelp Farmer', sprite: 'slug', dialogue: [['I grow the finest kelp in the deep.', 'It is good for healing wounds!']] },
-  { x: 50, y: 10, name: 'Ancient Clam', sprite: 'pill_bug', dialogue: [['I have lived in these waters for ages.', 'The orb brought warmth and light to the deep.', 'Without it, the cold creeps ever closer.']] },
+  { x: 50, y: 10, name: 'Ancient Clam', sprite: 'pill_bug', dialogue: [['I have lived in these waters for ages.', 'Without the orb, the cold creeps ever closer.']] },
   { x: 85, y: 15, name: 'Bubble Artist', sprite: 'hover_fly', dialogue: [['I make beautiful bubble sculptures!', 'Too bad they always pop eventually...']] },
   { x: 15, y: 15, name: 'Anemone Keeper', sprite: 'spider', dialogue: [['The anemones protect our village borders.', 'They sting anything that is not welcome.']] },
-  // Market Area
+  // === MARKET ===
   { x: 73, y: 38, name: 'Shell Polisher', sprite: 'scarab', dialogue: [['Beautiful shells! Polished to perfection!', 'Each one unique, each one a treasure.']] },
-  { x: 76, y: 42, name: 'Seaweed Vendor', sprite: 'caterpillar', dialogue: [['Dried seaweed snacks! Nutritious and delicious!', 'A staple of the underwater diet.']] },
-  // Garden Area
+  { x: 76, y: 44, name: 'Seaweed Vendor', sprite: 'caterpillar', dialogue: [['Dried seaweed snacks! Nutritious and delicious!', 'A staple of the underwater diet.']] },
+  // === GARDEN ===
   { x: 24, y: 38, name: 'Coral Sculptor', sprite: 'jewel_beetle', dialogue: [['I shape living coral into beautiful art.', 'The reef is my canvas, the sea my muse.']] },
-  { x: 24, y: 42, name: 'Plankton Herder', sprite: 'aphid', dialogue: [['I guide plankton swarms to feed the village.', 'Without them, the entire food chain collapses.']] },
-  // Culture District
-  { x: 30, y: 54, name: 'Wave Singer', sprite: 'cricket', dialogue: [['Sound travels beautifully underwater!', 'My songs echo through every cavern.']] },
-  { x: 65, y: 54, name: 'Tide Historian', sprite: 'beetle_elder', dialogue: [['I record the patterns of the great tides.', 'Each cycle tells a chapter of our history.']] },
-  // Residential Area
-  { x: 48, y: 63, name: 'Sand Sifter', sprite: 'flea', dialogue: [['I sift the sand for buried treasures.', 'Found a strange coin once! Spent it at the shop.']] },
-  { x: 70, y: 63, name: 'Luminous Guide', sprite: 'lantern_bug', dialogue: [['I guide lost travelers through the dark waters.', 'My glow keeps the deep creatures away.']] },
-  // Outskirts
-  { x: 30, y: 73, name: 'Reef Guard', sprite: 'stag_beetle', dialogue: [['Welcome to the deep. Mind the currents.', 'The arena is to the north. Be prepared.']] },
-  { x: 70, y: 73, name: 'Bubble Courier', sprite: 'hover_fly', dialogue: [['I carry messages in bubble capsules!', 'Communication is tricky underwater!']] },
-  // Wanderers
-  { x: 15, y: 38, name: 'Deep Current Navigator', sprite: 'centipede', dialogue: [['I map the deep currents below the village.', 'Some lead to hidden caves full of treasure.']] },
-  { x: 85, y: 38, name: 'Sponge Harvester', sprite: 'slug', dialogue: [['Sponges grow on every surface down here.', 'They make excellent building material.']] },
+  { x: 24, y: 44, name: 'Plankton Herder', sprite: 'aphid', dialogue: [['I guide plankton swarms to feed the village.', 'Without them, the entire food chain collapses.']] },
+  // === CULTURE ===
+  { x: 30, y: 58, name: 'Wave Singer', sprite: 'cricket', dialogue: [['Sound travels beautifully underwater!', 'My songs echo through every cavern.']] },
+  { x: 65, y: 58, name: 'Tide Historian', sprite: 'beetle_elder', dialogue: [['I record the patterns of the great tides.', 'Each cycle tells a chapter of our history.']] },
+  // === RESIDENTIAL ===
+  { x: 48, y: 67, name: 'Sand Sifter', sprite: 'flea', dialogue: [['I sift the sand for buried treasures.', 'Found a strange coin once!']] },
+  { x: 72, y: 67, name: 'Luminous Guide', sprite: 'lantern_bug', dialogue: [['I guide lost travelers through the dark waters.', 'My glow keeps the deep creatures away.']] },
+  // === OUTSKIRTS ===
+  { x: 30, y: 76, name: 'Reef Guard', sprite: 'stag_beetle', dialogue: [['Welcome to the deep. Mind the currents.', 'The arena is to the north. Be prepared.']] },
+  { x: 70, y: 76, name: 'Bubble Courier', sprite: 'hover_fly', dialogue: [['I carry messages in bubble capsules!', 'Communication is tricky underwater!']] },
+  // === WANDERERS ===
+  { x: 15, y: 40, name: 'Deep Current Navigator', sprite: 'centipede', dialogue: [['I map the deep currents below the village.', 'Some lead to hidden caves full of treasure.']] },
+  { x: 85, y: 40, name: 'Sponge Harvester', sprite: 'slug', dialogue: [['Sponges grow on every surface down here.', 'They make excellent building material.']] },
   { x: 40, y: 48, name: 'Pressure Adaptor', sprite: 'pill_bug', dialogue: [['The water pressure increases with depth.', 'Some creatures from the shallows cannot survive here.']] },
   { x: 60, y: 48, name: 'Bioluminescent Artist', sprite: 'glowworm', dialogue: [['I paint with bioluminescent pigments!', 'My art glows in the dark waters.']] },
   { x: 90, y: 25, name: 'Deep Diver', sprite: 'diving_beetle', dialogue: [['I explore the deepest trenches.', 'There are secrets hidden in the abyss.']] },
-  { x: 10, y: 55, name: 'Tide Watcher', sprite: 'water_strider', dialogue: [['The tides shift constantly down here.', 'Some paths open and close with them.']] },
-  { x: 90, y: 55, name: 'Barnacle Scraper', sprite: 'mite', dialogue: [['Barnacles clog everything if left unchecked.', 'I keep the village pathways clear.']] },
-  { x: 50, y: 55, name: 'Jellyfish Tender', sprite: 'lacewing', dialogue: [['The jellyfish here are trained, not wild!', 'They light our streets and guard our borders.']] },
+  { x: 10, y: 58, name: 'Tide Watcher', sprite: 'water_strider', dialogue: [['The tides shift constantly down here.', 'Some paths open and close with them.']] },
+  { x: 90, y: 58, name: 'Barnacle Scraper', sprite: 'mite', dialogue: [['Barnacles clog everything if left unchecked.', 'I keep the village pathways clear.']] },
+  { x: 50, y: 58, name: 'Jellyfish Tender', sprite: 'lacewing', dialogue: [['The jellyfish here are trained, not wild!', 'They light our streets and guard our borders.']] },
   { x: 35, y: 25, name: 'Shipwreck Explorer', sprite: 'robber_fly', dialogue: [['I salvage treasures from sunken vessels.', 'You would be amazed what sinks to the bottom.']] },
   { x: 65, y: 25, name: 'Current Mapper', sprite: 'dragonfly', dialogue: [['I chart the underwater currents for safe travel.', 'The blue orb used to calm the wildest ones.']] },
-  { x: 15, y: 73, name: 'Night Diver', sprite: 'firefly', dialogue: [['I patrol the depths after dark.', 'My glow is the only light in the abyss.']] },
-  { x: 85, y: 73, name: 'Surface Messenger', sprite: 'crane_fly', dialogue: [['I carry messages to the surface villages.', 'The transition between air and water is jarring!']] },
+  { x: 15, y: 76, name: 'Night Diver', sprite: 'firefly', dialogue: [['I patrol the depths after dark.', 'My glow is the only light in the abyss.']] },
+  { x: 85, y: 76, name: 'Surface Messenger', sprite: 'crane_fly', dialogue: [['I carry messages to the surface villages.', 'The transition between air and water is jarring!']] },
   { x: 42, y: 15, name: 'Whirlpool Watcher', sprite: 'tick', dialogue: [['I monitor the whirlpools near the arena.', 'Tidejaw creates them when angry.']] },
   { x: 58, y: 15, name: 'Oxygen Gardener', sprite: 'leafhopper', dialogue: [['I grow the aquatic plants that produce our air bubbles.', 'Without them, we could not breathe down here.']] },
-  { x: 30, y: 63, name: 'Scale Polisher', sprite: 'silverfish', dialogue: [['I polish the decorative scales on our buildings.', 'Everything shines brighter underwater.']] },
-  { x: 80, y: 48, name: 'Trench Scout', sprite: 'cave_spider', dialogue: [['The deepest trenches hide ancient things.', 'Some should stay hidden. Others... could help us.']] },
+  { x: 30, y: 67, name: 'Scale Polisher', sprite: 'silverfish', dialogue: [['I polish the decorative scales on our buildings.', 'Everything shines brighter underwater.']] },
+  { x: 80, y: 48, name: 'Trench Scout', sprite: 'cave_spider', dialogue: [['The deepest trenches hide ancient things.', 'Some should stay hidden. Others could help us.']] },
 ], 'forest_crossroads');
 
 defVillage('mushroom_village', 'Mushroom Hollow', 'mushroom', 'sporeblight', 'Sporeblight', '#8a3a8a', [
-  // Town Square
-  { x: 44, y: 36, name: 'Spore Tender', sprite: 'earwig', dialogue: [['Welcome to Mushroom Hollow!', 'The switches here: RIGHT, CENTER, LEFT — remember that!', 'The spores in the air make it easy to forget.']] },
-  { x: 56, y: 36, name: 'Cap Dweller', sprite: 'glowworm', dialogue: [['Sporeblight was once one of us...', 'The corruption changed her completely.', 'She guards the purple orb with toxic fury.']] },
+  // === TOWN SQUARE ===
+  { x: 44, y: 36, name: 'Spore Tender', sprite: 'earwig', dialogue: [['Welcome to Mushroom Hollow!', 'Puzzle order: RIGHT, CENTER, LEFT — remember that!']] },
+  { x: 56, y: 36, name: 'Cap Dweller', sprite: 'glowworm', dialogue: [['Sporeblight was once one of us...', 'The corruption changed her completely.']] },
   { x: 50, y: 42, name: 'Fungus Farmer', sprite: 'millipede', dialogue: [['Mushrooms grow in strange patterns here.', 'Some are helpful, some are definitely not.']] },
   { x: 50, y: 32, name: 'Spore Counter', sprite: 'mite', dialogue: [['I count the spore density in the air each day.', 'It has been rising since the orb was taken.']] },
-  // Upper Hollow
-  { x: 25, y: 10, name: 'Hollow Hermit', sprite: 'slug', dialogue: [['The purple orb pulses with strange energy.', 'Free it from Sporeblight\'s grasp!', 'The hollow was once luminous with its light.']] },
+  // === UPPER HOLLOW ===
+  { x: 25, y: 10, name: 'Hollow Hermit', sprite: 'slug', dialogue: [['The purple orb pulses with strange energy.', 'Free it from Sporeblight\'s grasp!']] },
   { x: 75, y: 10, name: 'Mycelium Weaver', sprite: 'orb_weaver', dialogue: [['The mycelium network connects everything here.', 'Step carefully — the ground is alive!']] },
-  { x: 50, y: 10, name: 'Cap Elder', sprite: 'beetle_elder', dialogue: [['The Hollow was peaceful before Sporeblight.', 'Our mushroom homes grew freely then.', 'Help us reclaim our orb and our home.']] },
-  { x: 85, y: 15, name: 'Decomposer', sprite: 'woodlouse', dialogue: [['I break down old matter into new soil.', 'The circle of life in the Hollow is beautiful.', 'Even death feeds new growth.']] },
+  { x: 50, y: 10, name: 'Cap Elder', sprite: 'beetle_elder', dialogue: [['The Hollow was peaceful before Sporeblight.', 'Help us reclaim our orb and our home.']] },
+  { x: 85, y: 15, name: 'Decomposer', sprite: 'woodlouse', dialogue: [['I break down old matter into new soil.', 'Even death feeds new growth.']] },
   { x: 15, y: 15, name: 'Spore Collector', sprite: 'tick', dialogue: [['I collect rare spores for the apothecary.', 'Sporeblight corrupted our best specimens...']] },
-  // Market Area
+  // === MARKET ===
   { x: 73, y: 38, name: 'Truffle Vendor', sprite: 'dung_beetle', dialogue: [['Fresh truffles! Dug from the deepest roots!', 'Worth their weight in gold.']] },
-  { x: 76, y: 42, name: 'Potion Seller', sprite: 'scorpion', dialogue: [['Antidotes and remedies! Protection from toxins!', 'You will need these near Sporeblight.']] },
-  // Garden Area
+  { x: 76, y: 44, name: 'Potion Seller', sprite: 'scorpion', dialogue: [['Antidotes and remedies! Protection from toxins!', 'You will need these near Sporeblight.']] },
+  // === GARDEN ===
   { x: 24, y: 38, name: 'Glow Shroom Keeper', sprite: 'firefly', dialogue: [['I tend the glow shrooms that light our paths.', 'Without them, Mushroom Hollow would be pitch dark.']] },
-  { x: 24, y: 42, name: 'Root Tender', sprite: 'centipede', dialogue: [['The root systems here are incredibly complex.', 'They feed the giant mushrooms that form our buildings.']] },
-  // Culture District
-  { x: 30, y: 54, name: 'Spore Painter', sprite: 'swallowtail', dialogue: [['I paint murals using colored spore pigments.', 'They grow and change over time — living art!']] },
-  { x: 65, y: 54, name: 'Fungal Historian', sprite: 'snail', dialogue: [['Fungi predate most other life forms.', 'Our records go back further than any other village.']] },
-  // Residential Area
-  { x: 48, y: 63, name: 'Cap Builder', sprite: 'termite', dialogue: [['I build homes inside giant mushroom caps.', 'They are surprisingly sturdy and warm.']] },
-  { x: 70, y: 63, name: 'Spore Duster', sprite: 'moth', dialogue: [['My wings scatter spores to fertilize the ground.', 'Without us, nothing would grow here.']] },
-  // Outskirts
-  { x: 30, y: 73, name: 'Hollow Guard', sprite: 'earwig', dialogue: [['Watch your step in the Hollow.', 'The spores in the air can be disorienting.']] },
-  { x: 70, y: 73, name: 'Toxin Watcher', sprite: 'stink_bug', dialogue: [['I monitor toxic gas levels near the entrance.', 'Some days are worse than others.']] },
-  // Wanderers
-  { x: 15, y: 38, name: 'Toxin Brewer', sprite: 'scorpion', dialogue: [['I brew antidotes from toxic mushrooms.', 'Ironic, is it not? Poison curing poison.']] },
-  { x: 85, y: 38, name: 'Spore Light Keeper', sprite: 'firefly', dialogue: [['I mix bioluminescent spores into lanterns.', 'They glow for days without fading.']] },
+  { x: 24, y: 44, name: 'Root Tender', sprite: 'centipede', dialogue: [['The root systems here are incredibly complex.', 'They feed the giant mushrooms that form our buildings.']] },
+  // === CULTURE ===
+  { x: 30, y: 58, name: 'Spore Painter', sprite: 'swallowtail', dialogue: [['I paint murals using colored spore pigments.', 'They grow and change over time — living art!']] },
+  { x: 65, y: 58, name: 'Fungal Historian', sprite: 'snail', dialogue: [['Fungi predate most other life forms.', 'Our records go back further than any other village.']] },
+  // === RESIDENTIAL ===
+  { x: 48, y: 67, name: 'Cap Builder', sprite: 'termite', dialogue: [['I build homes inside giant mushroom caps.', 'They are surprisingly sturdy and warm.']] },
+  { x: 72, y: 67, name: 'Spore Duster', sprite: 'moth', dialogue: [['My wings scatter spores to fertilize the ground.', 'Without us, nothing would grow here.']] },
+  // === OUTSKIRTS ===
+  { x: 30, y: 76, name: 'Hollow Guard', sprite: 'earwig', dialogue: [['Watch your step in the Hollow.', 'The spores in the air can be disorienting.']] },
+  { x: 70, y: 76, name: 'Toxin Watcher', sprite: 'stink_bug', dialogue: [['I monitor toxic gas levels near the entrance.', 'Some days are worse than others.']] },
+  // === WANDERERS ===
+  { x: 15, y: 40, name: 'Toxin Brewer', sprite: 'scorpion', dialogue: [['I brew antidotes from toxic mushrooms.', 'Ironic, is it not? Poison curing poison.']] },
+  { x: 85, y: 40, name: 'Spore Light Keeper', sprite: 'firefly', dialogue: [['I mix bioluminescent spores into lanterns.', 'They glow for days without fading.']] },
   { x: 40, y: 48, name: 'Root Navigator', sprite: 'centipede', dialogue: [['I travel through the root tunnels beneath.', 'The mycelium whispers directions to those who listen.']] },
   { x: 60, y: 48, name: 'Mold Sculptor', sprite: 'jewel_beetle', dialogue: [['I sculpt art from living mold!', 'Beauty can be found in unexpected places.']] },
   { x: 90, y: 25, name: 'Spore Analyst', sprite: 'mantis', dialogue: [['I study Sporeblight\'s toxic emissions.', 'Each spore type has a unique signature.']] },
-  { x: 10, y: 55, name: 'Mycelium Listener', sprite: 'cave_spider', dialogue: [['If you press your ear to the ground...', 'You can hear the mycelium network humming.']] },
-  { x: 90, y: 55, name: 'Fungal Healer', sprite: 'caterpillar', dialogue: [['Certain fungi have incredible healing properties.', 'I cultivate them for the village apothecary.']] },
-  { x: 50, y: 55, name: 'Bioluminescent Bug', sprite: 'glowworm', dialogue: [['My natural glow helps me navigate the dark tunnels.', 'The purple orb made us all glow brighter.']] },
-  { x: 35, y: 25, name: 'Compost Turner', sprite: 'dung_beetle', dialogue: [['I turn the great compost heaps!', 'Nothing goes to waste in the Hollow.', 'Everything feeds the mushrooms.']] },
+  { x: 10, y: 58, name: 'Mycelium Listener', sprite: 'cave_spider', dialogue: [['If you press your ear to the ground...', 'You can hear the mycelium network humming.']] },
+  { x: 90, y: 58, name: 'Fungal Healer', sprite: 'caterpillar', dialogue: [['Certain fungi have incredible healing properties.', 'I cultivate them for the village apothecary.']] },
+  { x: 50, y: 58, name: 'Bioluminescent Bug', sprite: 'glowworm', dialogue: [['My natural glow helps me navigate the dark tunnels.', 'The purple orb made us all glow brighter.']] },
+  { x: 35, y: 25, name: 'Compost Turner', sprite: 'dung_beetle', dialogue: [['I turn the great compost heaps!', 'Nothing goes to waste in the Hollow.']] },
   { x: 65, y: 25, name: 'Spore Sorter', sprite: 'ant', dialogue: [['I sort and catalog every spore species.', 'There are over three hundred types in the Hollow alone!']] },
-  { x: 15, y: 73, name: 'Night Watch', sprite: 'lantern_bug', dialogue: [['I patrol the Hollow at night with my lantern.', 'The glow shrooms dim after dark.']] },
-  { x: 85, y: 73, name: 'Courier', sprite: 'fruit_fly', dialogue: [['Messages from Crystal Caverns!', 'They say Prismfang grows more aggressive.']] },
+  { x: 15, y: 76, name: 'Night Watch', sprite: 'lantern_bug', dialogue: [['I patrol the Hollow at night with my lantern.', 'The glow shrooms dim after dark.']] },
+  { x: 85, y: 76, name: 'Courier', sprite: 'fruit_fly', dialogue: [['Messages from Crystal Caverns!', 'They say Prismfang grows more aggressive.']] },
   { x: 42, y: 15, name: 'Mushroom Climber', sprite: 'flea', dialogue: [['I climb the tallest mushroom caps!', 'The view from the top is incredible.']] },
   { x: 58, y: 15, name: 'Rot Doctor', sprite: 'blow_fly', dialogue: [['I specialize in treating mushroom blight.', 'Sporeblight\'s corruption spreads like a disease.']] },
-  { x: 30, y: 63, name: 'Underground Guide', sprite: 'cave_spider', dialogue: [['I guide travelers through the underground passages.', 'The root tunnels connect to other biomes.']] },
+  { x: 30, y: 67, name: 'Underground Guide', sprite: 'cave_spider', dialogue: [['I guide travelers through the underground passages.', 'The root tunnels connect to other biomes.']] },
   { x: 80, y: 48, name: 'Enzyme Specialist', sprite: 'worm', dialogue: [['I study the digestive enzymes of fungi.', 'Fascinating stuff! They dissolve almost anything.']] },
 ], 'forest_crossroads');
 
 defVillage('crystal_village', 'Crystal Caverns', 'crystal', 'prismfang', 'Prismfang', '#4ac8e8', [
-  // Town Square
-  { x: 44, y: 36, name: 'Crystal Miner', sprite: 'rhinoceros_beetle', dialogue: [['The crystals here amplify everything!', 'Puzzle order: RIGHT, LEFT, then CENTER.', 'The crystal frequencies help you remember.']] },
-  { x: 56, y: 36, name: 'Gem Expert', sprite: 'click_beetle', dialogue: [['Prismfang reflects attacks with crystal armor!', 'Wait for her to drop guard between attacks.', 'She overcommits on her lunges — dodge sideways.']] },
+  // === TOWN SQUARE ===
+  { x: 44, y: 36, name: 'Crystal Miner', sprite: 'rhinoceros_beetle', dialogue: [['The crystals here amplify everything!', 'Puzzle order: RIGHT, LEFT, then CENTER.']] },
+  { x: 56, y: 36, name: 'Gem Expert', sprite: 'click_beetle', dialogue: [['Prismfang reflects attacks with crystal armor!', 'Wait for her to drop guard between attacks.']] },
   { x: 50, y: 42, name: 'Light Weaver', sprite: 'morpho', dialogue: [['The cyan orb was the heart of our caverns.', 'Without it, the crystals grow dim and brittle.']] },
-  { x: 50, y: 32, name: 'Crystal Tuner', sprite: 'cicada', dialogue: [['I tune the great crystals with my song.', 'Each pitch makes them glow a different color.', 'The orb was the master tuning fork.']] },
-  // Deep Caverns
-  { x: 75, y: 10, name: 'Deep Miner', sprite: 'termite', dialogue: [['I found something strange deeper in the caves...', 'But Prismfang blocks the way.', 'Defeat her and I can explore further.']] },
+  { x: 50, y: 32, name: 'Crystal Tuner', sprite: 'cicada', dialogue: [['I tune the great crystals with my song.', 'The orb was the master tuning fork.']] },
+  // === DEEP CAVERNS ===
+  { x: 75, y: 10, name: 'Deep Miner', sprite: 'termite', dialogue: [['I found something strange deeper in the caves...', 'Defeat Prismfang and I can explore further.']] },
   { x: 25, y: 10, name: 'Prism Dancer', sprite: 'lacewing', dialogue: [['I dance in the light that the crystals refract!', 'Each color tells a different story.']] },
-  { x: 50, y: 10, name: 'Mineral Sage', sprite: 'beetle_elder', dialogue: [['Each crystal frequency resonates differently.', 'The orb was the master crystal.', 'Its loss threw everything out of tune.']] },
+  { x: 50, y: 10, name: 'Mineral Sage', sprite: 'beetle_elder', dialogue: [['Each crystal frequency resonates differently.', 'Its loss threw everything out of tune.']] },
   { x: 85, y: 15, name: 'Polisher', sprite: 'jewel_beetle', dialogue: [['I keep the main crystals clean and bright.', 'A polished crystal shines ten times as far!']] },
   { x: 15, y: 15, name: 'Stalactite Spotter', sprite: 'cave_spider', dialogue: [['Watch for falling stalactites!', 'The cavern shifts when Prismfang moves around.']] },
-  // Market Area
+  // === MARKET ===
   { x: 73, y: 38, name: 'Crystal Vendor', sprite: 'jewel_beetle', dialogue: [['Crystals for every purpose! Healing, light, power!', 'Without the orb, they slowly lose their charge.']] },
-  { x: 76, y: 42, name: 'Geode Cracker', sprite: 'stag_beetle', dialogue: [['Crack open a geode and find treasure inside!', 'Some of the walls here hide coins too.']] },
-  // Garden Area (crystal garden)
+  { x: 76, y: 44, name: 'Geode Cracker', sprite: 'stag_beetle', dialogue: [['Crack open a geode and find treasure inside!', 'Some of the walls here hide coins too.']] },
+  // === GARDEN ===
   { x: 24, y: 38, name: 'Crystal Gardener', sprite: 'springtail', dialogue: [['I cultivate living crystal formations.', 'They grow like plants but take centuries!']] },
-  { x: 24, y: 42, name: 'Echo Listener', sprite: 'katydid', dialogue: [['Sound bounces beautifully off crystal walls.', 'I can hear the boss from all the way here...']] },
-  // Culture District
-  { x: 30, y: 54, name: 'Cave Painter', sprite: 'silkworm', dialogue: [['I paint the cavern walls with mineral pigments.', 'The art has lasted thousands of seasons.']] },
-  { x: 65, y: 54, name: 'Crystal Chronicler', sprite: 'silverfish', dialogue: [['I etch our history into crystal tablets.', 'They preserve better than any paper.']] },
-  // Residential Area
-  { x: 48, y: 63, name: 'Stone Carver', sprite: 'pill_bug', dialogue: [['I carve stone furniture for the homes.', 'Crystal-embedded chairs are quite popular!']] },
-  { x: 70, y: 63, name: 'Phosphor Mixer', sprite: 'glowworm', dialogue: [['I mix phosphorescent paints for path markers.', 'Even in total darkness, you can find your way.']] },
-  // Outskirts
-  { x: 30, y: 73, name: 'Cavern Guard', sprite: 'stag_beetle', dialogue: [['Welcome to Crystal Caverns.', 'The light here is not from the sun — it is from the crystals.']] },
-  { x: 70, y: 73, name: 'Gem Courier', sprite: 'ant', dialogue: [['I transport precious gems between villages.', 'Dangerous work, but someone has to do it.']] },
-  // Wanderers
-  { x: 15, y: 38, name: 'Tunnel Mapper', sprite: 'centipede', dialogue: [['I map the cave systems beneath us.', 'There are tunnels deeper than anyone has explored.']] },
-  { x: 85, y: 38, name: 'Ore Smelter', sprite: 'hercules_beetle', dialogue: [['I smelt raw crystal ore into pure gems.', 'The heat required is tremendous.']] },
+  { x: 24, y: 44, name: 'Echo Listener', sprite: 'katydid', dialogue: [['Sound bounces beautifully off crystal walls.', 'I can hear the boss from all the way here...']] },
+  // === CULTURE ===
+  { x: 30, y: 58, name: 'Cave Painter', sprite: 'monarch', dialogue: [['I paint the cavern walls with mineral pigments.', 'The art has lasted thousands of seasons.']] },
+  { x: 65, y: 58, name: 'Crystal Chronicler', sprite: 'silverfish', dialogue: [['I etch our history into crystal tablets.', 'They preserve better than any paper.']] },
+  // === RESIDENTIAL ===
+  { x: 48, y: 67, name: 'Stone Carver', sprite: 'pill_bug', dialogue: [['I carve stone furniture for the homes.', 'Crystal-embedded chairs are quite popular!']] },
+  { x: 72, y: 67, name: 'Phosphor Mixer', sprite: 'glowworm', dialogue: [['I mix phosphorescent paints for path markers.', 'Even in total darkness, you can find your way.']] },
+  // === OUTSKIRTS ===
+  { x: 30, y: 76, name: 'Cavern Guard', sprite: 'stag_beetle', dialogue: [['Welcome to Crystal Caverns.', 'The light here is from the crystals, not the sun.']] },
+  { x: 70, y: 76, name: 'Gem Courier', sprite: 'ant', dialogue: [['I transport precious gems between villages.', 'Dangerous work, but someone has to do it.']] },
+  // === WANDERERS ===
+  { x: 15, y: 40, name: 'Tunnel Mapper', sprite: 'centipede', dialogue: [['I map the cave systems beneath us.', 'There are tunnels deeper than anyone has explored.']] },
+  { x: 85, y: 40, name: 'Ore Smelter', sprite: 'hercules_beetle', dialogue: [['I smelt raw crystal ore into pure gems.', 'The heat required is tremendous.']] },
   { x: 40, y: 48, name: 'Bat Caller', sprite: 'moth', dialogue: [['The cave bats are our friends!', 'They eat the pests that damage crystals.']] },
   { x: 60, y: 48, name: 'Steam Vent Watcher', sprite: 'flea', dialogue: [['Geothermal steam powers our village.', 'The vents must be monitored constantly.']] },
   { x: 90, y: 25, name: 'Seismologist', sprite: 'worm', dialogue: [['I monitor cavern vibrations.', 'Prismfang causes tremors when she is agitated.']] },
-  { x: 10, y: 55, name: 'Mineral Collector', sprite: 'scarab', dialogue: [['I gather rare minerals from the deep veins.', 'Each one glitters like a tiny star.']] },
-  { x: 90, y: 55, name: 'Light Reflector', sprite: 'morpho', dialogue: [['I position mirrors to reflect crystal light.', 'Natural illumination, no torches needed!']] },
-  { x: 50, y: 55, name: 'Gem Polisher', sprite: 'ladybug', dialogue: [['I polish every gem until it sparkles.', 'Beauty is in the details!']] },
+  { x: 10, y: 58, name: 'Mineral Collector', sprite: 'scarab', dialogue: [['I gather rare minerals from the deep veins.', 'Each one glitters like a tiny star.']] },
+  { x: 90, y: 58, name: 'Light Reflector', sprite: 'morpho', dialogue: [['I position mirrors to reflect crystal light.', 'Natural illumination, no torches needed!']] },
+  { x: 50, y: 58, name: 'Gem Polisher', sprite: 'ladybug', dialogue: [['I polish every gem until it sparkles.', 'Beauty is in the details!']] },
   { x: 35, y: 25, name: 'Vein Tracker', sprite: 'bark_beetle', dialogue: [['I follow crystal veins through the stone.', 'The best gems are always deeper.']] },
   { x: 65, y: 25, name: 'Stalagmite Sculptor', sprite: 'longhorn_beetle', dialogue: [['I carve stalagmites into decorative pillars.', 'Nature provides the form, I provide the finish.']] },
-  { x: 15, y: 73, name: 'Dark Zone Patrol', sprite: 'firefly', dialogue: [['I patrol the unlit sections of the caverns.', 'My glow is the only defense against the dark.']] },
-  { x: 85, y: 73, name: 'Surface Messenger', sprite: 'crane_fly', dialogue: [['I carry news to the surface villages.', 'The daylight always burns my eyes at first.']] },
+  { x: 15, y: 76, name: 'Dark Zone Patrol', sprite: 'firefly', dialogue: [['I patrol the unlit sections of the caverns.', 'My glow is the only defense against the dark.']] },
+  { x: 85, y: 76, name: 'Surface Messenger', sprite: 'crane_fly', dialogue: [['I carry news to the surface villages.', 'The daylight always burns my eyes at first.']] },
   { x: 42, y: 15, name: 'Crystal Harmonist', sprite: 'cricket', dialogue: [['I play music on crystal instruments.', 'Each note makes the cavern walls sing back.']] },
-  { x: 58, y: 15, name: 'Lava Flow Monitor', sprite: 'bombardier_beetle', dialogue: [['I track the underground lava flows.', 'They heat our forges but must be respected.']] },
-  { x: 30, y: 63, name: 'Gem Diver', sprite: 'diving_beetle', dialogue: [['I dive into the underground lakes for gems.', 'The deepest pools hide the rarest crystals.']] },
+  { x: 58, y: 15, name: 'Lava Flow Monitor', sprite: 'shield_bug', dialogue: [['I track the underground lava flows.', 'They heat our forges but must be respected.']] },
+  { x: 30, y: 67, name: 'Gem Diver', sprite: 'diving_beetle', dialogue: [['I dive into the underground lakes for gems.', 'The deepest pools hide the rarest crystals.']] },
   { x: 80, y: 48, name: 'Vibration Reader', sprite: 'wolf_spider', dialogue: [['I feel vibrations through the stone floor.', 'Enemies approaching from the east — be ready.']] },
 ], 'forest_crossroads');
 
 defVillage('shadow_village', 'Shadow Thicket', 'shadow', 'duskwing', 'Duskwing', '#6a4a8a', [
-  // Town Square
-  { x: 44, y: 36, name: 'Shadow Walker', sprite: 'tarantula', dialogue: [['The shadows here are alive...', 'Puzzle sequence: CENTER, RIGHT, then LEFT.', 'The switches are hidden in the darkest corners.']] },
-  { x: 56, y: 36, name: 'Night Watcher', sprite: 'wolf_spider', dialogue: [['Duskwing commands the darkness itself.', 'She teleports — watch for the shadow before she strikes!', 'The shadow appears a moment before she does.']] },
+  // === TOWN SQUARE ===
+  { x: 44, y: 36, name: 'Shadow Walker', sprite: 'tarantula', dialogue: [['The shadows here are alive...', 'Puzzle sequence: CENTER, RIGHT, then LEFT.']] },
+  { x: 56, y: 36, name: 'Night Watcher', sprite: 'wolf_spider', dialogue: [['Duskwing commands the darkness itself.', 'She teleports — watch for the shadow before she strikes!']] },
   { x: 50, y: 42, name: 'Dusk Keeper', sprite: 'moth', dialogue: [['The violet orb holds back the deepest shadows.', 'Without it, this thicket will be consumed entirely.']] },
   { x: 50, y: 32, name: 'Shadow Counter', sprite: 'mite', dialogue: [['I count how many shadows move on their own.', 'The number grows larger each day.']] },
-  // Dark Forest
-  { x: 25, y: 10, name: 'Fading Moth', sprite: 'luna_moth', dialogue: [['My light grows weaker each day...', 'Please, defeat Duskwing and restore the orb.', 'I fear I will fade completely without it.']] },
+  // === DARK FOREST ===
+  { x: 25, y: 10, name: 'Fading Moth', sprite: 'luna_moth', dialogue: [['My light grows weaker each day...', 'Please, defeat Duskwing and restore the orb.']] },
   { x: 75, y: 10, name: 'Shade Weaver', sprite: 'garden_spider', dialogue: [['I weave shadow silk for clothing and shelter.', 'It keeps us hidden from the worst creatures.']] },
-  { x: 50, y: 10, name: 'Twilight Scholar', sprite: 'beetle_elder', dialogue: [['I study the boundary between light and dark.', 'Duskwing upset the balance.', 'The orb must be restored to fix it.']] },
+  { x: 50, y: 10, name: 'Twilight Scholar', sprite: 'beetle_elder', dialogue: [['I study the boundary between light and dark.', 'The orb must be restored to fix the balance.']] },
   { x: 85, y: 15, name: 'Eclipse Moth', sprite: 'atlas_moth', dialogue: [['My wings block out even the faintest light.', 'Useful for hiding from predators.']] },
   { x: 15, y: 15, name: 'Shadow Child', sprite: 'springtail', dialogue: [['I was born in the thicket. The shadows are my friends.', 'But even I can feel them growing... hungry.']] },
-  // Market Area
+  // === MARKET ===
   { x: 73, y: 38, name: 'Dark Herb Seller', sprite: 'caterpillar', dialogue: [['Night-blooming herbs! Rare and potent!', 'They only grow in the deepest shadows.']] },
-  { x: 76, y: 42, name: 'Shadow Silk Trader', sprite: 'orb_weaver', dialogue: [['Shadow silk cloaks! Near-invisible in the dark!', 'Protection against the creatures of the thicket.']] },
-  // Garden Area (shadow garden)
+  { x: 76, y: 44, name: 'Shadow Silk Trader', sprite: 'orb_weaver', dialogue: [['Shadow silk cloaks! Near-invisible in the dark!', 'Protection against the creatures of the thicket.']] },
+  // === GARDEN ===
   { x: 24, y: 38, name: 'Gloom Gardener', sprite: 'worm', dialogue: [['Night-blooming flowers grow in the thicket.', 'They are hauntingly beautiful.']] },
-  { x: 24, y: 42, name: 'Nightmare Catcher', sprite: 'orb_weaver', dialogue: [['I weave nightmare catchers to protect the sleeping.', 'The dark dreams have grown worse lately.']] },
-  // Culture District
-  { x: 30, y: 54, name: 'Bone Carver', sprite: 'earwig', dialogue: [['I carve protective totems from old wood.', 'They ward off the deeper shadows.']] },
-  { x: 65, y: 54, name: 'Shadow Historian', sprite: 'silverfish', dialogue: [['I record history in invisible ink.', 'Only those who know the trick can read it.']] },
-  // Residential Area
-  { x: 48, y: 63, name: 'Candle Maker', sprite: 'bee', dialogue: [['I make candles from shadow wax.', 'They burn with a gentle violet flame.']] },
-  { x: 70, y: 63, name: 'Dream Reader', sprite: 'luna_moth', dialogue: [['I interpret the dreams of the villagers.', 'Lately, all dreams lead to the same vision — darkness.']] },
-  // Outskirts
-  { x: 30, y: 73, name: 'Thicket Guard', sprite: 'stag_beetle', dialogue: [['Enter carefully. The shadows play tricks.', 'Stay near the light sources when you can.']] },
-  { x: 70, y: 73, name: 'Mist Caller', sprite: 'damselfly', dialogue: [['I summon protective mists around the village.', 'It confuses the shadow creatures.']] },
-  // Wanderers
-  { x: 15, y: 38, name: 'Dark Alchemist', sprite: 'scorpion', dialogue: [['I brew potions from shadow essence.', 'Useful but... unpredictable.', 'Handle with extreme care.']] },
-  { x: 85, y: 38, name: 'Whisper Listener', sprite: 'will_o_wisp', dialogue: [['I listen to what the shadows whisper.', 'They speak of the Hollow King atop the Great Tree...', 'Even Duskwing fears that name.']] },
-  { x: 40, y: 48, name: 'Candle Keeper', sprite: 'lantern_bug', dialogue: [['I maintain the last candles in the thicket.', 'Without the orb, true darkness will come.', 'Each candle is a small act of defiance.']] },
+  { x: 24, y: 44, name: 'Nightmare Catcher', sprite: 'orb_weaver', dialogue: [['I weave nightmare catchers to protect the sleeping.', 'The dark dreams have grown worse lately.']] },
+  // === CULTURE ===
+  { x: 30, y: 58, name: 'Bone Carver', sprite: 'earwig', dialogue: [['I carve protective totems from old wood.', 'They ward off the deeper shadows.']] },
+  { x: 65, y: 58, name: 'Shadow Historian', sprite: 'silverfish', dialogue: [['I record history in invisible ink.', 'Only those who know the trick can read it.']] },
+  // === RESIDENTIAL ===
+  { x: 48, y: 67, name: 'Candle Maker', sprite: 'bee', dialogue: [['I make candles from shadow wax.', 'They burn with a gentle violet flame.']] },
+  { x: 72, y: 67, name: 'Dream Reader', sprite: 'luna_moth', dialogue: [['I interpret the dreams of the villagers.', 'Lately, all dreams lead to darkness.']] },
+  // === OUTSKIRTS ===
+  { x: 30, y: 76, name: 'Thicket Guard', sprite: 'stag_beetle', dialogue: [['Enter carefully. The shadows play tricks.', 'Stay near the light sources when you can.']] },
+  { x: 70, y: 76, name: 'Mist Caller', sprite: 'damselfly', dialogue: [['I summon protective mists around the village.', 'It confuses the shadow creatures.']] },
+  // === WANDERERS ===
+  { x: 15, y: 40, name: 'Dark Alchemist', sprite: 'scorpion', dialogue: [['I brew potions from shadow essence.', 'Handle with extreme care.']] },
+  { x: 85, y: 40, name: 'Whisper Listener', sprite: 'will_o_wisp', dialogue: [['I listen to what the shadows whisper.', 'They speak of the Hollow King atop the Great Tree...']] },
+  { x: 40, y: 48, name: 'Candle Keeper', sprite: 'lantern_bug', dialogue: [['I maintain the last candles in the thicket.', 'Each candle is a small act of defiance.']] },
   { x: 60, y: 48, name: 'Grave Tender', sprite: 'woodlouse', dialogue: [['I tend the memorial grove for the fallen.', 'Many brave souls lost to the darkness.']] },
   { x: 90, y: 25, name: 'Void Gazer', sprite: 'cave_spider', dialogue: [['I stare into the void to understand it.', 'The void stares back, but I do not flinch.']] },
-  { x: 10, y: 55, name: 'Dusk Forager', sprite: 'tick', dialogue: [['I forage for shadow berries at twilight.', 'They only ripen when darkness falls.']] },
-  { x: 90, y: 55, name: 'Dark Courier', sprite: 'flea', dialogue: [['I carry messages through the shadow paths.', 'Speed is survival in the thicket.']] },
-  { x: 50, y: 55, name: 'Umbra Weaver', sprite: 'crab_spider', dialogue: [['I weave darkness into physical fabric.', 'Shadow cloth protects against the cold of the void.']] },
+  { x: 10, y: 58, name: 'Dusk Forager', sprite: 'tick', dialogue: [['I forage for shadow berries at twilight.', 'They only ripen when darkness falls.']] },
+  { x: 90, y: 58, name: 'Dark Courier', sprite: 'flea', dialogue: [['I carry messages through the shadow paths.', 'Speed is survival in the thicket.']] },
+  { x: 50, y: 58, name: 'Umbra Weaver', sprite: 'crab_spider', dialogue: [['I weave darkness into physical fabric.', 'Shadow cloth protects against the cold of the void.']] },
   { x: 35, y: 25, name: 'Twilight Singer', sprite: 'cricket', dialogue: [['I sing at the boundary of light and dark.', 'My songs hold back the shadows for a while.']] },
   { x: 65, y: 25, name: 'Phantom Tracker', sprite: 'wolf_spider', dialogue: [['I track the shadow beasts that roam the thicket.', 'They move in patterns, predictable if you study them.']] },
-  { x: 15, y: 73, name: 'Night Patrol', sprite: 'firefly', dialogue: [['I patrol the village borders after dark.', 'My light is a beacon for lost travelers.']] },
-  { x: 85, y: 73, name: 'Village Courier', sprite: 'hover_fly', dialogue: [['Messages from Mushroom Hollow!', 'They say Sporeblight\'s corruption is spreading.']] },
-  { x: 42, y: 15, name: 'Shadow Puppeteer', sprite: 'walking_stick', dialogue: [['I control shadows for entertainment!', 'The children love my shadow puppet shows.', 'But sometimes the shadows refuse to obey...']] },
+  { x: 15, y: 76, name: 'Night Patrol', sprite: 'firefly', dialogue: [['I patrol the village borders after dark.', 'My light is a beacon for lost travelers.']] },
+  { x: 85, y: 76, name: 'Village Courier', sprite: 'hover_fly', dialogue: [['Messages from Mushroom Hollow!', 'They say Sporeblight\'s corruption is spreading.']] },
+  { x: 42, y: 15, name: 'Shadow Puppeteer', sprite: 'walking_stick', dialogue: [['I control shadows for entertainment!', 'But sometimes the shadows refuse to obey...']] },
   { x: 58, y: 15, name: 'Darkness Measurer', sprite: 'boxelder_bug', dialogue: [['I measure the depth of darkness daily.', 'It grows incrementally but constantly.']] },
-  { x: 30, y: 63, name: 'Gloom Spider', sprite: 'tarantula', dialogue: [['I am not scary. I protect the village homes.', 'My webs catch shadow parasites before they enter.']] },
-  { x: 80, y: 48, name: 'Void Researcher', sprite: 'praying_mantis', dialogue: [['I study what lies beyond the shadows.', 'There is something out there, watching.', 'The orb kept its gaze at bay.']] },
+  { x: 30, y: 67, name: 'Gloom Spider', sprite: 'tarantula', dialogue: [['I am not scary. I protect the village homes.', 'My webs catch shadow parasites before they enter.']] },
+  { x: 80, y: 48, name: 'Void Researcher', sprite: 'praying_mantis', dialogue: [['I study what lies beyond the shadows.', 'The orb kept its gaze at bay.']] },
 ], 'forest_crossroads');
 
 
@@ -5214,9 +5095,10 @@ function renderDecorationsAbove() {
 // ============================================================
 // ============================================================
 // ============================================================
+// ============================================================
 // AMBIENT PARTICLES
 // ============================================================
-// ULTRA AMBIENT PARTICLE SYSTEM (550+ particles, 25 types)
+// MEGA AMBIENT PARTICLE SYSTEM (800+ particles, 30 types)
 // ============================================================
 const ambientParts = [];
 let _weatherRain = false;
@@ -5231,70 +5113,80 @@ let _screenShakeX = 0;
 let _screenShakeY = 0;
 let _damageFlash = 0;
 let _prevPlayerHP = -1;
+let _bossPhaseFlash = 0;
+let _speedLineTimer = 0;
+let _prevBossPhase = 0;
+let _rainSplashes = [];
+let _lightShafts = [];
 
 const PARTICLE_TYPES = [
-  'firefly', 'dust', 'pollen', 'leaf', 'snowflake', 'ember', 'bubble',
-  'spore', 'crystal_shard', 'dandelion', 'butterfly', 'dragonfly',
-  'moth', 'rain', 'fog', 'mist', 'light_mote', 'shadow_wisp',
-  'ash', 'petal', 'seed', 'sparkle', 'water_drop', 'lightning_bug',
-  'cosmic_dust'
+  'firefly', 'dust_mote', 'pollen', 'leaf_fall', 'snowflake', 'ember', 'bubble',
+  'spore', 'crystal_shard', 'dandelion_seed', 'butterfly', 'dragonfly',
+  'moth', 'rain_drop', 'fog_wisp', 'mist_ground', 'light_mote', 'shadow_wisp',
+  'ash_flake', 'petal_fall', 'seed_spin', 'sparkle_flash', 'water_droplet', 'lightning_bug',
+  'cosmic_dust', 'smoke_particle', 'steam_vent', 'magic_orb', 'feather', 'sand_grain'
 ];
 
 const THEME_WEIGHTS = {
-  forest:     { firefly: 8, dust: 5, pollen: 10, leaf: 12, dandelion: 6, butterfly: 5, dragonfly: 3, moth: 4, fog: 4, mist: 3, light_mote: 5, petal: 4, seed: 3, sparkle: 1, rain: 4 },
-  treetop:    { firefly: 4, dust: 3, pollen: 12, leaf: 15, dandelion: 8, butterfly: 8, dragonfly: 2, moth: 3, fog: 3, mist: 2, light_mote: 6, petal: 6, seed: 5, sparkle: 1, rain: 3 },
-  underwater: { bubble: 20, dust: 3, water_drop: 8, dragonfly: 2, light_mote: 8, fog: 5, mist: 4, sparkle: 3, rain: 0 },
-  mushroom:   { spore: 18, firefly: 5, dust: 4, fog: 6, mist: 5, moth: 5, ember: 3, shadow_wisp: 2, light_mote: 4, sparkle: 2 },
-  crystal:    { crystal_shard: 15, snowflake: 12, sparkle: 10, light_mote: 8, dust: 3, fog: 4, mist: 2, cosmic_dust: 3 },
-  shadow:     { shadow_wisp: 15, moth: 6, dust: 4, fog: 8, mist: 6, ash: 5, ember: 2, firefly: 2, light_mote: 1 },
-  hill:       { dust: 5, pollen: 8, leaf: 8, dandelion: 7, butterfly: 6, dragonfly: 3, fog: 4, mist: 3, light_mote: 3, petal: 5, seed: 4, snowflake: 3, rain: 5 },
-  desert:     { dust: 15, ash: 8, ember: 5, fog: 2, mist: 1, sparkle: 2, light_mote: 2, seed: 2 },
-  greattree:  { cosmic_dust: 12, light_mote: 10, firefly: 6, ember: 5, leaf: 4, sparkle: 4, fog: 3, mist: 2, dust: 3, ash: 2 },
+  forest:     { firefly: 10, dust_mote: 6, pollen: 12, leaf_fall: 14, dandelion_seed: 7, butterfly: 6, dragonfly: 4, moth: 5, fog_wisp: 5, mist_ground: 4, light_mote: 6, petal_fall: 5, seed_spin: 4, sparkle_flash: 2, rain_drop: 5, smoke_particle: 2, feather: 2, ember: 1 },
+  treetop:    { firefly: 5, dust_mote: 4, pollen: 14, leaf_fall: 18, dandelion_seed: 10, butterfly: 10, dragonfly: 3, moth: 4, fog_wisp: 4, mist_ground: 3, light_mote: 8, petal_fall: 8, seed_spin: 7, sparkle_flash: 2, rain_drop: 4, feather: 4 },
+  underwater: { bubble: 22, dust_mote: 4, water_droplet: 10, dragonfly: 2, light_mote: 10, fog_wisp: 6, mist_ground: 5, sparkle_flash: 4, magic_orb: 3, rain_drop: 0 },
+  mushroom:   { spore: 20, firefly: 6, dust_mote: 5, fog_wisp: 8, mist_ground: 6, moth: 6, ember: 4, shadow_wisp: 3, light_mote: 5, sparkle_flash: 3, smoke_particle: 2 },
+  crystal:    { crystal_shard: 18, snowflake: 14, sparkle_flash: 12, light_mote: 10, dust_mote: 4, fog_wisp: 5, mist_ground: 3, cosmic_dust: 5, magic_orb: 4 },
+  shadow:     { shadow_wisp: 18, moth: 8, dust_mote: 5, fog_wisp: 10, mist_ground: 8, ash_flake: 6, ember: 3, firefly: 3, light_mote: 2, smoke_particle: 3 },
+  hill:       { dust_mote: 6, pollen: 10, leaf_fall: 10, dandelion_seed: 9, butterfly: 8, dragonfly: 4, fog_wisp: 5, mist_ground: 4, light_mote: 4, petal_fall: 7, seed_spin: 5, snowflake: 4, rain_drop: 6, feather: 3, sand_grain: 2 },
+  desert:     { dust_mote: 18, ash_flake: 10, ember: 6, fog_wisp: 3, mist_ground: 2, sparkle_flash: 3, light_mote: 3, seed_spin: 3, sand_grain: 15, steam_vent: 2 },
+  greattree:  { cosmic_dust: 15, light_mote: 12, firefly: 8, ember: 6, leaf_fall: 5, sparkle_flash: 5, fog_wisp: 4, mist_ground: 3, dust_mote: 4, ash_flake: 3, magic_orb: 5 },
 };
 
 (function initAmbientParts() {
-  _weatherRain = Math.random() < 0.12;
-  _windStrength = rand(0.5, 3);
+  _weatherRain = Math.random() < 0.14;
+  _windStrength = rand(0.5, 3.5);
   _windAngle = rand(-0.3, 0.3);
 
-  for (let i = 0; i < 550; i++) {
+  for (let i = 0; i < 800; i++) {
     const r = Math.random();
     let type;
-    if (r < 0.04) type = 'firefly';
-    else if (r < 0.07) type = 'dust';
-    else if (r < 0.10) type = 'pollen';
-    else if (r < 0.14) type = 'leaf';
-    else if (r < 0.17) type = 'snowflake';
-    else if (r < 0.20) type = 'ember';
-    else if (r < 0.24) type = 'bubble';
-    else if (r < 0.28) type = 'spore';
-    else if (r < 0.31) type = 'crystal_shard';
-    else if (r < 0.34) type = 'dandelion';
-    else if (r < 0.37) type = 'butterfly';
-    else if (r < 0.39) type = 'dragonfly';
-    else if (r < 0.42) type = 'moth';
-    else if (r < 0.49) type = 'rain';
-    else if (r < 0.53) type = 'fog';
-    else if (r < 0.57) type = 'mist';
-    else if (r < 0.61) type = 'light_mote';
-    else if (r < 0.65) type = 'shadow_wisp';
-    else if (r < 0.68) type = 'ash';
-    else if (r < 0.72) type = 'petal';
-    else if (r < 0.75) type = 'seed';
-    else if (r < 0.79) type = 'sparkle';
-    else if (r < 0.82) type = 'water_drop';
-    else if (r < 0.86) type = 'lightning_bug';
-    else type = 'cosmic_dust';
+    if (r < 0.035) type = 'firefly';
+    else if (r < 0.065) type = 'dust_mote';
+    else if (r < 0.095) type = 'pollen';
+    else if (r < 0.135) type = 'leaf_fall';
+    else if (r < 0.165) type = 'snowflake';
+    else if (r < 0.195) type = 'ember';
+    else if (r < 0.225) type = 'bubble';
+    else if (r < 0.260) type = 'spore';
+    else if (r < 0.290) type = 'crystal_shard';
+    else if (r < 0.315) type = 'dandelion_seed';
+    else if (r < 0.345) type = 'butterfly';
+    else if (r < 0.370) type = 'dragonfly';
+    else if (r < 0.400) type = 'moth';
+    else if (r < 0.470) type = 'rain_drop';
+    else if (r < 0.510) type = 'fog_wisp';
+    else if (r < 0.545) type = 'mist_ground';
+    else if (r < 0.580) type = 'light_mote';
+    else if (r < 0.615) type = 'shadow_wisp';
+    else if (r < 0.645) type = 'ash_flake';
+    else if (r < 0.680) type = 'petal_fall';
+    else if (r < 0.710) type = 'seed_spin';
+    else if (r < 0.740) type = 'sparkle_flash';
+    else if (r < 0.770) type = 'water_droplet';
+    else if (r < 0.800) type = 'lightning_bug';
+    else if (r < 0.830) type = 'cosmic_dust';
+    else if (r < 0.855) type = 'smoke_particle';
+    else if (r < 0.880) type = 'steam_vent';
+    else if (r < 0.910) type = 'magic_orb';
+    else if (r < 0.945) type = 'feather';
+    else type = 'sand_grain';
 
     ambientParts.push({
       x: Math.random(), y: Math.random(),
       vx: rand(-15, 15), vy: rand(-25, -1),
-      size: rand(1.5, 7), life: rand(0, 10), maxLife: rand(6, 20),
+      size: rand(1.5, 7), life: rand(0, 10), maxLife: rand(6, 22),
       type,
       rot: rand(0, PI2), rotSpeed: rand(-3, 3),
       phase: rand(0, PI2),
       dirChangeTimer: rand(0, 4),
-      trailX: 0, trailY: 0, trail2X: 0, trail2Y: 0,
+      trailX: 0, trailY: 0, trail2X: 0, trail2Y: 0, trail3X: 0, trail3Y: 0, trail4X: 0, trail4Y: 0,
       wingPhase: rand(0, PI2),
       colorIdx: Math.floor(rand(0, 7)),
       hoverTimer: rand(0, 5),
@@ -5302,7 +5194,7 @@ const THEME_WEIGHTS = {
       tumbleX: rand(0, PI2), tumbleY: rand(0, PI2),
       flashTimer: rand(0, 8),
       flashOn: false,
-      groupId: Math.floor(rand(0, 6)),
+      groupId: Math.floor(rand(0, 8)),
       landTimer: 0,
       splashFrame: 0,
       popFrame: 0,
@@ -5310,28 +5202,52 @@ const THEME_WEIGHTS = {
       opacity: 1,
       gravity: 0,
       bounceY: 0,
+      orbAngle: rand(0, PI2),
+      orbRadius: rand(20, 60),
+      smokeSize: rand(3, 12),
+      featherLen: rand(4, 10),
+      burstTimer: rand(0, 8),
+      burstPhase: 0,
+      colorHue: rand(0, 360),
+      glowPulse: rand(0, PI2),
+      dragCoeff: rand(0.92, 0.98),
+      bounciness: rand(0.3, 0.6),
+      settled: false,
+      settleY: 0,
     });
   }
 
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < 20; i++) {
     _fogPatches.push({
       x: Math.random(), y: Math.random(),
       vx: rand(-4, 4), vy: rand(-2, 2),
-      size: rand(80, 280), alpha: rand(0.03, 0.10),
+      size: rand(80, 350), alpha: rand(0.02, 0.09),
       phase: rand(0, PI2),
-      layer: i < 7 ? 0 : 1,
-      colorShift: rand(-15, 15),
+      layer: i < 7 ? 0 : i < 14 ? 1 : 2,
+      colorShift: rand(-20, 20),
+      density: rand(0.3, 1),
+      waveFreq: rand(0.1, 0.5),
     });
   }
 
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < 12; i++) {
     _groundLightPools.push({
       x: Math.random(), y: Math.random(),
-      size: rand(30, 80),
-      intensity: rand(0.03, 0.08),
+      size: rand(25, 90),
+      intensity: rand(0.02, 0.08),
       hue: rand(0, 360),
       warm: Math.random() > 0.5,
       phase: rand(0, PI2),
+      flicker: rand(0.5, 2),
+    });
+  }
+
+  for (let i = 0; i < 6; i++) {
+    _lightShafts.push({
+      x: rand(0.1, 0.9), angle: rand(-0.4, 0.4),
+      width: rand(30, 80), alpha: rand(0.02, 0.06),
+      phase: rand(0, PI2), speed: rand(0.1, 0.4),
+      dustCount: Math.floor(rand(3, 8)),
     });
   }
 })();
@@ -5344,12 +5260,12 @@ function updateAmbient(dt) {
 
   _windAngle += rand(-0.02, 0.02) * dt;
   _windStrength += rand(-0.3, 0.3) * dt;
-  _windStrength = clamp(_windStrength, 0.3, 4);
+  _windStrength = clamp(_windStrength, 0.3, 4.5);
   const windX = Math.cos(_windAngle) * _windStrength;
   const windY = Math.sin(_windAngle) * _windStrength * 0.3;
 
-  _fogDensity = th === 'shadow' ? 0.8 : th === 'mushroom' ? 0.6 : th === 'underwater' ? 0.7 : th === 'crystal' ? 0.4 : 0.3;
-  if (_weatherRain) _fogDensity += 0.2;
+  _fogDensity = th === 'shadow' ? 0.85 : th === 'mushroom' ? 0.65 : th === 'underwater' ? 0.75 : th === 'crystal' ? 0.45 : 0.3;
+  if (_weatherRain) _fogDensity += 0.25;
 
   const ambLights = {
     forest: [240, 230, 200], treetop: [245, 235, 210], underwater: [140, 180, 220],
@@ -5357,19 +5273,44 @@ function updateAmbient(dt) {
     hill: [235, 225, 200], desert: [250, 230, 190], greattree: [220, 200, 170],
   };
   _ambientLightColor = ambLights[th] || [240, 230, 200];
-  _ambientLightIntensity = _weatherRain ? 0.6 : (th === 'shadow' ? 0.4 : th === 'underwater' ? 0.7 : 1.0);
+  _ambientLightIntensity = _weatherRain ? 0.55 : (th === 'shadow' ? 0.35 : th === 'underwater' ? 0.65 : 1.0);
 
-  if (_damageFlash > 0) _damageFlash -= dt * 3;
+  if (_damageFlash > 0) _damageFlash -= dt * 2.5;
   if (G.player && _prevPlayerHP >= 0 && G.player.hp < _prevPlayerHP) {
     _damageFlash = 1;
-    _screenShakeX = rand(-3, 3);
-    _screenShakeY = rand(-3, 3);
+    _screenShakeX = rand(-4, 4);
+    _screenShakeY = rand(-4, 4);
   }
   if (G.player) _prevPlayerHP = G.player.hp;
-  _screenShakeX *= 0.85;
-  _screenShakeY *= 0.85;
+  _screenShakeX *= 0.82;
+  _screenShakeY *= 0.82;
+
+  if (_bossPhaseFlash > 0) _bossPhaseFlash -= dt * 2;
+  if (G.boss) {
+    const bossHpRatio = G.boss.hp / G.boss.maxHp;
+    const curPhase = bossHpRatio <= 0.25 ? 3 : bossHpRatio <= 0.5 ? 2 : 1;
+    if (curPhase > _prevBossPhase && _prevBossPhase > 0) {
+      _bossPhaseFlash = 1;
+      _screenShakeX = rand(-6, 6);
+      _screenShakeY = rand(-6, 6);
+    }
+    _prevBossPhase = curPhase;
+  } else {
+    _prevBossPhase = 0;
+  }
+
+  if (_speedLineTimer > 0) _speedLineTimer -= dt;
+  if (G.player && G.player.chargeTimer > 0) _speedLineTimer = 0.3;
+
+  while (_rainSplashes.length > 60) _rainSplashes.shift();
+  for (let i = _rainSplashes.length - 1; i >= 0; i--) {
+    _rainSplashes[i].life -= dt * 4;
+    if (_rainSplashes[i].life <= 0) _rainSplashes.splice(i, 1);
+  }
 
   for (const p of ambientParts) {
+    p.trail4X = p.trail3X; p.trail4Y = p.trail3Y;
+    p.trail3X = p.trail2X; p.trail3Y = p.trail2Y;
     p.trail2X = p.trailX; p.trail2Y = p.trailY;
     p.trailX = p.x; p.trailY = p.y;
     p.life += dt;
@@ -5378,6 +5319,7 @@ function updateAmbient(dt) {
     p.tumbleY += dt * 1.3;
     p.wingPhase += dt * 12;
     p.spiralAngle += dt * 0.8;
+    p.glowPulse += dt * 2.5;
 
     const w0 = weights[p.type] || 0;
     if (w0 === 0) { p.opacity = 0; continue; }
@@ -5386,115 +5328,180 @@ function updateAmbient(dt) {
     if (p.type === 'firefly') {
       p.dirChangeTimer -= dt;
       if (p.dirChangeTimer <= 0) {
-        p.vx = rand(-10, 10);
-        p.vy = rand(-10, 10);
+        p.vx = rand(-12, 12);
+        p.vy = rand(-12, 12);
         p.dirChangeTimer = rand(1, 5);
       }
       p.x += (p.vx + windX * 0.3) * dt / aw;
       p.y += (p.vy + windY * 0.2) * dt / ah;
-    } else if (p.type === 'butterfly') {
-      const flutter = Math.sin(G.time * 3 + p.phase) * 0.5;
-      p.x += (p.vx * 0.3 + Math.sin(G.time * 0.5 + p.phase) * 5 + windX) * dt / aw;
-      p.y += (p.vy * 0.15 + flutter * 6 + windY * 0.5) * dt / ah;
-      p.landTimer -= dt;
-      if (p.landTimer > 0) { p.vx *= 0.9; p.vy *= 0.9; }
-      if (Math.random() < 0.001) p.landTimer = rand(2, 5);
-    } else if (p.type === 'dragonfly') {
-      p.hoverTimer -= dt;
-      if (p.hoverTimer <= 0) {
-        p.vx = rand(-30, 30);
-        p.vy = rand(-20, 20);
-        p.hoverTimer = rand(0.3, 2);
-      }
-      p.x += (p.vx + windX * 0.2) * dt / aw;
-      p.y += (p.vy + windY * 0.1) * dt / ah;
-    } else if (p.type === 'dandelion') {
-      p.x += (p.vx * 0.2 + Math.sin(G.time * 0.4 + p.phase) * 4 + windX * 1.5) * dt / aw;
-      p.y += (-4 + Math.sin(G.time * 0.6 + p.phase * 2) * 2.5 + windY) * dt / ah;
-    } else if (p.type === 'rain') {
-      p.x += (20 + windX * 5) * dt / aw;
-      p.y += 150 * dt / ah;
-      if (p.y > 1.0) { p.splashFrame = 5; }
-    } else if (p.type === 'ember') {
-      p.x += (p.vx * 0.3 + Math.sin(G.time * 2 + p.phase) * 6 + windX * 0.5) * dt / aw;
-      p.y += (-30 - p.life * 4) * dt / ah;
-    } else if (p.type === 'snowflake') {
-      p.x += (p.vx * 0.15 + Math.sin(G.time * 0.3 + p.phase) * 5 + windX * 0.8) * dt / aw;
-      p.y += (10 + Math.sin(G.time * 0.7 + p.phase * 3) * 2) * dt / ah;
-    } else if (p.type === 'shadow_wisp') {
-      p.x += (Math.sin(G.time * 0.7 + p.phase) * 7 + windX * 0.1) * dt / aw;
-      p.y += (Math.cos(G.time * 0.5 + p.phase * 1.3) * 5 - 3) * dt / ah;
-    } else if (p.type === 'spore') {
-      p.x += (p.vx * 0.2 + Math.sin(G.time * 1.2 + p.phase) * 6 + windX * 0.4) * dt / aw;
-      p.y += (-7 + Math.sin(G.time + p.phase * 2) * 4) * dt / ah;
+    } else if (p.type === 'dust_mote') {
+      p.x += (rand(-3, 3) + windX * 0.6) * dt / aw;
+      p.y += (rand(-2, 2) + windY * 0.4) * dt / ah;
     } else if (p.type === 'pollen') {
       const spiral = p.spiralAngle;
       p.x += (p.vx * 0.15 + Math.cos(spiral) * 4 + windX * 0.6) * dt / aw;
-      p.y += (p.vy * 0.1 + Math.sin(spiral) * 3 + windY * 0.3) * dt / ah;
-    } else if (p.type === 'fog' || p.type === 'mist') {
-      p.x += (p.vx * 0.02 + windX * 0.08) * dt / aw;
-      p.y += (p.vy * 0.01 + windY * 0.03) * dt / ah;
+      p.y += (-3 + Math.sin(spiral) * 3 + windY * 0.3) * dt / ah;
+    } else if (p.type === 'leaf_fall') {
+      const airResist = 0.92;
+      const tumbleForce = Math.sin(p.tumbleX) * 15;
+      p.vx = p.vx * airResist + (tumbleForce + windX * 2) * dt;
+      p.vy = p.vy * airResist + (12 + Math.abs(Math.sin(p.tumbleY)) * 8) * dt;
+      p.x += p.vx * dt / aw;
+      p.y += p.vy * dt / ah;
+      p.rot += Math.sin(p.tumbleX) * 3 * dt;
+      if (p.y > 0.95 && !p.settled) {
+        p.settled = true;
+        p.settleY = p.y;
+        p.vy = -p.vy * p.bounciness;
+      }
+      if (p.settled) {
+        p.vx *= 0.95;
+        p.vy *= 0.95;
+      }
+    } else if (p.type === 'snowflake') {
+      p.x += (p.vx * 0.15 + Math.sin(G.time * 0.3 + p.phase) * 6 + windX * 0.9) * dt / aw;
+      p.y += (8 + Math.sin(G.time * 0.7 + p.phase * 3) * 2.5) * dt / ah;
+    } else if (p.type === 'ember') {
+      p.x += (p.vx * 0.3 + Math.sin(G.time * 2 + p.phase) * 7 + windX * 0.5) * dt / aw;
+      p.y += (-35 - p.life * 5) * dt / ah;
+      p.size *= (1 - dt * 0.1);
     } else if (p.type === 'bubble') {
-      p.x += (Math.sin(G.time * 2 + p.phase) * 3 + windX * 0.1) * dt / aw;
-      p.y += (-15 - p.size * 2) * dt / ah;
-      if (p.y < -0.05) p.popFrame = 4;
+      p.x += (Math.sin(G.time * 2 + p.phase) * 3.5 + windX * 0.1) * dt / aw;
+      p.y += (-18 - p.size * 2.5) * dt / ah;
+      p.smokeSize += dt * 0.3;
+      if (p.y < -0.05) p.popFrame = 5;
+    } else if (p.type === 'spore') {
+      p.x += (p.vx * 0.2 + Math.sin(G.time * 1.2 + p.phase) * 7 + windX * 0.4) * dt / aw;
+      p.y += (-8 + Math.sin(G.time + p.phase * 2) * 5) * dt / ah;
     } else if (p.type === 'crystal_shard') {
-      p.x += (Math.sin(G.time * 0.8 + p.phase) * 3 + windX * 0.2) * dt / aw;
-      p.y += (Math.cos(G.time * 0.6 + p.phase * 1.5) * 2) * dt / ah;
-      p.rot += dt * 2.5;
+      p.x += (Math.sin(G.time * 0.8 + p.phase) * 3.5 + windX * 0.2) * dt / aw;
+      p.y += (Math.cos(G.time * 0.6 + p.phase * 1.5) * 2.5) * dt / ah;
+      p.rot += dt * 3;
+    } else if (p.type === 'dandelion_seed') {
+      p.x += (p.vx * 0.2 + Math.sin(G.time * 0.4 + p.phase) * 5 + windX * 1.8) * dt / aw;
+      p.y += (-5 + Math.sin(G.time * 0.6 + p.phase * 2) * 3) * dt / ah;
+    } else if (p.type === 'butterfly') {
+      const flutter = Math.sin(G.time * 3 + p.phase) * 0.5;
+      p.x += (p.vx * 0.3 + Math.sin(G.time * 0.5 + p.phase) * 6 + windX) * dt / aw;
+      p.y += (p.vy * 0.15 + flutter * 7 + windY * 0.5) * dt / ah;
+      p.landTimer -= dt;
+      if (p.landTimer > 0) { p.vx *= 0.92; p.vy *= 0.92; }
+      if (Math.random() < 0.001) p.landTimer = rand(2, 6);
+    } else if (p.type === 'dragonfly') {
+      p.hoverTimer -= dt;
+      if (p.hoverTimer <= 0) {
+        p.vx = rand(-35, 35);
+        p.vy = rand(-25, 25);
+        p.hoverTimer = rand(0.3, 2.5);
+      }
+      p.x += (p.vx + windX * 0.2) * dt / aw;
+      p.y += (p.vy + windY * 0.1) * dt / ah;
     } else if (p.type === 'moth') {
       const lightX = 0.5, lightY = 0.5;
       const dx = lightX - p.x, dy = lightY - p.y;
       const dLen = Math.sqrt(dx * dx + dy * dy) + 0.001;
-      const circleSpeed = 15 / (dLen * aw + 50);
+      const circleSpeed = 18 / (dLen * aw + 50);
       p.spiralAngle += circleSpeed * dt;
-      p.x += (Math.cos(p.spiralAngle) * 8 + dx * 2) * dt / aw;
-      p.y += (Math.sin(p.spiralAngle) * 8 + dy * 2 + Math.sin(G.time * 8 + p.phase) * 3) * dt / ah;
+      p.x += (Math.cos(p.spiralAngle) * 10 + dx * 2.5) * dt / aw;
+      p.y += (Math.sin(p.spiralAngle) * 10 + dy * 2.5 + Math.sin(G.time * 8 + p.phase) * 4) * dt / ah;
+    } else if (p.type === 'rain_drop') {
+      p.x += (25 + windX * 6) * dt / aw;
+      p.y += 180 * dt / ah;
+      if (p.y > 1.0) {
+        _rainSplashes.push({ x: p.x, y: 1.0, life: 1, size: rand(2, 5) });
+        p.splashFrame = 5;
+      }
+    } else if (p.type === 'fog_wisp') {
+      p.x += (p.vx * 0.015 + windX * 0.06) * dt / aw;
+      p.y += (p.vy * 0.008 + windY * 0.02) * dt / ah;
+    } else if (p.type === 'mist_ground') {
+      p.x += (p.vx * 0.02 + windX * 0.1) * dt / aw;
+      p.y += Math.sin(G.time * 0.2 + p.phase) * 0.002 * dt;
+      if (p.y < 0.7) p.y = 0.7 + Math.random() * 0.3;
     } else if (p.type === 'light_mote') {
-      p.x += (Math.sin(G.time * 0.5 + p.phase) * 2 + windX * 0.15) * dt / aw;
-      p.y += (-5 + Math.sin(G.time * 0.8 + p.phase * 2) * 1.5) * dt / ah;
-    } else if (p.type === 'ash') {
-      p.x += (p.vx * 0.3 + windX * 0.7 + Math.sin(G.time * 1.5 + p.phase) * 3) * dt / aw;
-      p.y += (5 + Math.sin(G.time * 0.4 + p.phase) * 3) * dt / ah;
-      p.rot += dt * 1.2;
-    } else if (p.type === 'petal') {
+      p.x += (Math.sin(G.time * 0.5 + p.phase) * 2.5 + windX * 0.15) * dt / aw;
+      p.y += (-6 + Math.sin(G.time * 0.8 + p.phase * 2) * 2) * dt / ah;
+    } else if (p.type === 'shadow_wisp') {
+      p.x += (Math.sin(G.time * 0.7 + p.phase) * 8 + rand(-2, 2) + windX * 0.1) * dt / aw;
+      p.y += (Math.cos(G.time * 0.5 + p.phase * 1.3) * 6 - 4) * dt / ah;
+    } else if (p.type === 'ash_flake') {
+      p.x += (p.vx * 0.3 + windX * 0.8 + Math.sin(G.time * 1.5 + p.phase) * 4) * dt / aw;
+      p.y += (6 + Math.sin(G.time * 0.4 + p.phase) * 3.5) * dt / ah;
+      p.rot += dt * 1.5;
+    } else if (p.type === 'petal_fall') {
       const spin = Math.sin(G.time * 1.5 + p.phase);
-      p.x += (p.vx * 0.2 + windX * 1.2 + spin * 4) * dt / aw;
-      p.y += (8 + Math.abs(spin) * 5 + windY) * dt / ah;
-      p.rot += dt * spin * 2;
-    } else if (p.type === 'seed') {
-      p.rot += dt * 6;
-      p.x += (windX * 0.8 + Math.sin(G.time * 0.6 + p.phase) * 3) * dt / aw;
-      p.y += (12 + Math.sin(G.time * 2 + p.phase) * 4) * dt / ah;
-    } else if (p.type === 'sparkle') {
+      p.x += (p.vx * 0.2 + windX * 1.3 + spin * 5) * dt / aw;
+      p.y += (9 + Math.abs(spin) * 6 + windY) * dt / ah;
+      p.rot += dt * spin * 2.5;
+    } else if (p.type === 'seed_spin') {
+      p.rot += dt * 8;
+      p.x += (windX * 0.9 + Math.sin(G.time * 0.6 + p.phase) * 4) * dt / aw;
+      p.y += (14 + Math.sin(G.time * 2 + p.phase) * 5) * dt / ah;
+    } else if (p.type === 'sparkle_flash') {
       p.flashTimer -= dt;
       if (p.flashTimer <= 0) {
         p.flashOn = !p.flashOn;
-        p.flashTimer = p.flashOn ? rand(0.05, 0.2) : rand(1, 5);
+        p.flashTimer = p.flashOn ? rand(0.04, 0.18) : rand(0.8, 4);
         if (p.flashOn) { p.x = Math.random(); p.y = Math.random(); }
       }
-    } else if (p.type === 'water_drop') {
-      p.gravity += 50 * dt;
+    } else if (p.type === 'water_droplet') {
+      p.gravity += 60 * dt;
       p.y += p.gravity * dt / ah;
       if (p.y > 1.05) {
         p.y = rand(-0.1, 0.3);
         p.gravity = 0;
-        p.splashFrame = 3;
+        p.splashFrame = 4;
       }
     } else if (p.type === 'lightning_bug') {
       p.dirChangeTimer -= dt;
       if (p.dirChangeTimer <= 0) {
-        p.vx = rand(-8, 8);
-        p.vy = rand(-8, 8);
+        p.vx = rand(-10, 10);
+        p.vy = rand(-10, 10);
         p.dirChangeTimer = rand(2, 5);
       }
       p.x += (p.vx + windX * 0.2) * dt / aw;
       p.y += (p.vy + windY * 0.1) * dt / ah;
-      const groupSync = Math.sin(G.time * 2 + p.groupId * PI2 / 6);
-      p.flashOn = groupSync > 0.3;
+      const groupSync = Math.sin(G.time * 2 + p.groupId * PI2 / 8);
+      p.flashOn = groupSync > 0.25;
     } else if (p.type === 'cosmic_dust') {
-      p.x += (Math.sin(G.time * 0.3 + p.phase) * 2) * dt / aw;
-      p.y += (Math.cos(G.time * 0.2 + p.phase * 1.5) * 1.5) * dt / ah;
+      p.x += (Math.sin(G.time * 0.3 + p.phase) * 2.5) * dt / aw;
+      p.y += (Math.cos(G.time * 0.2 + p.phase * 1.5) * 2) * dt / ah;
+    } else if (p.type === 'smoke_particle') {
+      p.x += (p.vx * 0.1 + windX * 0.5 + rand(-1, 1)) * dt / aw;
+      p.y += (-20 - p.life * 3) * dt / ah;
+      p.smokeSize += dt * 2;
+      p.opacity = Math.max(0, 1 - p.life / p.maxLife);
+    } else if (p.type === 'steam_vent') {
+      p.burstTimer -= dt;
+      if (p.burstTimer <= 0) {
+        p.burstPhase = 1;
+        p.burstTimer = rand(3, 10);
+        p.y = 0.95;
+        p.x = Math.random();
+      }
+      if (p.burstPhase > 0) {
+        p.y += (-40) * dt / ah;
+        p.smokeSize += dt * 5;
+        p.burstPhase -= dt * 0.5;
+        p.opacity = clamp(p.burstPhase, 0, 1);
+      } else {
+        p.opacity = 0;
+      }
+    } else if (p.type === 'magic_orb') {
+      p.orbAngle += dt * 1.5;
+      const centerX = 0.5 + Math.sin(G.time * 0.3 + p.phase) * 0.2;
+      const centerY = 0.5 + Math.cos(G.time * 0.2 + p.phase) * 0.15;
+      p.x = centerX + Math.cos(p.orbAngle) * p.orbRadius / aw;
+      p.y = centerY + Math.sin(p.orbAngle) * p.orbRadius / ah;
+    } else if (p.type === 'feather') {
+      const tumble = Math.sin(G.time * 1.2 + p.phase);
+      p.x += (p.vx * 0.1 + windX * 1.0 + tumble * 3) * dt / aw;
+      p.y += (5 + Math.abs(tumble) * 4) * dt / ah;
+      p.rot += tumble * 1.5 * dt;
+    } else if (p.type === 'sand_grain') {
+      p.x += (windX * 2.5 + rand(-2, 2)) * dt / aw;
+      p.y += (1 + rand(-1, 1)) * dt / ah;
+      if (p.y > 0.98) p.y = 0.98;
     } else {
       p.x += (p.vx + windX * 0.5) * dt / aw;
       p.y += (p.vy + windY * 0.3) * dt / ah;
@@ -5503,11 +5510,11 @@ function updateAmbient(dt) {
     if (p.splashFrame > 0) p.splashFrame -= dt * 10;
     if (p.popFrame > 0) p.popFrame -= dt * 10;
 
-    if (p.life > p.maxLife || p.y < -0.15 || p.y > 1.2) {
+    if (p.life > p.maxLife || p.y < -0.15 || p.y > 1.25) {
       p.x = Math.random();
-      if (p.type === 'rain' || p.type === 'snowflake' || p.type === 'dust' || p.type === 'ash' || p.type === 'petal' || p.type === 'seed') {
+      if (p.type === 'rain_drop' || p.type === 'snowflake' || p.type === 'dust_mote' || p.type === 'ash_flake' || p.type === 'petal_fall' || p.type === 'seed_spin' || p.type === 'feather' || p.type === 'sand_grain') {
         p.y = -0.03;
-      } else if (p.type === 'ember') {
+      } else if (p.type === 'ember' || p.type === 'smoke_particle') {
         p.y = 1.08;
       } else if (p.type === 'bubble' || p.type === 'light_mote' || p.type === 'spore') {
         p.y = 1.1;
@@ -5515,33 +5522,39 @@ function updateAmbient(dt) {
         p.y = Math.random();
       }
       p.life = 0;
-      p.maxLife = rand(6, 20);
+      p.maxLife = rand(6, 22);
       p.dirChangeTimer = rand(0.5, 4);
       p.gravity = 0;
       p.splashFrame = 0;
       p.popFrame = 0;
+      p.settled = false;
+      p.smokeSize = rand(3, 12);
+      p.opacity = 1;
     }
-    if (p.x < -0.1) p.x = 1.1;
-    if (p.x > 1.1) p.x = -0.1;
+    if (p.x < -0.12) p.x = 1.12;
+    if (p.x > 1.12) p.x = -0.12;
   }
 
   for (const fp of _fogPatches) {
     fp.x += (fp.vx * 0.005 + Math.cos(_windAngle) * _windStrength * 0.002) * dt;
     fp.y += (fp.vy * 0.003 + Math.sin(_windAngle) * _windStrength * 0.001) * dt;
-    if (fp.x < -0.4) fp.x = 1.4;
-    if (fp.x > 1.4) fp.x = -0.4;
-    if (fp.y < -0.3) fp.y = 1.3;
-    if (fp.y > 1.3) fp.y = -0.3;
+    fp.alpha += Math.sin(G.time * fp.waveFreq + fp.phase) * 0.001 * dt;
+    fp.alpha = clamp(fp.alpha, 0.01, 0.12);
+    if (fp.x < -0.5) fp.x = 1.5;
+    if (fp.x > 1.5) fp.x = -0.5;
+    if (fp.y < -0.4) fp.y = 1.4;
+    if (fp.y > 1.4) fp.y = -0.4;
   }
 
   for (const lp of _groundLightPools) {
     lp.x += Math.sin(G.time * 0.2 + lp.phase) * 0.001 * dt;
     lp.y += Math.cos(G.time * 0.15 + lp.phase * 1.3) * 0.0005 * dt;
+    lp.intensity = 0.04 + Math.sin(G.time * lp.flicker + lp.phase) * 0.02;
   }
 }
 
 // ============================================================
-// ULTRA AMBIENT RENDERING (25 particle types + environmental FX)
+// MEGA AMBIENT RENDERING (30 particle types + environmental FX)
 // ============================================================
 
 function renderTiles() {
@@ -6045,6 +6058,150 @@ function renderTiles() {
           const refAlpha = 0.07 + Math.sin(G.time * 1.5) * 0.03;
           ctx.fillStyle = `rgba(255,200,100,${refAlpha})`;
           ctx.fillRect(sx, sy, TILE, TILE);
+        }
+
+        // Lily pad with flower (rare)
+        if (hash(x * 2003, y * 2011) % 18 === 0) {
+          const lpX = sx + (hash(x * 2017, y * 2027) % (TILE - 10)) + 5;
+          const lpY = sy + (hash(x * 2029, y * 2039) % (TILE - 10)) + 5;
+          const lpR = 3.5 + hash(x * 2041, y * 2053) % 2;
+          const lpBob = Math.sin(G.time * 0.6 + x * 0.5 + y * 0.3) * 0.5;
+          const lpRot = G.time * 0.05 + hash(x, y) * 0.01;
+          ctx.fillStyle = 'rgba(0,0,0,0.06)';
+          ctx.beginPath(); ctx.ellipse(lpX + 0.5, lpY + lpBob + 0.5, lpR + 0.5, lpR * 0.7 + 0.3, 0, 0, PI2); ctx.fill();
+          const lpGrad = ctx.createRadialGradient(lpX - 1, lpY + lpBob - 1, 0, lpX, lpY + lpBob, lpR);
+          lpGrad.addColorStop(0, 'rgba(50,130,40,0.65)');
+          lpGrad.addColorStop(0.7, 'rgba(35,110,30,0.6)');
+          lpGrad.addColorStop(1, 'rgba(30,90,25,0.5)');
+          ctx.fillStyle = lpGrad;
+          ctx.beginPath(); ctx.ellipse(lpX, lpY + lpBob, lpR, lpR * 0.7, lpRot, 0.15, PI2 - 0.15); ctx.lineTo(lpX, lpY + lpBob); ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = 'rgba(25,70,20,0.3)';
+          ctx.lineWidth = 0.3;
+          for (let vn = 0; vn < 5; vn++) {
+            const va = vn * 1.1 + 0.3;
+            ctx.beginPath(); ctx.moveTo(lpX, lpY + lpBob);
+            ctx.lineTo(lpX + Math.cos(va + lpRot) * lpR * 0.9, lpY + lpBob + Math.sin(va + lpRot) * lpR * 0.6);
+            ctx.stroke();
+          }
+          if (hash(x * 2063, y * 2069) % 3 === 0) {
+            const flX = lpX + Math.cos(lpRot + 0.5) * lpR * 0.3;
+            const flY = lpY + lpBob - 1.5 + Math.sin(lpRot + 0.5) * lpR * 0.2;
+            const flCol = hash(x * 2071, y * 2083) % 3;
+            const flColors = [[255, 180, 200], [255, 255, 150], [255, 200, 100]];
+            const fc = flColors[flCol];
+            for (let pt2 = 0; pt2 < 5; pt2++) {
+              const pa = pt2 * 1.2566 + G.time * 0.1;
+              ctx.fillStyle = `rgba(${fc[0]},${fc[1]},${fc[2]},0.5)`;
+              ctx.beginPath(); ctx.ellipse(flX + Math.cos(pa) * 1.5, flY + Math.sin(pa) * 1.2, 1.2, 0.5, pa, 0, PI2); ctx.fill();
+            }
+            ctx.fillStyle = 'rgba(255,220,80,0.6)';
+            ctx.beginPath(); ctx.arc(flX, flY, 0.8, 0, PI2); ctx.fill();
+          }
+        }
+
+        // Dragonfly hovering over water (animated)
+        if (hash(x * 2087, y * 2089) % 35 === 0) {
+          const dfTime = G.time * 4 + hash(x * 2099, y * 2111) * 0.01;
+          const dfX = sx + 16 + Math.sin(dfTime * 0.6) * 12;
+          const dfY = sy + 8 + Math.cos(dfTime * 0.4) * 5 + Math.sin(dfTime * 2) * 1;
+          const dfWing = Math.sin(G.time * 35 + x * 3) * 0.4;
+          ctx.fillStyle = 'rgba(0,0,0,0.04)';
+          ctx.beginPath(); ctx.ellipse(dfX, sy + TILE - 3, 1.5, 0.4, 0, 0, PI2); ctx.fill();
+          const dfCols = [[60,120,180], [120,60,180], [60,180,120]];
+          const dfc = dfCols[hash(x * 2113, y * 2129) % 3];
+          ctx.fillStyle = `rgba(${dfc[0]},${dfc[1]},${dfc[2]},0.5)`;
+          ctx.beginPath(); ctx.ellipse(dfX, dfY, 3.5, 0.6, Math.sin(dfTime * 0.6) * 0.2, 0, PI2); ctx.fill();
+          ctx.fillStyle = `rgba(${dfc[0] + 30},${dfc[1] + 30},${dfc[2] + 30},0.3)`;
+          ctx.beginPath(); ctx.arc(dfX + 2.5 * Math.cos(Math.sin(dfTime * 0.6) * 0.2), dfY + 2.5 * Math.sin(Math.sin(dfTime * 0.6) * 0.2), 0.9, 0, PI2); ctx.fill();
+          ctx.fillStyle = `rgba(180,200,220,${0.2 + dfWing * 0.08})`;
+          ctx.beginPath(); ctx.ellipse(dfX - 0.5, dfY - 1 + dfWing, 3.5, 0.8, -0.2 + dfWing * 0.3, 0, PI2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(dfX + 0.5, dfY - 1 + dfWing, 3.5, 0.8, 0.2 - dfWing * 0.3, 0, PI2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(dfX - 0.5, dfY + 0.5 - dfWing * 0.5, 2.5, 0.6, -0.15, 0, PI2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(dfX + 0.5, dfY + 0.5 - dfWing * 0.5, 2.5, 0.6, 0.15, 0, PI2); ctx.fill();
+        }
+
+        // Koi fish swimming (animated, rare)
+        if (hash(x * 2131, y * 2137) % 25 === 0) {
+          const fishT = G.time * 1.5 + hash(x * 2141, y * 2143) * 0.01;
+          const fishPath = (fishT % 8) / 8;
+          const fishX = sx + fishPath * TILE;
+          const fishY = sy + TILE * 0.5 + Math.sin(fishPath * 6.28) * 6;
+          const fishDir = Math.cos(fishPath * 6.28) > 0 ? 1 : -1;
+          const fishWag = Math.sin(G.time * 8 + hash(x, y)) * 0.3;
+          const koiCol = hash(x * 2153, y * 2161) % 3;
+          const koiColors = [[220,120,40], [220,60,40], [200,200,200]];
+          const kc = koiColors[koiCol];
+          ctx.fillStyle = `rgba(${kc[0]},${kc[1]},${kc[2]},0.3)`;
+          ctx.beginPath();
+          ctx.ellipse(fishX, fishY, 3, 1.3, fishWag, 0, PI2);
+          ctx.fill();
+          ctx.fillStyle = `rgba(${kc[0]},${kc[1]},${kc[2]},0.2)`;
+          ctx.beginPath();
+          ctx.moveTo(fishX - 2.5 * fishDir, fishY);
+          ctx.lineTo(fishX - 4.5 * fishDir, fishY - 1.5 + fishWag);
+          ctx.lineTo(fishX - 4.5 * fishDir, fishY + 1.5 + fishWag);
+          ctx.closePath(); ctx.fill();
+          if (koiCol < 2) {
+            ctx.fillStyle = `rgba(255,255,255,0.15)`;
+            ctx.beginPath(); ctx.ellipse(fishX + 0.5 * fishDir, fishY, 1.2, 0.8, fishWag, 0, PI2); ctx.fill();
+          }
+        }
+
+        // Water strider (insect on surface)
+        if (hash(x * 2179, y * 2203) % 40 === 0) {
+          const wsX = sx + (hash(x * 2207, y * 2213) % (TILE - 8)) + 4;
+          const wsY = sy + (hash(x * 2221, y * 2237) % (TILE - 8)) + 4;
+          const wsSlide = Math.sin(G.time * 1.2 + hash(x, y) * 0.5) * 2;
+          ctx.fillStyle = 'rgba(40,30,20,0.2)';
+          ctx.beginPath(); ctx.ellipse(wsX + wsSlide, wsY, 1.5, 0.6, 0, 0, PI2); ctx.fill();
+          ctx.strokeStyle = 'rgba(40,30,20,0.12)';
+          ctx.lineWidth = 0.3;
+          for (let leg = 0; leg < 3; leg++) {
+            const lAngle = leg * 0.8 - 0.8;
+            ctx.beginPath(); ctx.moveTo(wsX + wsSlide, wsY);
+            ctx.lineTo(wsX + wsSlide + Math.cos(lAngle) * 4, wsY + Math.sin(lAngle) * 3); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(wsX + wsSlide, wsY);
+            ctx.lineTo(wsX + wsSlide - Math.cos(lAngle) * 4, wsY + Math.sin(lAngle) * 3); ctx.stroke();
+          }
+          for (let dimple = 0; dimple < 6; dimple++) {
+            const dAng = dimple * 1.047;
+            const dR = 3 + dimple * 0.3;
+            ctx.strokeStyle = `rgba(180,210,230,0.06)`;
+            ctx.lineWidth = 0.3;
+            ctx.beginPath(); ctx.arc(wsX + wsSlide + Math.cos(dAng) * dR, wsY + Math.sin(dAng) * dR, 1, 0, PI2); ctx.stroke();
+          }
+        }
+
+        // Underwater seaweed swaying
+        if (hash(x * 2239, y * 2243) % 10 === 0) {
+          const seaX = sx + (hash(x * 2251, y * 2267) % (TILE - 4)) + 2;
+          const seaY = sy + TILE;
+          const seaLen = 5 + hash(x * 2269, y * 2273) % 5;
+          const seaSway = Math.sin(G.time * 1.5 + seaX * 0.1) * 2;
+          const seaCol = th === 'underwater' ? [20, 80, 60] : [30, 90, 40];
+          ctx.strokeStyle = `rgba(${seaCol[0]},${seaCol[1]},${seaCol[2]},0.2)`;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(seaX, seaY);
+          ctx.quadraticCurveTo(seaX + seaSway, seaY - seaLen * 0.5, seaX + seaSway * 1.3, seaY - seaLen);
+          ctx.stroke();
+          for (let leaf2 = 0; leaf2 < 3; leaf2++) {
+            const lY = seaY - seaLen * (0.3 + leaf2 * 0.25);
+            const lSway = seaSway * (0.3 + leaf2 * 0.25);
+            ctx.fillStyle = `rgba(${seaCol[0] + 10},${seaCol[1] + 15},${seaCol[2] + 5},0.15)`;
+            ctx.beginPath(); ctx.ellipse(seaX + lSway + 1.5, lY, 2.5, 0.8, 0.3 + seaSway * 0.05, 0, PI2); ctx.fill();
+          }
+        }
+
+        // Pebbles on water bed (visible through shallow water)
+        if (hash(x * 2281, y * 2287) % 5 === 0) {
+          const pebCount = 2 + hash(x * 2293, y * 2297) % 3;
+          for (let pb = 0; pb < pebCount; pb++) {
+            const pbX = sx + (hash(x * 2309 + pb * 11, y * 2311) % (TILE - 2)) + 1;
+            const pbY = sy + (hash(x * 2333 + pb * 7, y * 2339) % (TILE - 2)) + 1;
+            const pbR = 0.6 + hash(x + pb, y + pb * 3) % 2 * 0.3;
+            ctx.fillStyle = `rgba(80,70,55,0.1)`;
+            ctx.beginPath(); ctx.arc(pbX, pbY, pbR, 0, PI2); ctx.fill();
+          }
         }
 
         // Distance haze
@@ -6707,6 +6864,208 @@ function renderTiles() {
         }
       }
 
+        // Spider webs between tall grass blades
+        if (tile === 5 && hash(x * 1097, y * 1103) % 35 === 0) {
+          const swCx = sx + (hash(x * 1109, y * 1117) % (TILE - 10)) + 5;
+          const swCy = sy + (hash(x * 1123, y * 1129) % (TILE - 10)) + 5;
+          const swR = 5 + (hash(x * 1151, y * 1153) % 3);
+          const webAlpha = 0.08 + Math.sin(G.time * 0.3 + x * 2) * 0.03;
+          ctx.strokeStyle = `rgba(200,200,210,${webAlpha})`;
+          ctx.lineWidth = 0.2;
+          for (let spoke = 0; spoke < 8; spoke++) {
+            const sa = spoke * 0.785;
+            ctx.beginPath(); ctx.moveTo(swCx, swCy);
+            ctx.lineTo(swCx + Math.cos(sa) * swR, swCy + Math.sin(sa) * swR); ctx.stroke();
+          }
+          for (let ring = 1; ring <= 3; ring++) {
+            const rr = swR * ring / 3.5;
+            ctx.beginPath();
+            for (let sp = 0; sp <= 8; sp++) {
+              const sa = sp * 0.785;
+              const wobble = Math.sin(G.time * 0.5 + sp + ring) * 0.3;
+              const px = swCx + Math.cos(sa) * (rr + wobble);
+              const py = swCy + Math.sin(sa) * (rr + wobble);
+              if (sp === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+          }
+          if (hash(x * 1163, y * 1171) % 3 === 0) {
+            ctx.fillStyle = `rgba(80,70,60,${webAlpha * 3})`;
+            ctx.beginPath(); ctx.arc(swCx + 1, swCy - 1, 0.6, 0, PI2); ctx.fill();
+          }
+          if (hash(x * 1181, y * 1187) % 2 === 0) {
+            const dewPos = hash(x * 1193, y * 1201) % 8;
+            const dewA = dewPos * 0.785;
+            const dewR2 = swR * 0.6;
+            ctx.fillStyle = `rgba(200,230,255,${webAlpha * 2.5})`;
+            ctx.beginPath(); ctx.arc(swCx + Math.cos(dewA) * dewR2, swCy + Math.sin(dewA) * dewR2, 0.4, 0, PI2); ctx.fill();
+          }
+        }
+
+        // Bees visiting flowers (animated)
+        if ((th === 'hill' || th === 'forest' || th === 'treetop') && hash(x * 1213, y * 1217) % 40 === 0) {
+          const beeT = G.time * 3 + hash(x * 1223, y * 1229) * 0.01;
+          const beeX = sx + 16 + Math.sin(beeT * 0.8) * 10;
+          const beeY = sy + 10 + Math.cos(beeT * 0.5) * 6 + Math.sin(beeT * 3) * 1.5;
+          const beeWing = Math.sin(G.time * 30 + x) * 0.5;
+          ctx.fillStyle = 'rgba(0,0,0,0.06)';
+          ctx.beginPath(); ctx.ellipse(beeX, sy + TILE - 4, 2, 0.6, 0, 0, PI2); ctx.fill();
+          ctx.fillStyle = 'rgba(220,180,30,0.6)';
+          ctx.beginPath(); ctx.ellipse(beeX, beeY, 2.5, 1.5, Math.sin(beeT * 0.8) * 0.2, 0, PI2); ctx.fill();
+          ctx.fillStyle = 'rgba(40,30,10,0.5)';
+          ctx.fillRect(beeX - 2.2, beeY - 0.5, 1, 1);
+          ctx.fillRect(beeX + 0.5, beeY - 0.5, 1, 1);
+          ctx.fillStyle = `rgba(200,210,220,${0.25 + beeWing * 0.1})`;
+          ctx.beginPath(); ctx.ellipse(beeX - 0.5, beeY - 1.5 + beeWing, 2, 1, -0.3 + beeWing * 0.3, 0, PI2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(beeX + 0.5, beeY - 1.5 + beeWing, 2, 1, 0.3 - beeWing * 0.3, 0, PI2); ctx.fill();
+        }
+
+        // Footstep impressions near paths
+        if (tile === 0 && (G.area.tiles[y]?.[x - 1] === 3 || G.area.tiles[y]?.[x + 1] === 3 || G.area.tiles[y - 1]?.[x] === 3 || G.area.tiles[y + 1]?.[x] === 3)) {
+          if (hash(x * 1237, y * 1249) % 5 === 0) {
+            const fpCount = 1 + hash(x * 1259, y * 1277) % 2;
+            for (let fp = 0; fp < fpCount; fp++) {
+              const fpX = sx + (hash(x * 1283 + fp * 7, y * 1289) % (TILE - 6)) + 3;
+              const fpY = sy + (hash(x * 1291 + fp * 11, y * 1297) % (TILE - 6)) + 3;
+              const fpAng = (hash(x * 1301 + fp, y * 1303) % 100) * 0.0628;
+              ctx.fillStyle = `rgba(0,0,0,0.04)`;
+              ctx.beginPath(); ctx.ellipse(fpX, fpY, 2.2, 1.3, fpAng, 0, PI2); ctx.fill();
+              ctx.fillStyle = `rgba(${baseR - 8},${baseG - 8},${baseB - 5},0.08)`;
+              ctx.beginPath(); ctx.ellipse(fpX, fpY, 1.8, 1, fpAng, 0, PI2); ctx.fill();
+            }
+          }
+        }
+
+        // Ladybugs on leaves/ground (rare)
+        if (hash(x * 1307, y * 1319) % 60 === 0 && th !== 'underwater' && th !== 'shadow') {
+          const lbX = sx + (hash(x * 1321, y * 1327) % (TILE - 4)) + 2;
+          const lbY = sy + (hash(x * 1361, y * 1367) % (TILE - 4)) + 2;
+          const lbAng = G.time * 0.4 + hash(x * 1373, y * 1381) * 0.01;
+          const lbDir = Math.sin(lbAng) * 0.3;
+          ctx.fillStyle = 'rgba(200,30,20,0.6)';
+          ctx.beginPath(); ctx.ellipse(lbX, lbY, 2.2, 1.6, lbDir, 0, PI2); ctx.fill();
+          ctx.fillStyle = 'rgba(30,20,15,0.5)';
+          ctx.beginPath(); ctx.arc(lbX + Math.cos(lbDir) * 1.5, lbY + Math.sin(lbDir) * 1.5, 0.9, 0, PI2); ctx.fill();
+          ctx.strokeStyle = 'rgba(30,20,15,0.4)';
+          ctx.lineWidth = 0.3;
+          ctx.beginPath(); ctx.moveTo(lbX - Math.sin(lbDir) * 0.1, lbY - 1.5); ctx.lineTo(lbX - Math.sin(lbDir) * 0.1, lbY + 1.5); ctx.stroke();
+          ctx.fillStyle = 'rgba(30,20,15,0.4)';
+          for (let dot = 0; dot < 4; dot++) {
+            const dAng = dot * 1.57 + 0.5;
+            ctx.beginPath(); ctx.arc(lbX + Math.cos(dAng) * 0.9, lbY + Math.sin(dAng) * 0.7, 0.35, 0, PI2); ctx.fill();
+          }
+        }
+
+        // Snail on damp tiles near water
+        if (tile === 0 && (G.area.tiles[y]?.[x - 1] === 2 || G.area.tiles[y]?.[x + 1] === 2 || G.area.tiles[y - 1]?.[x] === 2 || G.area.tiles[y + 1]?.[x] === 2)) {
+          if (hash(x * 1399, y * 1409) % 25 === 0) {
+            const snX = sx + (hash(x * 1423, y * 1427) % (TILE - 8)) + 4;
+            const snY = sy + (hash(x * 1429, y * 1433) % (TILE - 8)) + 4;
+            const snDir = (hash(x * 1439, y * 1447) % 2) ? 1 : -1;
+            const snSlide = Math.sin(G.time * 0.3 + hash(x, y) * 0.01) * 0.5;
+            ctx.strokeStyle = 'rgba(130,130,120,0.12)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(snX - 10 * snDir, snY);
+            ctx.quadraticCurveTo(snX - 5 * snDir, snY + 0.5, snX, snY);
+            ctx.stroke();
+            ctx.fillStyle = 'rgba(140,120,80,0.45)';
+            ctx.beginPath(); ctx.ellipse(snX + snSlide, snY, 2.5, 1.2, 0, 0, PI2); ctx.fill();
+            const shellGrad = ctx.createRadialGradient(snX + snSlide - 0.5, snY - 2, 0.5, snX + snSlide, snY - 1.5, 2.8);
+            shellGrad.addColorStop(0, 'rgba(180,150,80,0.5)');
+            shellGrad.addColorStop(0.5, 'rgba(140,110,60,0.45)');
+            shellGrad.addColorStop(1, 'rgba(100,80,40,0.4)');
+            ctx.fillStyle = shellGrad;
+            ctx.beginPath(); ctx.arc(snX + snSlide, snY - 1.5, 2.8, 0, PI2); ctx.fill();
+            ctx.strokeStyle = 'rgba(90,70,30,0.2)';
+            ctx.lineWidth = 0.3;
+            ctx.beginPath(); ctx.arc(snX + snSlide + 0.3, snY - 1.5, 1.2, 0, PI2); ctx.stroke();
+            ctx.beginPath(); ctx.arc(snX + snSlide + 0.5, snY - 1.5, 0.5, 0, PI2); ctx.stroke();
+            ctx.strokeStyle = 'rgba(120,100,70,0.3)';
+            ctx.lineWidth = 0.4;
+            ctx.beginPath(); ctx.moveTo(snX + 2 * snDir + snSlide, snY - 0.5);
+            ctx.quadraticCurveTo(snX + 3.5 * snDir + snSlide, snY - 2.5, snX + 3 * snDir + snSlide, snY - 3.5);
+            ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(snX + 2.3 * snDir + snSlide, snY - 0.3);
+            ctx.quadraticCurveTo(snX + 4 * snDir + snSlide, snY - 2, snX + 3.8 * snDir + snSlide, snY - 3);
+            ctx.stroke();
+            ctx.fillStyle = 'rgba(30,20,15,0.3)';
+            ctx.beginPath(); ctx.arc(snX + 3 * snDir + snSlide, snY - 3.5, 0.3, 0, PI2); ctx.fill();
+            ctx.beginPath(); ctx.arc(snX + 3.8 * snDir + snSlide, snY - 3, 0.3, 0, PI2); ctx.fill();
+          }
+        }
+
+        // Fallen petals with translucency and rotation
+        if ((th === 'forest' || th === 'treetop' || th === 'hill') && hash(x * 1451, y * 1453) % 8 === 0) {
+          const ptCount = 1 + hash(x * 1459, y * 1471) % 3;
+          for (let pt = 0; pt < ptCount; pt++) {
+            const ptX = sx + (hash(x * 1481 + pt * 7, y * 1483) % (TILE - 2)) + 1;
+            const ptY = sy + (hash(x * 1487 + pt * 11, y * 1489) % (TILE - 2)) + 1;
+            const ptAng = (hash(x * 1493 + pt, y * 1499) % 100) * 0.0628;
+            const ptCols = [
+              [255, 180, 190, 0.22], [255, 200, 210, 0.18], [240, 160, 170, 0.2],
+              [255, 220, 180, 0.17], [220, 180, 240, 0.19]
+            ];
+            const pc = ptCols[hash(x + pt * 3, y + pt * 7) % ptCols.length];
+            ctx.fillStyle = `rgba(${pc[0]},${pc[1]},${pc[2]},${pc[3]})`;
+            ctx.beginPath(); ctx.ellipse(ptX, ptY, 2.2, 1.0, ptAng, 0, PI2); ctx.fill();
+            ctx.fillStyle = `rgba(${pc[0] + 20},${pc[1] + 15},${pc[2] + 10},${pc[3] * 0.5})`;
+            ctx.beginPath(); ctx.ellipse(ptX - 0.3, ptY - 0.2, 1.0, 0.4, ptAng + 0.3, 0, PI2); ctx.fill();
+            ctx.strokeStyle = `rgba(${pc[0] - 40},${pc[1] - 30},${pc[2] - 20},0.08)`;
+            ctx.lineWidth = 0.2;
+            ctx.beginPath(); ctx.moveTo(ptX - 1.5 * Math.cos(ptAng), ptY - 1.5 * Math.sin(ptAng));
+            ctx.lineTo(ptX + 1.5 * Math.cos(ptAng), ptY + 1.5 * Math.sin(ptAng));
+            ctx.stroke();
+          }
+        }
+
+        // Tiny caterpillar crawling on leaf (rare)
+        if (hash(x * 1511, y * 1523) % 80 === 0 && (th === 'forest' || th === 'treetop' || th === 'mushroom')) {
+          const catX = sx + (hash(x * 1531, y * 1543) % (TILE - 10)) + 5;
+          const catY = sy + (hash(x * 1549, y * 1553) % (TILE - 6)) + 3;
+          const catDir = (hash(x * 1559, y * 1567) % 2) ? 1 : -1;
+          const catWiggle = Math.sin(G.time * 4 + hash(x, y) * 0.01);
+          const segments = 5;
+          for (let seg = 0; seg < segments; seg++) {
+            const segX = catX + seg * 1.8 * catDir;
+            const segY = catY + Math.sin(G.time * 3 + seg * 0.8) * 0.6;
+            const segR = seg === 0 ? 1.3 : (seg === segments - 1 ? 0.9 : 1.1);
+            const green = th === 'mushroom' ? [120, 80, 160] : [80, 160, 40];
+            ctx.fillStyle = `rgba(${green[0]},${green[1]},${green[2]},0.5)`;
+            ctx.beginPath(); ctx.arc(segX, segY, segR, 0, PI2); ctx.fill();
+            if (seg === 0) {
+              ctx.fillStyle = 'rgba(20,15,10,0.4)';
+              ctx.beginPath(); ctx.arc(segX + 0.5 * catDir, segY - 0.3, 0.25, 0, PI2); ctx.fill();
+              ctx.beginPath(); ctx.arc(segX + 0.5 * catDir, segY + 0.3, 0.25, 0, PI2); ctx.fill();
+              ctx.strokeStyle = `rgba(${green[0]},${green[1]},${green[2]},0.3)`;
+              ctx.lineWidth = 0.2;
+              ctx.beginPath(); ctx.moveTo(segX + 1 * catDir, segY - 0.5);
+              ctx.lineTo(segX + 2 * catDir, segY - 1.5); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(segX + 1 * catDir, segY + 0.5);
+              ctx.lineTo(segX + 2 * catDir, segY - 1); ctx.stroke();
+            }
+          }
+        }
+
+        // Desert-specific: tumbleweeds, cacti hints
+        if (th === 'desert' && tile === 0) {
+          if (hash(x * 1571, y * 1579) % 12 === 0) {
+            const twX2 = sx + (hash(x * 1583, y * 1597) % (TILE - 6)) + 3;
+            const twY2 = sy + (hash(x * 1601, y * 1607) % (TILE - 6)) + 3;
+            const heatShimmer = Math.sin(G.time * 2 + twX2 * 0.1) * 0.5;
+            ctx.fillStyle = `rgba(${baseR + 30},${baseG + 15},${baseB},0.12)`;
+            ctx.beginPath(); ctx.ellipse(twX2, twY2 + heatShimmer, 6, 2, 0, 0, PI2); ctx.fill();
+          }
+          if (hash(x * 1609, y * 1613) % 20 === 0) {
+            const scrX = sx + (hash(x * 1619, y * 1621) % (TILE - 4)) + 2;
+            const scrY = sy + (hash(x * 1627, y * 1637) % (TILE - 4)) + 2;
+            ctx.fillStyle = `rgba(${baseR - 10},${baseG - 10},${baseB - 5},0.15)`;
+            ctx.beginPath(); ctx.arc(scrX, scrY, 1.5, 0, PI2); ctx.fill();
+            ctx.fillStyle = 'rgba(255,255,220,0.04)';
+            ctx.beginPath(); ctx.arc(scrX, scrY - 0.5, 0.6, 0, PI2); ctx.fill();
+          }
+        }
+
       // ========== PATH TILES (type 3) ==========
       if (tile === 3) {
         const stoneCount = 9 + (h1 % 5);
@@ -6775,6 +7134,131 @@ function renderTiles() {
           const dbx = sx + (hash(x * 1087, y * 1091) % (TILE - 4)) + 2;
           const dby = sy + (hash(x * 1093, y * 1097) % (TILE - 4)) + 2;
           ctx.beginPath(); ctx.arc(dbx, dby, 1 + (hash(x * 1103, y * 1109) % 2) * 0.5, 0, PI2); ctx.fill();
+        }
+
+        // Cobblestone crack detail with dirt filling
+        if (hash(x * 1621, y * 1627) % 4 === 0) {
+          const crackCount = 2 + hash(x * 1633, y * 1637) % 3;
+          for (let ck = 0; ck < crackCount; ck++) {
+            const ckX = sx + (hash(x * 1657 + ck * 13, y * 1663) % (TILE - 4)) + 2;
+            const ckY = sy + (hash(x * 1667 + ck * 17, y * 1669) % (TILE - 4)) + 2;
+            const ckLen = 3 + hash(x + ck, y * 1693) % 5;
+            const ckAng = (hash(x * 1697 + ck, y * 1699) % 100) * 0.0628;
+            ctx.strokeStyle = `rgba(${baseR - 20},${baseG - 18},${baseB - 15},0.12)`;
+            ctx.lineWidth = 0.6;
+            ctx.beginPath(); ctx.moveTo(ckX, ckY);
+            const midX = ckX + Math.cos(ckAng) * ckLen * 0.5 + (hash(x * ck + 1, y) % 3 - 1);
+            const midY = ckY + Math.sin(ckAng) * ckLen * 0.5 + (hash(x, y * ck + 1) % 3 - 1);
+            ctx.quadraticCurveTo(midX, midY, ckX + Math.cos(ckAng) * ckLen, ckY + Math.sin(ckAng) * ckLen);
+            ctx.stroke();
+            ctx.fillStyle = `rgba(${baseR - 15},${baseG - 12},${baseB - 8},0.06)`;
+            ctx.beginPath(); ctx.arc(midX, midY, 0.8, 0, PI2); ctx.fill();
+          }
+        }
+
+        // Puddle in worn depression (rain weather or always near water)
+        if (hash(x * 1709, y * 1721) % 12 === 0) {
+          const pudX = sx + TILE * 0.3 + (hash(x * 1723, y * 1733) % (TILE * 4)) * 0.1;
+          const pudY = sy + TILE * 0.4 + (hash(x * 1741, y * 1747) % (TILE * 3)) * 0.1;
+          const pudRx = 3 + hash(x * 1753, y * 1759) % 3;
+          const pudRy = 2 + hash(x * 1777, y * 1783) % 2;
+          const pudGrad = ctx.createRadialGradient(pudX, pudY, 0, pudX, pudY, pudRx);
+          pudGrad.addColorStop(0, `rgba(100,120,140,0.15)`);
+          pudGrad.addColorStop(0.6, `rgba(80,100,120,0.1)`);
+          pudGrad.addColorStop(1, `rgba(80,100,120,0)`);
+          ctx.fillStyle = pudGrad;
+          ctx.beginPath(); ctx.ellipse(pudX, pudY, pudRx, pudRy, 0, 0, PI2); ctx.fill();
+          ctx.fillStyle = `rgba(200,220,240,${0.06 + Math.sin(G.time * 2 + x) * 0.02})`;
+          ctx.beginPath(); ctx.ellipse(pudX - 1, pudY - 0.5, pudRx * 0.4, pudRy * 0.3, -0.3, 0, PI2); ctx.fill();
+        }
+
+        // Embedded old coins (rare, glint effect)
+        if (hash(x * 1787, y * 1789) % 50 === 0) {
+          const coinX = sx + (hash(x * 1801, y * 1811) % (TILE - 6)) + 3;
+          const coinY = sy + (hash(x * 1823, y * 1831) % (TILE - 6)) + 3;
+          const coinGlint = Math.sin(G.time * 3 + coinX * 0.2) * 0.5 + 0.5;
+          ctx.fillStyle = `rgba(180,160,60,${0.15 + coinGlint * 0.1})`;
+          ctx.beginPath(); ctx.arc(coinX, coinY, 1.5, 0, PI2); ctx.fill();
+          ctx.strokeStyle = `rgba(140,120,40,0.2)`;
+          ctx.lineWidth = 0.3;
+          ctx.beginPath(); ctx.arc(coinX, coinY, 1.5, 0, PI2); ctx.stroke();
+          ctx.fillStyle = `rgba(255,240,150,${coinGlint * 0.2})`;
+          ctx.beginPath(); ctx.arc(coinX - 0.3, coinY - 0.3, 0.5, 0, PI2); ctx.fill();
+        }
+
+        // Wagon wheel rut puddle splashes
+        if (hash(x * 1847, y * 1861) % 8 === 0) {
+          const spX = sx + TILE * 0.5 + (hash(x * 1867, y * 1871) % 10) - 5;
+          const spY = sy + TILE * 0.65;
+          ctx.fillStyle = `rgba(${baseR - 8},${baseG - 6},${baseB - 4},0.07)`;
+          ctx.beginPath(); ctx.ellipse(spX, spY, 5, 1.5, 0.1, 0, PI2); ctx.fill();
+        }
+
+        // Ant trail across path (rare, animated)
+        if (hash(x * 1873, y * 1877) % 30 === 0) {
+          const antCount = 4 + hash(x * 1879, y * 1889) % 4;
+          for (let ai = 0; ai < antCount; ai++) {
+            const antPhase = G.time * 2 + ai * 2.5 + hash(x + ai, y) * 0.01;
+            const antT = (antPhase % 10) / 10;
+            const antX2 = sx + antT * TILE;
+            const antY2 = sy + TILE * 0.5 + Math.sin(antT * 6.28 + x) * 3;
+            ctx.fillStyle = 'rgba(30,20,10,0.25)';
+            ctx.beginPath(); ctx.arc(antX2, antY2, 0.5, 0, PI2); ctx.fill();
+            ctx.beginPath(); ctx.arc(antX2 + 0.6, antY2, 0.35, 0, PI2); ctx.fill();
+          }
+        }
+
+        // Inscribed rune on special path stones (crystal/shadow themes)
+        if ((th === 'crystal' || th === 'shadow') && hash(x * 1901, y * 1907) % 15 === 0) {
+          const runeX = sx + TILE / 2;
+          const runeY = sy + TILE / 2;
+          const runePulse = Math.sin(G.time * 1.5 + hash(x, y) * 0.1) * 0.5 + 0.5;
+          const runeCol = th === 'crystal' ? `rgba(100,180,255,${0.1 + runePulse * 0.08})` : `rgba(160,80,200,${0.08 + runePulse * 0.06})`;
+          ctx.strokeStyle = runeCol;
+          ctx.lineWidth = 0.5;
+          const runeType = hash(x * 1913, y * 1931) % 4;
+          ctx.beginPath();
+          if (runeType === 0) {
+            ctx.moveTo(runeX - 4, runeY); ctx.lineTo(runeX, runeY - 4); ctx.lineTo(runeX + 4, runeY); ctx.lineTo(runeX, runeY + 4); ctx.closePath();
+          } else if (runeType === 1) {
+            ctx.arc(runeX, runeY, 3.5, 0, PI2);
+            ctx.moveTo(runeX - 3.5, runeY); ctx.lineTo(runeX + 3.5, runeY);
+            ctx.moveTo(runeX, runeY - 3.5); ctx.lineTo(runeX, runeY + 3.5);
+          } else if (runeType === 2) {
+            for (let rs = 0; rs < 3; rs++) {
+              const ra1 = rs * 2.094;
+              ctx.moveTo(runeX + Math.cos(ra1) * 4, runeY + Math.sin(ra1) * 4);
+              ctx.lineTo(runeX + Math.cos(ra1 + 2.094) * 4, runeY + Math.sin(ra1 + 2.094) * 4);
+            }
+          } else {
+            ctx.moveTo(runeX, runeY - 4);
+            for (let sp = 0; sp < 5; sp++) {
+              const sa1 = sp * 1.2566 - 1.5708;
+              const sa2 = sa1 + 0.6283;
+              ctx.lineTo(runeX + Math.cos(sa2) * 2, runeY + Math.sin(sa2) * 2);
+              ctx.lineTo(runeX + Math.cos(sa1 + 1.2566) * 4, runeY + Math.sin(sa1 + 1.2566) * 4);
+            }
+          }
+          ctx.stroke();
+          if (runePulse > 0.7) {
+            ctx.fillStyle = runeCol;
+            ctx.beginPath(); ctx.arc(runeX, runeY, 1.5 * runePulse, 0, PI2); ctx.fill();
+          }
+        }
+
+        // Dried leaf stuck in stone gap
+        if (hash(x * 1933, y * 1949) % 7 === 0) {
+          const dlX = sx + (hash(x * 1951, y * 1973) % (TILE - 6)) + 3;
+          const dlY = sy + (hash(x * 1979, y * 1987) % (TILE - 6)) + 3;
+          const dlAng = (hash(x * 1993, y * 1997) % 100) * 0.0628;
+          const dlCols = [[160, 120, 50], [140, 90, 30], [120, 100, 40]];
+          const dlC = dlCols[hash(x + 1, y + 1) % 3];
+          ctx.fillStyle = `rgba(${dlC[0]},${dlC[1]},${dlC[2]},0.2)`;
+          ctx.beginPath(); ctx.ellipse(dlX, dlY, 2.5, 1.2, dlAng, 0, PI2); ctx.fill();
+          ctx.strokeStyle = `rgba(${dlC[0] - 30},${dlC[1] - 20},${dlC[2] - 10},0.12)`;
+          ctx.lineWidth = 0.2;
+          ctx.beginPath(); ctx.moveTo(dlX - 2 * Math.cos(dlAng), dlY - 2 * Math.sin(dlAng));
+          ctx.lineTo(dlX + 2 * Math.cos(dlAng), dlY + 2 * Math.sin(dlAng)); ctx.stroke();
         }
       }
 
@@ -6900,6 +7384,84 @@ function renderTiles() {
         ctx.strokeStyle = '#2a1808';
         ctx.lineWidth = 1.5;
         ctx.strokeRect(sx + 3, sy + 1, TILE - 6, TILE - 1);
+
+        // Door knocker (lion head) on some doors
+        if (hash(x * 2593, y * 2609) % 3 === 0) {
+          const dkX = sx + TILE * 0.3;
+          const dkY = sy + TILE * 0.35;
+          ctx.fillStyle = 'rgba(170,140,60,0.5)';
+          ctx.beginPath(); ctx.arc(dkX, dkY, 3, 0, PI2); ctx.fill();
+          ctx.fillStyle = 'rgba(200,170,80,0.3)';
+          ctx.beginPath(); ctx.arc(dkX - 0.5, dkY - 0.5, 1.5, 0, PI2); ctx.fill();
+          ctx.strokeStyle = 'rgba(150,120,40,0.5)';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.arc(dkX, dkY + 3, 2.5, 0, Math.PI); ctx.stroke();
+          ctx.fillStyle = 'rgba(100,80,30,0.4)';
+          ctx.beginPath(); ctx.arc(dkX - 1, dkY - 0.5, 0.5, 0, PI2); ctx.fill();
+          ctx.beginPath(); ctx.arc(dkX + 1, dkY - 0.5, 0.5, 0, PI2); ctx.fill();
+        }
+
+        // Peephole with eye glow
+        if (hash(x * 2617, y * 2621) % 5 === 0) {
+          const phX = sx + TILE * 0.6;
+          const phY = sy + TILE * 0.3;
+          ctx.fillStyle = 'rgba(10,8,5,0.7)';
+          ctx.beginPath(); ctx.arc(phX, phY, 1.2, 0, PI2); ctx.fill();
+          ctx.strokeStyle = 'rgba(120,100,60,0.4)';
+          ctx.lineWidth = 0.5;
+          ctx.beginPath(); ctx.arc(phX, phY, 1.8, 0, PI2); ctx.stroke();
+          if (hash(x * 2633, y * 2647) % 4 === 0) {
+            const eyeBlink = Math.sin(G.time * 0.5 + hash(x, y));
+            if (eyeBlink > 0.3) {
+              ctx.fillStyle = `rgba(200,180,100,${eyeBlink * 0.15})`;
+              ctx.beginPath(); ctx.arc(phX, phY, 0.8, 0, PI2); ctx.fill();
+            }
+          }
+        }
+
+        // Cobwebs on door hinges
+        if (hash(x * 2657, y * 2659) % 4 === 0) {
+          const cwSide = hash(x * 2663, y * 2671) % 2;
+          const cwX = cwSide === 0 ? sx + 4 : sx + TILE - 4;
+          const cwY = sy + 6;
+          const cwAlpha = 0.06 + Math.sin(G.time * 0.2 + x) * 0.02;
+          ctx.strokeStyle = `rgba(200,200,210,${cwAlpha})`;
+          ctx.lineWidth = 0.2;
+          for (let cws = 0; cws < 5; cws++) {
+            const cwAng = cws * 0.5 - 0.5;
+            ctx.beginPath(); ctx.moveTo(cwX, cwY);
+            ctx.quadraticCurveTo(cwX + Math.cos(cwAng) * 4, cwY + Math.sin(cwAng) * 3, cwX + Math.cos(cwAng) * 6, cwY + Math.sin(cwAng) * 5);
+            ctx.stroke();
+          }
+        }
+
+        // Welcome mat / doorstep
+        if (hash(x * 2677, y * 2683) % 3 === 0) {
+          ctx.fillStyle = 'rgba(100,80,40,0.25)';
+          ctx.fillRect(sx + 6, sy + TILE - 4, TILE - 12, 3);
+          ctx.fillStyle = 'rgba(80,60,30,0.15)';
+          for (let fm = 0; fm < 5; fm++) {
+            ctx.fillRect(sx + 7 + fm * 3.5, sy + TILE - 4, 2, 3);
+          }
+        }
+
+        // Theme-specific door decorations
+        if (th === 'crystal') {
+          const crystGlow = Math.sin(G.time * 2 + x * 3) * 0.5 + 0.5;
+          ctx.fillStyle = `rgba(100,180,255,${0.08 + crystGlow * 0.06})`;
+          ctx.beginPath(); ctx.moveTo(sx + TILE / 2, sy + 1);
+          ctx.lineTo(sx + TILE / 2 + 5, sy + 6);
+          ctx.lineTo(sx + TILE / 2 - 5, sy + 6);
+          ctx.closePath(); ctx.fill();
+        }
+        if (th === 'mushroom') {
+          for (let spot = 0; spot < 3; spot++) {
+            const spX2 = sx + 6 + (hash(x * 2689 + spot, y * 2693) % (TILE - 12));
+            const spY2 = sy + 6 + (hash(x * 2699 + spot * 3, y * 2707) % (TILE - 12));
+            ctx.fillStyle = `rgba(200,100,180,${0.15 + Math.sin(G.time + spot) * 0.05})`;
+            ctx.beginPath(); ctx.arc(spX2, spY2, 1 + hash(x + spot, y) % 2 * 0.5, 0, PI2); ctx.fill();
+          }
+        }
       }
 
       // ========== TALL GRASS (type 5) extra effects ==========
@@ -7359,6 +7921,138 @@ function renderTiles() {
         }
       }
 
+      // Arrow slit / window on front face (rare)
+      if (showFront && hash(x * 2341, y * 2347) % 12 === 0) {
+        const asX = sx + TILE * 0.4 + (hash(x * 2351, y * 2357) % (TILE * 2)) * 0.1;
+        const asY = sy + TILE * 0.2 + (hash(x * 2371, y * 2377) % (TILE * 3)) * 0.1;
+        ctx.fillStyle = 'rgba(10,8,20,0.6)';
+        ctx.beginPath(); ctx.moveTo(asX, asY - 4);
+        ctx.lineTo(asX + 1.5, asY); ctx.lineTo(asX + 1.5, asY + 4);
+        ctx.lineTo(asX - 1.5, asY + 4); ctx.lineTo(asX - 1.5, asY);
+        ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = `rgb(${clamp(wr + 20, 0, 255)},${clamp(wg + 15, 0, 255)},${clamp(wb + 10, 0, 255)})`;
+        ctx.lineWidth = 0.6;
+        ctx.stroke();
+        const asGlow = Math.sin(G.time + hash(x, y) * 0.1) * 0.5 + 0.5;
+        if (asGlow > 0.3) {
+          ctx.fillStyle = `rgba(255,180,80,${asGlow * 0.08})`;
+          ctx.beginPath(); ctx.arc(asX, asY, 3, 0, PI2); ctx.fill();
+        }
+      }
+
+      // Gargoyle / grotesque on wall corner (very rare)
+      if (showFront && hash(x * 2381, y * 2383) % 40 === 0 && (th === 'shadow' || th === 'crystal' || th === 'greattree')) {
+        const gargX = sx + (hash(x * 2389, y * 2393) % 2 === 0 ? 4 : TILE - 4);
+        const gargY = sy + 3;
+        ctx.fillStyle = `rgba(${clamp(wr - 15, 0, 255)},${clamp(wg - 15, 0, 255)},${clamp(wb - 10, 0, 255)},0.7)`;
+        ctx.beginPath();
+        ctx.moveTo(gargX, gargY); ctx.lineTo(gargX + 3, gargY + 2);
+        ctx.lineTo(gargX + 4, gargY + 6); ctx.lineTo(gargX + 2, gargY + 8);
+        ctx.lineTo(gargX - 2, gargY + 8); ctx.lineTo(gargX - 4, gargY + 6);
+        ctx.lineTo(gargX - 3, gargY + 2); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = `rgba(${clamp(wr + 10, 0, 255)},${clamp(wg + 10, 0, 255)},${clamp(wb + 10, 0, 255)},0.5)`;
+        ctx.beginPath(); ctx.arc(gargX, gargY + 3, 2, 0, PI2); ctx.fill();
+        const gEyeGlow = th === 'shadow' ? [200, 50, 50] : [100, 180, 255];
+        const gEyeA = 0.3 + Math.sin(G.time * 2 + hash(x, y)) * 0.15;
+        ctx.fillStyle = `rgba(${gEyeGlow[0]},${gEyeGlow[1]},${gEyeGlow[2]},${gEyeA})`;
+        ctx.beginPath(); ctx.arc(gargX - 1, gargY + 2.5, 0.5, 0, PI2); ctx.fill();
+        ctx.beginPath(); ctx.arc(gargX + 1, gargY + 2.5, 0.5, 0, PI2); ctx.fill();
+      }
+
+      // Wall-mounted torch (semi-rare, animated)
+      if (showFront && hash(x * 2399, y * 2411) % 10 === 0) {
+        const torchSide = hash(x * 2417, y * 2423) % 2 === 0 ? 0.2 : 0.8;
+        const torchX = sx + TILE * torchSide;
+        const torchY = sy + TILE * 0.3;
+        ctx.fillStyle = `rgba(60,40,20,0.6)`;
+        ctx.beginPath();
+        ctx.moveTo(torchX - 1, torchY + 6); ctx.lineTo(torchX, torchY);
+        ctx.lineTo(torchX + 1, torchY + 6); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = `rgba(80,50,25,0.5)`;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(torchX, torchY + 6);
+        ctx.quadraticCurveTo(torchX + (torchSide < 0.5 ? -3 : 3), torchY + 4, torchX + (torchSide < 0.5 ? -4 : 4), torchY + 2);
+        ctx.stroke();
+        const fFlicker = Math.sin(G.time * 15 + hash(x, y) * 10) * 0.3 + Math.sin(G.time * 7 + x) * 0.2;
+        const flameR = 2.5 + fFlicker;
+        const flameGrad = ctx.createRadialGradient(torchX, torchY - 1, 0, torchX, torchY, flameR * 2);
+        flameGrad.addColorStop(0, `rgba(255,230,140,${0.6 + fFlicker * 0.1})`);
+        flameGrad.addColorStop(0.3, `rgba(255,160,40,${0.4 + fFlicker * 0.08})`);
+        flameGrad.addColorStop(0.7, `rgba(200,80,20,${0.2 + fFlicker * 0.05})`);
+        flameGrad.addColorStop(1, 'rgba(100,30,10,0)');
+        ctx.fillStyle = flameGrad;
+        ctx.beginPath();
+        ctx.moveTo(torchX - flameR * 0.6, torchY);
+        ctx.quadraticCurveTo(torchX - flameR, torchY - flameR, torchX + fFlicker, torchY - flameR * 2);
+        ctx.quadraticCurveTo(torchX + flameR, torchY - flameR, torchX + flameR * 0.6, torchY);
+        ctx.closePath(); ctx.fill();
+        const torchGlow = ctx.createRadialGradient(torchX, torchY, 0, torchX, torchY, 12);
+        torchGlow.addColorStop(0, `rgba(255,180,60,${0.06 + fFlicker * 0.02})`);
+        torchGlow.addColorStop(1, 'rgba(255,120,30,0)');
+        ctx.fillStyle = torchGlow;
+        ctx.fillRect(torchX - 12, torchY - 12, 24, 24);
+      }
+
+      // Crumbling mortar dust falling from old walls (animated)
+      if (showFront && hash(x * 2437, y * 2441) % 15 === 0) {
+        const dustCount = 2 + hash(x * 2447, y * 2459) % 3;
+        for (let dz = 0; dz < dustCount; dz++) {
+          const dzX = sx + (hash(x * 2461 + dz * 7, y * 2467) % (TILE - 2)) + 1;
+          const dzPhase = G.time * 2 + dz * 1.5 + hash(x + dz, y) * 0.01;
+          const dzY = sy + ((dzPhase * 10) % (TILE + 8)) - 4;
+          const dzDrift = Math.sin(dzPhase * 3 + dz) * 1;
+          if (dzY > sy && dzY < sy + TILE) {
+            ctx.fillStyle = `rgba(${clamp(wr + 20, 0, 255)},${clamp(wg + 18, 0, 255)},${clamp(wb + 15, 0, 255)},${0.15 - (dzY - sy) / TILE * 0.1})`;
+            ctx.beginPath(); ctx.arc(dzX + dzDrift, dzY, 0.4, 0, PI2); ctx.fill();
+          }
+        }
+      }
+
+      // Banner / tapestry on wall face (very rare, forest/greattree/hill themes)
+      if (showFront && hash(x * 2473, y * 2477) % 35 === 0 && (th === 'forest' || th === 'greattree' || th === 'hill')) {
+        const banX = sx + TILE / 2;
+        const banY = sy + 2;
+        const banW = 8 + hash(x * 2503, y * 2521) % 4;
+        const banH = TILE - 6;
+        const banSway = Math.sin(G.time * 0.4 + hash(x, y)) * 1;
+        const banCols = [[120, 30, 30], [30, 70, 120], [30, 100, 40], [100, 70, 30]];
+        const bc = banCols[hash(x * 2531, y * 2539) % banCols.length];
+        ctx.fillStyle = `rgba(${bc[0]},${bc[1]},${bc[2]},0.5)`;
+        ctx.beginPath();
+        ctx.moveTo(banX - banW / 2, banY);
+        ctx.lineTo(banX + banW / 2, banY);
+        ctx.quadraticCurveTo(banX + banW / 2 + banSway * 0.3, banY + banH * 0.5, banX + banW / 2 + banSway, banY + banH);
+        ctx.lineTo(banX + banSway, banY + banH + 3);
+        ctx.lineTo(banX - banW / 2 + banSway, banY + banH);
+        ctx.quadraticCurveTo(banX - banW / 2 + banSway * 0.3, banY + banH * 0.5, banX - banW / 2, banY);
+        ctx.closePath(); ctx.fill();
+        ctx.fillStyle = `rgba(255,200,80,0.25)`;
+        ctx.beginPath(); ctx.ellipse(banX + banSway * 0.5, banY + banH * 0.4, 2, 2, 0, 0, PI2); ctx.fill();
+        ctx.fillStyle = `rgba(${bc[0] + 30},${bc[1] + 20},${bc[2] + 10},0.3)`;
+        ctx.beginPath();
+        ctx.moveTo(banX - banW / 2 + 1, banY);
+        ctx.lineTo(banX - banW / 2 + 1 + banSway * 0.1, banY + banH);
+        ctx.lineTo(banX - banW / 2 + 2.5 + banSway * 0.1, banY + banH);
+        ctx.lineTo(banX - banW / 2 + 2.5, banY);
+        ctx.closePath(); ctx.fill();
+      }
+
+      // Weathering stains / water marks running down wall
+      if (showFront && hash(x * 2543, y * 2549) % 6 === 0) {
+        const stainX = sx + (hash(x * 2551, y * 2557) % (TILE - 4)) + 2;
+        const stainLen = 6 + hash(x * 2579, y * 2591) % 8;
+        ctx.strokeStyle = `rgba(0,0,0,0.04)`;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(stainX, sy);
+        ctx.bezierCurveTo(stainX + 1, sy + stainLen * 0.3, stainX - 1, sy + stainLen * 0.6, stainX, sy + stainLen);
+        ctx.stroke();
+        ctx.strokeStyle = `rgba(40,60,30,0.03)`;
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(stainX - 0.5, sy);
+        ctx.bezierCurveTo(stainX + 0.5, sy + stainLen * 0.3, stainX - 1.5, sy + stainLen * 0.6, stainX - 0.5, sy + stainLen);
+        ctx.stroke();
+      }
+
       // Edge highlights and shadows
       ctx.strokeStyle = 'rgba(255,255,255,0.1)';
       ctx.lineWidth = 1;
@@ -7618,1337 +8312,1276 @@ function renderTiles() {
 function renderAmbient() {
   if (!G.area) return;
   const th = G.area.theme;
-  const aw = G.area.w * TILE;
-  const ah = G.area.h * TILE;
-  const weights = THEME_WEIGHTS[th] || THEME_WEIGHTS.forest;
+  const t = THEMES[th] || THEMES.forest;
+  const w = canvas.width, h = canvas.height;
+  const camX = G.camera.x, camY = G.camera.y;
+  const aw = G.area.w * TILE, ah = G.area.h * TILE;
+  const time = G.time;
 
-  // === GROUND LIGHT POOLS ===
+  // --- Ground light pools ---
   for (const lp of _groundLightPools) {
-    const lx = lp.x * aw - G.camera.x;
-    const ly = lp.y * ah - G.camera.y;
-    if (lx < -lp.size * 2 || lx > canvas.width + lp.size * 2) continue;
-    if (ly < -lp.size * 2 || ly > canvas.height + lp.size * 2) continue;
-    const breathe = 1 + Math.sin(G.time * 0.4 + lp.phase) * 0.1;
-    const sz = lp.size * breathe;
-    const int = lp.intensity * (0.8 + Math.sin(G.time * 0.6 + lp.phase * 2) * 0.2);
-    const col = lp.warm ? `${_ambientLightColor[0]},${_ambientLightColor[1]},${Math.floor(_ambientLightColor[2] * 0.7)}` :
-                `${Math.floor(_ambientLightColor[0] * 0.7)},${_ambientLightColor[1]},${_ambientLightColor[2]}`;
-    const g = ctx.createRadialGradient(lx, ly, 0, lx, ly, sz);
-    g.addColorStop(0, `rgba(${col},${int})`);
-    g.addColorStop(0.5, `rgba(${col},${int * 0.4})`);
-    g.addColorStop(1, `rgba(${col},0)`);
-    ctx.fillStyle = g;
-    ctx.fillRect(lx - sz, ly - sz, sz * 2, sz * 2);
+    const sx = lp.x * w, sy = lp.y * h;
+    const r = lp.size + Math.sin(time * lp.flicker + lp.phase) * 5;
+    const grad = ctx.createRadialGradient(sx, sy, 0, sx, sy, r);
+    if (lp.warm) {
+      grad.addColorStop(0, `rgba(255,230,180,${lp.intensity})`);
+      grad.addColorStop(0.4, `rgba(255,210,140,${lp.intensity * 0.6})`);
+      grad.addColorStop(1, 'rgba(255,200,100,0)');
+    } else {
+      grad.addColorStop(0, `rgba(180,200,255,${lp.intensity})`);
+      grad.addColorStop(0.4, `rgba(160,190,240,${lp.intensity * 0.6})`);
+      grad.addColorStop(1, 'rgba(140,180,220,0)');
+    }
+    ctx.fillStyle = grad;
+    ctx.fillRect(sx - r, sy - r, r * 2, r * 2);
   }
 
-  // === FOG PATCHES (layered with parallax) ===
-  for (let layer = 0; layer < 2; layer++) {
+  // --- Light shafts (god ray preparation in ambient layer) ---
+  for (const ls of _lightShafts) {
+    if (th === 'shadow' || th === 'underwater') continue;
+    const shaftAlpha = ls.alpha * (0.7 + Math.sin(time * ls.speed + ls.phase) * 0.3);
+    const sx = ls.x * w;
+    ctx.save();
+    ctx.translate(sx, 0);
+    ctx.rotate(ls.angle);
+    ctx.globalAlpha = shaftAlpha;
+    const shaftGrad = ctx.createLinearGradient(0, 0, 0, h);
+    shaftGrad.addColorStop(0, 'rgba(255,245,220,0.8)');
+    shaftGrad.addColorStop(0.3, 'rgba(255,240,200,0.3)');
+    shaftGrad.addColorStop(1, 'rgba(255,230,180,0)');
+    ctx.fillStyle = shaftGrad;
+    ctx.fillRect(-ls.width / 2, -20, ls.width, h + 40);
+    for (let d = 0; d < ls.dustCount; d++) {
+      const dy = ((time * 15 + d * 123.456) % (h + 40)) - 20;
+      const dx = Math.sin(time * 0.5 + d * 2.7) * ls.width * 0.3;
+      ctx.globalAlpha = shaftAlpha * 0.6;
+      ctx.fillStyle = 'rgba(255,255,220,0.8)';
+      ctx.beginPath();
+      ctx.arc(dx, dy, 1 + Math.sin(time + d) * 0.5, 0, PI2);
+      ctx.fill();
+    }
+    ctx.restore();
+    ctx.globalAlpha = 1;
+  }
+
+  // --- Fog patches (3 layers with parallax) ---
+  for (let layer = 0; layer < 3; layer++) {
     for (const fp of _fogPatches) {
       if (fp.layer !== layer) continue;
-      const parallax = layer === 0 ? 0.8 : 1.2;
-      const fx = fp.x * aw - G.camera.x * parallax;
-      const fy = fp.y * ah - G.camera.y * parallax;
-      if (fx < -fp.size * 3 || fx > canvas.width + fp.size * 3) continue;
-      if (fy < -fp.size * 3 || fy > canvas.height + fp.size * 3) continue;
-      const breathe = 1 + Math.sin(G.time * 0.3 + fp.phase) * 0.2;
-      const sz = fp.size * breathe;
-      const fogR = th === 'forest' ? `${30 + fp.colorShift},60,25` :
-                   th === 'underwater' ? `20,${50 + fp.colorShift},80` :
-                   th === 'mushroom' ? `${50 + fp.colorShift},20,50` :
-                   th === 'crystal' ? `30,${50 + fp.colorShift},70` :
-                   th === 'shadow' ? `${20 + fp.colorShift},15,35` :
-                   th === 'treetop' ? `${25 + fp.colorShift},50,20` :
-                   th === 'hill' ? `${35 + fp.colorShift},55,30` :
-                   th === 'greattree' ? `${35 + fp.colorShift},25,15` :
-                   `40,${50 + fp.colorShift},30`;
-      const densityMul = _fogDensity * (layer === 0 ? 1 : 0.6);
-      const a = fp.alpha * densityMul;
-
-      const g = ctx.createRadialGradient(fx, fy, 0, fx, fy, sz);
-      g.addColorStop(0, `rgba(${fogR},${a * 1.3})`);
-      g.addColorStop(0.3, `rgba(${fogR},${a * 0.8})`);
-      g.addColorStop(0.6, `rgba(${fogR},${a * 0.3})`);
-      g.addColorStop(1, `rgba(${fogR},0)`);
-      ctx.fillStyle = g;
-      ctx.fillRect(fx - sz, fy - sz, sz * 2, sz * 2);
-
-      const g2 = ctx.createRadialGradient(fx + sz * 0.3, fy - sz * 0.15, 0, fx + sz * 0.3, fy - sz * 0.15, sz * 0.65);
-      g2.addColorStop(0, `rgba(${fogR},${a * 0.5})`);
-      g2.addColorStop(1, `rgba(${fogR},0)`);
-      ctx.fillStyle = g2;
-      ctx.fillRect(fx - sz, fy - sz, sz * 2, sz * 2);
-
-      const g3 = ctx.createRadialGradient(fx - sz * 0.2, fy + sz * 0.2, 0, fx - sz * 0.2, fy + sz * 0.2, sz * 0.5);
-      g3.addColorStop(0, `rgba(${fogR},${a * 0.35})`);
-      g3.addColorStop(1, `rgba(${fogR},0)`);
-      ctx.fillStyle = g3;
-      ctx.fillRect(fx - sz, fy - sz, sz * 2, sz * 2);
+      const parallax = 1 - layer * 0.15;
+      const fx = fp.x * w * parallax + Math.sin(time * 0.1 + fp.phase) * 10;
+      const fy = fp.y * h * parallax + Math.cos(time * 0.08 + fp.phase) * 6;
+      const r = fp.size * fp.density + Math.sin(time * fp.waveFreq + fp.phase) * 15;
+      const grad = ctx.createRadialGradient(fx, fy, 0, fx, fy, r);
+      const fogR = _ambientLightColor[0] + fp.colorShift;
+      const fogG = _ambientLightColor[1] + fp.colorShift * 0.7;
+      const fogB = _ambientLightColor[2] + fp.colorShift * 0.5;
+      const a = fp.alpha * _fogDensity;
+      grad.addColorStop(0, `rgba(${fogR},${fogG},${fogB},${a})`);
+      grad.addColorStop(0.3, `rgba(${fogR},${fogG},${fogB},${a * 0.7})`);
+      grad.addColorStop(0.6, `rgba(${fogR},${fogG},${fogB},${a * 0.3})`);
+      grad.addColorStop(1, `rgba(${fogR},${fogG},${fogB},0)`);
+      ctx.fillStyle = grad;
+      ctx.fillRect(fx - r, fy - r, r * 2, r * 2);
     }
   }
 
-  // === RENDER ALL 25 PARTICLE TYPES ===
-  for (const p of ambientParts) {
-    if (p.opacity < 0.01) continue;
-    const wx = p.x * aw - G.camera.x;
-    const wy = p.y * ah - G.camera.y;
-    if (wx < -60 || wx > canvas.width + 60 || wy < -60 || wy > canvas.height + 60) continue;
-    const alpha = Math.min(1, p.life / 2) * Math.min(1, (p.maxLife - p.life) / 2) * 0.7 * p.opacity;
-    if (alpha < 0.01) continue;
-
-    // --- FIREFLY ---
-    if (p.type === 'firefly') {
-      const flicker = 0.5 + Math.sin(G.time * 8 + p.rot * 10) * 0.5;
-      const pulse = 0.7 + Math.sin(G.time * 3 + p.phase) * 0.3;
-      const outerR = 24 + Math.sin(G.time * 2.5 + p.phase) * 7;
-      const hue = th === 'mushroom' ? [180, 100, 220] : th === 'shadow' ? [100, 120, 220] : th === 'greattree' ? [255, 200, 120] : [200, 230, 100];
-      // Ground light
-      const groundG = ctx.createRadialGradient(wx, wy + 18, 0, wx, wy + 18, outerR * 1.8);
-      groundG.addColorStop(0, `rgba(${hue[0]},${hue[1]},${hue[2]},${alpha * flicker * 0.1})`);
-      groundG.addColorStop(1, `rgba(${hue[0]},${hue[1]},${hue[2]},0)`);
-      ctx.fillStyle = groundG;
-      ctx.fillRect(wx - outerR * 1.8, wy, outerR * 3.6, outerR * 2.5);
-      // Trail
-      const twx = p.trailX * aw - G.camera.x;
-      const twy = p.trailY * ah - G.camera.y;
-      const t2wx = p.trail2X * aw - G.camera.x;
-      const t2wy = p.trail2Y * ah - G.camera.y;
-      ctx.strokeStyle = `rgba(${hue[0]},${hue[1]},${hue[2]},${alpha * flicker * 0.08})`;
-      ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(t2wx, t2wy); ctx.lineTo(twx, twy); ctx.stroke();
-      ctx.strokeStyle = `rgba(${hue[0]},${hue[1]},${hue[2]},${alpha * flicker * 0.18})`;
-      ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.moveTo(twx, twy); ctx.lineTo(wx, wy); ctx.stroke();
-      // 4-layer glow
-      const g4 = ctx.createRadialGradient(wx, wy, 0, wx, wy, outerR);
-      g4.addColorStop(0, `rgba(${hue[0]},${hue[1]},${hue[2]},${alpha * flicker * 0.1})`);
-      g4.addColorStop(1, `rgba(${hue[0]},${hue[1]},${hue[2]},0)`);
-      ctx.fillStyle = g4;
-      ctx.fillRect(wx - outerR, wy - outerR, outerR * 2, outerR * 2);
-      const g3 = ctx.createRadialGradient(wx, wy, 0, wx, wy, outerR * 0.6);
-      g3.addColorStop(0, `rgba(${hue[0]},${hue[1]},${hue[2]},${alpha * flicker * 0.25})`);
-      g3.addColorStop(1, `rgba(${hue[0]},${hue[1]},${hue[2]},0)`);
-      ctx.fillStyle = g3;
-      ctx.fillRect(wx - outerR * 0.6, wy - outerR * 0.6, outerR * 1.2, outerR * 1.2);
-      const g2 = ctx.createRadialGradient(wx, wy, 0, wx, wy, outerR * 0.3);
-      g2.addColorStop(0, `rgba(${hue[0]},${hue[1]},${hue[2]},${alpha * flicker * 0.6})`);
-      g2.addColorStop(1, `rgba(${hue[0]},${hue[1]},${hue[2]},0)`);
-      ctx.fillStyle = g2;
-      ctx.fillRect(wx - outerR * 0.3, wy - outerR * 0.3, outerR * 0.6, outerR * 0.6);
-      ctx.fillStyle = `rgba(255,255,${th === 'shadow' ? 255 : 200},${alpha * flicker * pulse})`;
-      ctx.beginPath(); ctx.arc(wx, wy, 3, 0, PI2); ctx.fill();
-      ctx.fillStyle = `rgba(255,255,255,${alpha * flicker * pulse * 0.7})`;
-      ctx.beginPath(); ctx.arc(wx, wy, 1.5, 0, PI2); ctx.fill();
-
-    // --- DUST MOTE ---
-    } else if (p.type === 'dust') {
-      const beamCheck = Math.sin(wx * 0.02 - 0.6 * wy * 0.015 + G.time * 0.15);
-      const inBeam = beamCheck > 0.5;
-      const dustAlpha = inBeam ? alpha * 0.6 : alpha * 0.1;
-      const dustCol = th === 'greattree' ? '#6a5a40' : th === 'mushroom' ? '#7a5a7a' : th === 'shadow' ? '#5a4a6a' : th === 'desert' ? '#c0a870' : '#aaa';
-      ctx.globalAlpha = dustAlpha;
-      ctx.fillStyle = dustCol;
-      const brownian = Math.sin(G.time * 15 + p.phase * 20) * 0.5;
-      ctx.beginPath(); ctx.arc(wx + brownian, wy + brownian * 0.7, p.size * 0.4 + (inBeam ? 0.6 : 0), 0, PI2); ctx.fill();
-      if (inBeam) {
-        ctx.fillStyle = `rgba(255,255,220,${dustAlpha * 0.4})`;
-        ctx.beginPath(); ctx.arc(wx + brownian, wy + brownian * 0.7, p.size * 0.25, 0, PI2); ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-
-    // --- POLLEN ---
-    } else if (p.type === 'pollen') {
-      const drift = Math.sin(G.time * 1.5 + p.phase) * 5;
-      const driftY = Math.cos(G.time * 1.1 + p.phase * 1.3) * 3;
-      const catchLight = Math.pow(Math.max(0, Math.sin(G.time * 4 + p.phase * 7)), 6);
-      const px = wx + drift, py = wy + driftY;
-      if (catchLight > 0.1) {
-        const lg = ctx.createRadialGradient(px, py, 0, px, py, 8);
-        lg.addColorStop(0, `rgba(255,240,150,${catchLight * alpha * 0.4})`);
-        lg.addColorStop(1, 'rgba(255,240,150,0)');
-        ctx.fillStyle = lg;
-        ctx.fillRect(px - 8, py - 8, 16, 16);
-      }
-      ctx.globalAlpha = alpha * (0.5 + catchLight * 0.5);
-      ctx.fillStyle = catchLight > 0.3 ? '#fff8d0' : '#e8d888';
-      ctx.beginPath(); ctx.arc(px, py, 1.8 + catchLight * 2, 0, PI2); ctx.fill();
-      // Pollen cluster (2-3 specks near each other)
-      ctx.fillStyle = `rgba(230,210,120,${alpha * 0.3})`;
-      ctx.beginPath(); ctx.arc(px + 2, py - 1, 0.8, 0, PI2); ctx.fill();
-      ctx.beginPath(); ctx.arc(px - 1.5, py + 1.5, 0.6, 0, PI2); ctx.fill();
-      ctx.globalAlpha = 1;
-
-    // --- LEAF (detailed with veins, translucency, tumbling) ---
-    } else if (p.type === 'leaf') {
-      const leafColors = ['#4a7a2a', '#6a8a30', '#8a7a20', '#aa6a10', '#7a3020', '#5a9a35', '#bb7718'];
-      const themeLeaf = th === 'mushroom' ? ['#7a3a6a', '#6a2a5a', '#8a4a7a'] :
-                        th === 'crystal' ? ['#3a7a9a', '#4a8aaa', '#2a6a8a'] :
-                        th === 'shadow' ? ['#3a3a5a', '#2a2a4a', '#4a3a6a'] : leafColors;
-      const col = themeLeaf[p.colorIdx % themeLeaf.length];
-      const tumbleScaleX = Math.cos(p.tumbleX);
-      const tumbleScaleY = 0.3 + Math.abs(Math.cos(p.tumbleY)) * 0.7;
-      const sz = p.size * p.scale;
-
-      ctx.save();
-      ctx.translate(wx, wy);
-      ctx.rotate(p.rot);
-      ctx.scale(tumbleScaleX, tumbleScaleY);
-      ctx.globalAlpha = alpha;
-      // Shadow
-      ctx.fillStyle = 'rgba(0,0,0,0.12)';
-      ctx.beginPath(); ctx.ellipse(2, 12, sz * 0.5, 2, 0, 0, PI2); ctx.fill();
-      // Leaf shape
-      const lw = sz * 0.5, lh = sz * 0.2;
-      ctx.fillStyle = col;
+  // --- Rain splashes ---
+  for (const sp of _rainSplashes) {
+    const sx = sp.x * w, sy = sp.y * h;
+    const progress = 1 - sp.life;
+    ctx.strokeStyle = `rgba(200,210,230,${sp.life * 0.5})`;
+    ctx.lineWidth = 0.5;
+    ctx.beginPath();
+    ctx.arc(sx, sy, sp.size * (1 + progress * 3), 0, PI2);
+    ctx.stroke();
+    for (let d = 0; d < 4; d++) {
+      const a = d * PI2 / 4 + progress * 2;
+      const dr = sp.size * progress * 2;
+      const dropY = sy - progress * 4 * sp.size + (progress * progress) * 6 * sp.size;
+      ctx.fillStyle = `rgba(190,210,240,${sp.life * 0.6})`;
       ctx.beginPath();
-      ctx.moveTo(lw, 0);
-      ctx.quadraticCurveTo(lw * 0.6, -lh * 1.5, 0, -lh * 0.3);
-      ctx.quadraticCurveTo(-lw * 0.3, -lh * 0.8, -lw, 0);
-      ctx.quadraticCurveTo(-lw * 0.3, lh * 0.8, 0, lh * 0.3);
-      ctx.quadraticCurveTo(lw * 0.6, lh * 1.5, lw, 0);
+      ctx.arc(sx + Math.cos(a) * dr, dropY + Math.sin(a) * dr * 0.5, 0.8, 0, PI2);
       ctx.fill();
-      // Translucency highlight
-      ctx.fillStyle = 'rgba(255,255,180,0.12)';
-      ctx.beginPath();
-      ctx.moveTo(lw * 0.3, -lh * 0.1);
-      ctx.quadraticCurveTo(lw * 0.5, -lh * 0.8, 0, -lh * 0.2);
-      ctx.quadraticCurveTo(lw * 0.1, lh * 0.1, lw * 0.3, -lh * 0.1);
-      ctx.fill();
-      // Central vein
-      ctx.strokeStyle = 'rgba(0,0,0,0.25)';
-      ctx.lineWidth = 0.6;
-      ctx.beginPath(); ctx.moveTo(-lw * 0.85, 0); ctx.lineTo(lw * 0.85, 0); ctx.stroke();
-      // Side veins
-      ctx.lineWidth = 0.3;
-      for (let v = -3; v <= 3; v++) {
-        if (v === 0) continue;
-        const vx = v * lw * 0.2;
-        ctx.beginPath(); ctx.moveTo(vx, 0);
-        ctx.lineTo(vx + lw * 0.12, -lh * 0.6 * Math.sign(v)); ctx.stroke();
-      }
-      // Curled edge
-      ctx.strokeStyle = 'rgba(0,0,0,0.08)';
-      ctx.lineWidth = 0.4;
-      ctx.beginPath(); ctx.arc(lw * 0.7, lh * 0.1, lh * 0.4, 0, Math.PI * 0.6); ctx.stroke();
-      ctx.globalAlpha = 1;
-      ctx.restore();
-
-    // --- SNOWFLAKE (hexagonal with crystal arms) ---
-    } else if (p.type === 'snowflake') {
-      const sz = (2.5 + p.size * 0.4) * p.scale;
-      const sparkle = Math.pow(Math.max(0, Math.sin(G.time * 5 + p.phase * 8)), 10);
-      ctx.save();
-      ctx.translate(wx, wy);
-      ctx.rotate(p.rot * 0.3);
-      ctx.globalAlpha = alpha * 0.75;
-      // Hexagonal core
-      ctx.fillStyle = `rgba(220,240,255,${0.5 + sparkle * 0.5})`;
-      ctx.beginPath();
-      for (let h = 0; h < 6; h++) {
-        const a = h * PI2 / 6;
-        if (h === 0) ctx.moveTo(Math.cos(a) * sz, Math.sin(a) * sz);
-        else ctx.lineTo(Math.cos(a) * sz, Math.sin(a) * sz);
-      }
-      ctx.closePath(); ctx.fill();
-      // Crystal arms with branching
-      ctx.strokeStyle = 'rgba(200,230,255,0.5)';
-      ctx.lineWidth = 0.5;
-      for (let h = 0; h < 6; h++) {
-        const a = h * PI2 / 6;
-        const ax = Math.cos(a), ay = Math.sin(a);
-        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(ax * sz * 1.5, ay * sz * 1.5); ctx.stroke();
-        // Branches
-        const bx = ax * sz * 0.8, by = ay * sz * 0.8;
-        const ba = a + 0.5;
-        ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(ba) * sz * 0.4, by + Math.sin(ba) * sz * 0.4); ctx.stroke();
-        const ba2 = a - 0.5;
-        ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(ba2) * sz * 0.4, by + Math.sin(ba2) * sz * 0.4); ctx.stroke();
-      }
-      if (sparkle > 0.3) {
-        ctx.fillStyle = `rgba(255,255,255,${sparkle * 0.8})`;
-        ctx.beginPath(); ctx.arc(0, 0, 1.5, 0, PI2); ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-      ctx.restore();
-
-    // --- EMBER ---
-    } else if (p.type === 'ember') {
-      const lifeRatio = p.life / p.maxLife;
-      const r = Math.floor(255 - lifeRatio * 100);
-      const g = Math.floor(180 - lifeRatio * 150);
-      const b = Math.floor(50 - lifeRatio * 50);
-      const sz = (2.5 + p.size * 0.3) * (1 - lifeRatio * 0.6);
-      // Trail
-      const twx = p.trailX * aw - G.camera.x;
-      const twy = p.trailY * ah - G.camera.y;
-      ctx.strokeStyle = `rgba(${r},${g},${clamp(b, 0, 255)},${alpha * 0.25})`;
-      ctx.lineWidth = sz * 0.7;
-      ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(twx, twy); ctx.lineTo(wx, wy); ctx.stroke();
-      // Glow
-      const eg = ctx.createRadialGradient(wx, wy, 0, wx, wy, sz * 5);
-      eg.addColorStop(0, `rgba(${r},${g},${clamp(b, 0, 255)},${alpha * 0.2})`);
-      eg.addColorStop(1, `rgba(${r},${g},${clamp(b, 0, 255)},0)`);
-      ctx.fillStyle = eg;
-      ctx.fillRect(wx - sz * 5, wy - sz * 5, sz * 10, sz * 10);
-      // Ember core with irregular shape
-      ctx.fillStyle = `rgba(${r},${g},${clamp(b, 0, 255)},${alpha})`;
-      ctx.beginPath(); ctx.arc(wx, wy, sz, 0, PI2); ctx.fill();
-      ctx.fillStyle = `rgba(255,255,200,${alpha * 0.5 * (1 - lifeRatio)})`;
-      ctx.beginPath(); ctx.arc(wx, wy, sz * 0.4, 0, PI2); ctx.fill();
-      // Smoke wisp above
-      if (lifeRatio > 0.5) {
-        ctx.globalAlpha = alpha * (lifeRatio - 0.5) * 0.3;
-        ctx.fillStyle = 'rgba(100,90,80,0.2)';
-        ctx.beginPath(); ctx.arc(wx + Math.sin(G.time * 3 + p.phase) * 3, wy - sz * 3, sz * 0.8, 0, PI2); ctx.fill();
-        ctx.globalAlpha = 1;
-      }
-
-    // --- BUBBLE ---
-    } else if (p.type === 'bubble') {
-      const wobble = Math.sin(G.time * 3 + p.phase) * 3;
-      const bSize = (p.size * 0.9 + Math.sin(G.time * 2 + p.phase) * 0.7) * p.scale;
-      const bx = wx + wobble, by = wy;
-      const lifeRatio = p.life / p.maxLife;
-
-      if (p.popFrame > 0) {
-        const popAlpha = p.popFrame / 4 * alpha;
-        const popR = bSize * (1 + (4 - p.popFrame) * 2);
-        ctx.strokeStyle = `rgba(180,230,255,${popAlpha * 0.3})`;
-        ctx.lineWidth = 0.5;
-        ctx.beginPath(); ctx.arc(bx, by, popR, 0, PI2); ctx.stroke();
-        for (let sp = 0; sp < 6; sp++) {
-          const a = p.phase + sp * PI2 / 6;
-          ctx.fillStyle = `rgba(200,240,255,${popAlpha * 0.25})`;
-          ctx.beginPath(); ctx.arc(bx + Math.cos(a) * popR * 0.9, by + Math.sin(a) * popR * 0.9, 0.8, 0, PI2); ctx.fill();
-        }
-      } else if (lifeRatio < 0.92) {
-        const iriHue = (G.time * 30 + p.phase * 100) % 360;
-        ctx.globalAlpha = alpha * 0.4;
-        // Outer ring with iridescence
-        ctx.strokeStyle = `hsla(${iriHue},60%,70%,0.5)`;
-        ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.arc(bx, by, bSize, 0, PI2); ctx.stroke();
-        // Inner fill
-        ctx.fillStyle = `hsla(${(iriHue + 120) % 360},40%,80%,0.06)`;
-        ctx.beginPath(); ctx.arc(bx, by, bSize, 0, PI2); ctx.fill();
-        // Double refraction
-        ctx.fillStyle = `hsla(${(iriHue + 60) % 360},50%,85%,0.04)`;
-        ctx.beginPath(); ctx.arc(bx + bSize * 0.15, by - bSize * 0.1, bSize * 0.85, 0, PI2); ctx.fill();
-        // Primary highlight
-        ctx.fillStyle = `rgba(255,255,255,${alpha * 0.55})`;
-        ctx.beginPath(); ctx.arc(bx - bSize * 0.3, by - bSize * 0.3, bSize * 0.3, 0, PI2); ctx.fill();
-        // Secondary highlight
-        ctx.fillStyle = `rgba(200,230,255,${alpha * 0.2})`;
-        ctx.beginPath(); ctx.arc(bx + bSize * 0.2, by + bSize * 0.25, bSize * 0.15, 0, PI2); ctx.fill();
-        // Rainbow sheen
-        ctx.strokeStyle = `hsla(${(iriHue + 60) % 360},70%,75%,${alpha * 0.2})`;
-        ctx.lineWidth = 0.6;
-        ctx.beginPath(); ctx.arc(bx, by, bSize * 0.75, -0.8, 0.8); ctx.stroke();
-        // Bottom refraction line
-        ctx.strokeStyle = `hsla(${(iriHue + 180) % 360},50%,70%,${alpha * 0.15})`;
-        ctx.lineWidth = 0.4;
-        ctx.beginPath(); ctx.arc(bx, by, bSize * 0.6, 1.8, 2.8); ctx.stroke();
-        ctx.globalAlpha = 1;
-      }
-
-    // --- SPORE ---
-    } else if (p.type === 'spore') {
-      const pulse = 0.7 + Math.sin(G.time * 4 + p.phase) * 0.3;
-      const sr = (1.8 + p.size * 0.35) * pulse;
-      const hue = th === 'mushroom' ? [180, 80, 200] : [160, 120, 100];
-      // Trail
-      const twx = p.trailX * aw - G.camera.x;
-      const twy = p.trailY * ah - G.camera.y;
-      ctx.strokeStyle = `rgba(${hue[0]},${hue[1]},${hue[2]},${alpha * 0.12})`;
-      ctx.lineWidth = sr * 0.9;
-      ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(twx, twy); ctx.lineTo(wx, wy); ctx.stroke();
-      // Outer bioluminescent glow
-      const sg = ctx.createRadialGradient(wx, wy, 0, wx, wy, sr * 6);
-      sg.addColorStop(0, `rgba(${hue[0]},${hue[1]},${hue[2]},${alpha * 0.18})`);
-      sg.addColorStop(0.5, `rgba(${hue[0]},${hue[1]},${hue[2]},${alpha * 0.06})`);
-      sg.addColorStop(1, `rgba(${hue[0]},${hue[1]},${hue[2]},0)`);
-      ctx.fillStyle = sg;
-      ctx.fillRect(wx - sr * 6, wy - sr * 6, sr * 12, sr * 12);
-      // Core
-      ctx.fillStyle = `rgba(${hue[0] + 40},${hue[1] + 40},${hue[2] + 40},${alpha * 0.8})`;
-      ctx.beginPath(); ctx.arc(wx, wy, sr, 0, PI2); ctx.fill();
-      ctx.fillStyle = `rgba(255,220,255,${alpha * pulse * 0.5})`;
-      ctx.beginPath(); ctx.arc(wx, wy, sr * 0.4, 0, PI2); ctx.fill();
-
-    // --- CRYSTAL SHARD ---
-    } else if (p.type === 'crystal_shard') {
-      const hue = (G.time * 20 + p.phase * 150) % 360;
-      const sz = (2 + p.size * 0.3) * p.scale;
-      const catchLight = Math.pow(Math.max(0, Math.sin(G.time * 3 + p.phase * 5)), 8);
-      ctx.save();
-      ctx.translate(wx, wy);
-      ctx.rotate(p.rot);
-      ctx.globalAlpha = alpha * 0.7;
-      // Prismatic glow
-      if (catchLight > 0.1) {
-        const pg = ctx.createRadialGradient(0, 0, 0, 0, 0, sz * 4);
-        pg.addColorStop(0, `hsla(${hue},80%,80%,${catchLight * 0.3})`);
-        pg.addColorStop(1, `hsla(${hue},80%,80%,0)`);
-        ctx.fillStyle = pg;
-        ctx.fillRect(-sz * 4, -sz * 4, sz * 8, sz * 8);
-      }
-      // Crystal shape (elongated hexagon)
-      ctx.fillStyle = `hsla(${hue},60%,70%,0.6)`;
-      ctx.beginPath();
-      ctx.moveTo(0, -sz * 1.5);
-      ctx.lineTo(sz * 0.6, -sz * 0.3);
-      ctx.lineTo(sz * 0.6, sz * 0.3);
-      ctx.lineTo(0, sz * 1.5);
-      ctx.lineTo(-sz * 0.6, sz * 0.3);
-      ctx.lineTo(-sz * 0.6, -sz * 0.3);
-      ctx.closePath(); ctx.fill();
-      // Facet highlight
-      ctx.fillStyle = `rgba(255,255,255,${0.2 + catchLight * 0.4})`;
-      ctx.beginPath();
-      ctx.moveTo(0, -sz * 1.5);
-      ctx.lineTo(sz * 0.6, -sz * 0.3);
-      ctx.lineTo(0, 0);
-      ctx.closePath(); ctx.fill();
-      ctx.globalAlpha = 1;
-      ctx.restore();
-
-    // --- DANDELION SEED ---
-    } else if (p.type === 'dandelion') {
-      ctx.save();
-      ctx.translate(wx, wy);
-      ctx.rotate(Math.sin(G.time * 0.5 + p.phase) * 0.3);
-      ctx.globalAlpha = alpha * 0.65;
-      // Seed
-      ctx.fillStyle = '#8a7a50';
-      ctx.beginPath(); ctx.ellipse(0, 0, 1.2, 2, 0, 0, PI2); ctx.fill();
-      // Filaments
-      ctx.strokeStyle = 'rgba(220,210,190,0.45)';
-      ctx.lineWidth = 0.3;
-      const filaments = 12 + (p.colorIdx * 2);
-      for (let f = 0; f < filaments; f++) {
-        const a = f * PI2 / filaments + Math.sin(G.time * 0.8 + f * 0.5 + p.phase) * 0.15;
-        const fl = 5 + Math.sin(f * 2.3 + p.phase) * 2;
-        ctx.beginPath(); ctx.moveTo(0, 0);
-        ctx.quadraticCurveTo(Math.cos(a) * fl * 0.6, Math.sin(a) * fl * 0.6 - 1.5, Math.cos(a) * fl, Math.sin(a) * fl - 2.5);
-        ctx.stroke();
-        ctx.fillStyle = 'rgba(240,235,220,0.3)';
-        ctx.beginPath(); ctx.arc(Math.cos(a) * fl, Math.sin(a) * fl - 2.5, 0.6, 0, PI2); ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-      ctx.restore();
-
-    // --- BUTTERFLY (detailed wings) ---
-    } else if (p.type === 'butterfly') {
-      const wingFlap = Math.sin(p.wingPhase) * (p.landTimer > 0 ? 0.1 : 0.7);
-      const butterColors = [
-        [[220, 120, 50], [250, 180, 80]], [[60, 100, 200], [100, 160, 240]],
-        [[200, 60, 120], [240, 120, 160]], [[80, 180, 80], [140, 220, 120]],
-        [[180, 80, 200], [220, 140, 240]], [[240, 180, 40], [255, 220, 100]],
-        [[40, 160, 180], [80, 200, 220]],
-      ];
-      const cols = butterColors[p.colorIdx % butterColors.length];
-      ctx.save();
-      ctx.translate(wx, wy);
-      ctx.globalAlpha = alpha * 0.85;
-      // Shadow
-      ctx.fillStyle = 'rgba(0,0,0,0.1)';
-      ctx.beginPath(); ctx.ellipse(2, 14, 7, 2, 0, 0, PI2); ctx.fill();
-      // Body
-      ctx.fillStyle = '#2a1a0a';
-      ctx.beginPath(); ctx.ellipse(0, 0, 1.5, 5.5, 0, 0, PI2); ctx.fill();
-      // Thorax highlight
-      ctx.fillStyle = 'rgba(60,40,20,0.5)';
-      ctx.beginPath(); ctx.ellipse(0, -1, 1.2, 2, 0, 0, PI2); ctx.fill();
-      // Antennae
-      ctx.strokeStyle = '#3a2a1a';
-      ctx.lineWidth = 0.5;
-      ctx.beginPath(); ctx.moveTo(0, -4.5); ctx.quadraticCurveTo(-3, -9, -5, -11); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(0, -4.5); ctx.quadraticCurveTo(3, -9, 5, -11); ctx.stroke();
-      ctx.fillStyle = '#4a3a2a';
-      ctx.beginPath(); ctx.arc(-5, -11, 1, 0, PI2); ctx.fill();
-      ctx.beginPath(); ctx.arc(5, -11, 1, 0, PI2); ctx.fill();
-      // Wings
-      const wingScaleX = Math.abs(wingFlap);
-      for (const side of [-1, 1]) {
-        ctx.save();
-        ctx.scale(side * Math.max(0.1, wingScaleX), 1);
-        // Upper wing with gradient
-        const ug = ctx.createRadialGradient(6, -3, 0, 6, -3, 11);
-        ug.addColorStop(0, `rgb(${cols[1][0]},${cols[1][1]},${cols[1][2]})`);
-        ug.addColorStop(1, `rgb(${cols[0][0]},${cols[0][1]},${cols[0][2]})`);
-        ctx.fillStyle = ug;
-        ctx.beginPath();
-        ctx.moveTo(1, -3);
-        ctx.quadraticCurveTo(7, -11, 11, -7);
-        ctx.quadraticCurveTo(13, -1, 9, 1);
-        ctx.quadraticCurveTo(5, 2, 1, 0);
-        ctx.closePath(); ctx.fill();
-        // Eye spot
-        ctx.fillStyle = `rgba(0,0,0,0.5)`;
-        ctx.beginPath(); ctx.arc(7, -4, 2.2, 0, PI2); ctx.fill();
-        ctx.fillStyle = `rgba(255,255,255,0.4)`;
-        ctx.beginPath(); ctx.arc(7, -4, 1.1, 0, PI2); ctx.fill();
-        ctx.fillStyle = `rgba(${cols[1][0]},${cols[1][1]},${cols[1][2]},0.3)`;
-        ctx.beginPath(); ctx.arc(7, -4, 1.6, 0, PI2); ctx.fill();
-        // Lower wing
-        ctx.fillStyle = `rgba(${cols[0][0]},${cols[0][1]},${cols[0][2]},0.9)`;
-        ctx.beginPath();
-        ctx.moveTo(1, 0);
-        ctx.quadraticCurveTo(9, 2, 10, 6);
-        ctx.quadraticCurveTo(8, 9, 4, 7);
-        ctx.quadraticCurveTo(1, 5, 1, 1);
-        ctx.closePath(); ctx.fill();
-        // Wing veins
-        ctx.strokeStyle = `rgba(0,0,0,0.12)`;
-        ctx.lineWidth = 0.3;
-        ctx.beginPath(); ctx.moveTo(1, -1); ctx.lineTo(8, -5); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(1, 0); ctx.lineTo(9, 1); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(1, 0.5); ctx.lineTo(7, 5); ctx.stroke();
-        // Edge highlight
-        ctx.strokeStyle = 'rgba(255,255,255,0.15)';
-        ctx.lineWidth = 0.5;
-        ctx.beginPath(); ctx.moveTo(1, -3); ctx.quadraticCurveTo(7, -11, 11, -7); ctx.stroke();
-        ctx.restore();
-      }
-      ctx.globalAlpha = 1;
-      ctx.restore();
-
-    // --- DRAGONFLY ---
-    } else if (p.type === 'dragonfly') {
-      ctx.save();
-      ctx.translate(wx, wy);
-      ctx.globalAlpha = alpha * 0.75;
-      // Shadow
-      ctx.fillStyle = 'rgba(0,0,0,0.08)';
-      ctx.beginPath(); ctx.ellipse(2, 12, 6, 1.5, 0, 0, PI2); ctx.fill();
-      // Body gradient
-      const bg = ctx.createLinearGradient(0, -7, 0, 9);
-      bg.addColorStop(0, '#2080a0'); bg.addColorStop(0.5, '#105070'); bg.addColorStop(1, '#0a3050');
-      ctx.fillStyle = bg;
-      ctx.beginPath(); ctx.ellipse(0, 0, 2.2, 8, 0, 0, PI2); ctx.fill();
-      // Metallic sheen
-      ctx.fillStyle = 'rgba(100,200,220,0.2)';
-      ctx.beginPath(); ctx.ellipse(-0.5, -2, 1, 4, -0.1, 0, PI2); ctx.fill();
-      // Transparent wings with veins
-      const wingBuzz = Math.sin(p.wingPhase * 2) * 0.4;
-      for (const side of [-1, 1]) {
-        const ws = Math.abs(wingBuzz + 0.6);
-        // Upper pair
-        ctx.fillStyle = `rgba(180,220,255,${0.15 + Math.abs(wingBuzz) * 0.1})`;
-        ctx.beginPath(); ctx.ellipse(side * 8 * ws, -2, 8, 2.8, side * 0.2, 0, PI2); ctx.fill();
-        ctx.strokeStyle = 'rgba(120,180,220,0.15)';
-        ctx.lineWidth = 0.3;
-        ctx.beginPath(); ctx.moveTo(0, -2); ctx.lineTo(side * 7 * ws, -2); ctx.stroke();
-        // Lower pair
-        ctx.fillStyle = `rgba(180,220,255,${0.1 + Math.abs(wingBuzz) * 0.08})`;
-        ctx.beginPath(); ctx.ellipse(side * 6 * ws, 1, 6, 2, side * 0.15, 0, PI2); ctx.fill();
-      }
-      // Eyes
-      ctx.fillStyle = '#40d0c0';
-      ctx.beginPath(); ctx.arc(-2.5, -7, 2.2, 0, PI2); ctx.fill();
-      ctx.beginPath(); ctx.arc(2.5, -7, 2.2, 0, PI2); ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,0.4)';
-      ctx.beginPath(); ctx.arc(-2.8, -7.5, 0.7, 0, PI2); ctx.fill();
-      ctx.beginPath(); ctx.arc(2.2, -7.5, 0.7, 0, PI2); ctx.fill();
-      ctx.globalAlpha = 1;
-      ctx.restore();
-
-    // --- MOTH ---
-    } else if (p.type === 'moth') {
-      const wingFlap = Math.sin(p.wingPhase * 1.5) * 0.6;
-      ctx.save();
-      ctx.translate(wx, wy);
-      ctx.globalAlpha = alpha * 0.6;
-      // Furry body
-      ctx.fillStyle = th === 'shadow' ? '#4a3a5a' : '#7a6a5a';
-      ctx.beginPath(); ctx.ellipse(0, 0, 2, 4, 0, 0, PI2); ctx.fill();
-      ctx.fillStyle = th === 'shadow' ? '#5a4a6a' : '#8a7a6a';
-      ctx.beginPath(); ctx.ellipse(0, -1, 1.5, 2.5, 0, 0, PI2); ctx.fill();
-      // Feathered antennae
-      ctx.strokeStyle = th === 'shadow' ? '#6a5a7a' : '#9a8a7a';
-      ctx.lineWidth = 0.5;
-      for (const side of [-1, 1]) {
-        ctx.beginPath(); ctx.moveTo(0, -4);
-        ctx.quadraticCurveTo(side * 4, -8, side * 5, -10); ctx.stroke();
-        for (let f = 0; f < 3; f++) {
-          const t = 0.3 + f * 0.25;
-          const fx = side * 4 * t;
-          const fy = -4 - 6 * t;
-          ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx + side * 1.5, fy - 1); ctx.stroke();
-        }
-      }
-      // Wings
-      const ws = Math.abs(wingFlap);
-      for (const side of [-1, 1]) {
-        ctx.save();
-        ctx.scale(side * Math.max(0.15, ws), 1);
-        ctx.fillStyle = th === 'shadow' ? 'rgba(70,50,90,0.7)' : 'rgba(130,110,90,0.7)';
-        ctx.beginPath();
-        ctx.moveTo(1, -2);
-        ctx.quadraticCurveTo(8, -8, 10, -4);
-        ctx.quadraticCurveTo(10, 2, 7, 4);
-        ctx.quadraticCurveTo(3, 3, 1, 1);
-        ctx.closePath(); ctx.fill();
-        // Dust pattern
-        ctx.fillStyle = th === 'shadow' ? 'rgba(100,80,130,0.3)' : 'rgba(160,140,110,0.3)';
-        ctx.beginPath(); ctx.arc(5, -2, 2, 0, PI2); ctx.fill();
-        ctx.restore();
-      }
-      ctx.globalAlpha = 1;
-      ctx.restore();
-
-    // --- RAIN ---
-    } else if (p.type === 'rain' && _weatherRain) {
-      ctx.globalAlpha = alpha * 0.4;
-      // Streak with varying thickness
-      const len = 14 + p.size;
-      ctx.strokeStyle = 'rgba(180,200,220,0.5)';
-      ctx.lineWidth = 0.6 + p.size * 0.1;
-      ctx.beginPath();
-      ctx.moveTo(wx, wy);
-      ctx.lineTo(wx + 5, wy + len);
-      ctx.stroke();
-      // Splash
-      if (p.splashFrame > 0) {
-        const splashAlpha = p.splashFrame / 5 * alpha * 0.4;
-        const splashR = (5 - p.splashFrame) * 2;
-        ctx.strokeStyle = `rgba(180,210,230,${splashAlpha})`;
-        ctx.lineWidth = 0.5;
-        ctx.beginPath(); ctx.arc(wx + 5, wy + len, splashR, Math.PI, 0); ctx.stroke();
-        for (let sp = 0; sp < 4; sp++) {
-          const sa = -Math.PI + sp * Math.PI / 3;
-          const sd = splashR * 0.8;
-          ctx.fillStyle = `rgba(180,210,230,${splashAlpha * 0.6})`;
-          ctx.beginPath(); ctx.arc(wx + 5 + Math.cos(sa) * sd, wy + len + Math.sin(sa) * sd, 0.5, 0, PI2); ctx.fill();
-        }
-      }
-      // Puddle ripple nearby
-      if (wy > canvas.height * 0.7 && p.life > p.maxLife * 0.7) {
-        const rippleAlpha = (1 - (p.life / p.maxLife - 0.7) / 0.3) * alpha * 0.15;
-        const rippleR = (p.life / p.maxLife - 0.7) * 30;
-        ctx.strokeStyle = `rgba(180,200,220,${rippleAlpha})`;
-        ctx.lineWidth = 0.4;
-        ctx.beginPath(); ctx.ellipse(wx + 5, wy + len + 2, rippleR, rippleR * 0.3, 0, 0, PI2); ctx.stroke();
-      }
-      ctx.globalAlpha = 1;
-
-    // --- FOG / MIST (large atmospheric patches) ---
-    } else if (p.type === 'fog' || p.type === 'mist') {
-      const sz = p.size * 3 * p.scale;
-      const fogAlpha = alpha * (p.type === 'mist' ? 0.08 : 0.05) * _fogDensity;
-      const col = th === 'underwater' ? '20,50,80' : th === 'shadow' ? '20,15,35' : th === 'mushroom' ? '50,20,50' : '40,50,30';
-      const yFactor = p.type === 'mist' ? Math.max(0, (wy / canvas.height - 0.5) * 2) : 1;
-      const g = ctx.createRadialGradient(wx, wy, 0, wx, wy, sz);
-      g.addColorStop(0, `rgba(${col},${fogAlpha * yFactor})`);
-      g.addColorStop(0.5, `rgba(${col},${fogAlpha * yFactor * 0.4})`);
-      g.addColorStop(1, `rgba(${col},0)`);
-      ctx.fillStyle = g;
-      ctx.fillRect(wx - sz, wy - sz, sz * 2, sz * 2);
-
-    // --- LIGHT MOTE ---
-    } else if (p.type === 'light_mote') {
-      const pulse = 0.6 + Math.sin(G.time * 2 + p.phase) * 0.4;
-      const sz = (1.5 + p.size * 0.2) * pulse;
-      const hue = th === 'greattree' ? [255, 220, 150] : th === 'crystal' ? [150, 200, 255] : th === 'mushroom' ? [200, 150, 255] : [255, 240, 200];
-      // Soft glow
-      const lg = ctx.createRadialGradient(wx, wy, 0, wx, wy, sz * 6);
-      lg.addColorStop(0, `rgba(${hue[0]},${hue[1]},${hue[2]},${alpha * 0.15 * pulse})`);
-      lg.addColorStop(1, `rgba(${hue[0]},${hue[1]},${hue[2]},0)`);
-      ctx.fillStyle = lg;
-      ctx.fillRect(wx - sz * 6, wy - sz * 6, sz * 12, sz * 12);
-      // Core
-      ctx.fillStyle = `rgba(${hue[0]},${hue[1]},${hue[2]},${alpha * 0.6 * pulse})`;
-      ctx.beginPath(); ctx.arc(wx, wy, sz, 0, PI2); ctx.fill();
-      ctx.fillStyle = `rgba(255,255,255,${alpha * 0.3 * pulse})`;
-      ctx.beginPath(); ctx.arc(wx, wy, sz * 0.4, 0, PI2); ctx.fill();
-
-    // --- SHADOW WISP ---
-    } else if (p.type === 'shadow_wisp') {
-      ctx.globalAlpha = alpha * 0.5;
-      const coil = G.time * 1.5 + p.phase;
-      const segments = 8;
-      ctx.strokeStyle = 'rgba(40,20,60,0.4)';
-      ctx.lineWidth = 2.5;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(wx, wy);
-      for (let s = 1; s <= segments; s++) {
-        const t = s / segments;
-        const cx2 = wx + Math.sin(coil + t * 3) * (10 + t * 12);
-        const cy2 = wy - t * 18 + Math.cos(coil * 1.3 + t * 2) * 6;
-        ctx.lineTo(cx2, cy2);
-      }
-      ctx.stroke();
-      // Inner lighter core
-      ctx.strokeStyle = 'rgba(60,30,90,0.2)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(wx, wy);
-      for (let s = 1; s <= segments; s++) {
-        const t = s / segments;
-        ctx.lineTo(wx + Math.sin(coil + t * 3) * (8 + t * 10), wy - t * 16 + Math.cos(coil * 1.3 + t * 2) * 5);
-      }
-      ctx.stroke();
-      // Wispy tip
-      const tipX = wx + Math.sin(coil + 3) * 22;
-      const tipY = wy - 18 + Math.cos(coil * 1.3 + 2) * 6;
-      const tg = ctx.createRadialGradient(tipX, tipY, 0, tipX, tipY, 10);
-      tg.addColorStop(0, `rgba(60,30,80,${alpha * 0.2})`);
-      tg.addColorStop(1, 'rgba(60,30,80,0)');
-      ctx.fillStyle = tg;
-      ctx.fillRect(tipX - 10, tipY - 10, 20, 20);
-      ctx.globalAlpha = 1;
-
-    // --- ASH ---
-    } else if (p.type === 'ash') {
-      const sz = p.size * 0.3 * p.scale;
-      ctx.save();
-      ctx.translate(wx, wy);
-      ctx.rotate(p.rot);
-      ctx.globalAlpha = alpha * 0.5;
-      ctx.fillStyle = th === 'shadow' ? '#3a3040' : th === 'greattree' ? '#5a4a3a' : '#8a7a6a';
-      ctx.beginPath();
-      ctx.moveTo(-sz, -sz * 0.3);
-      ctx.lineTo(0, -sz * 0.5);
-      ctx.lineTo(sz, -sz * 0.2);
-      ctx.lineTo(sz * 0.5, sz * 0.4);
-      ctx.lineTo(-sz * 0.5, sz * 0.3);
-      ctx.closePath(); ctx.fill();
-      ctx.globalAlpha = 1;
-      ctx.restore();
-
-    // --- PETAL ---
-    } else if (p.type === 'petal') {
-      const petalColors = ['#ffb0c0', '#ffa0b0', '#ff90a0', '#ffc0d0', '#e8a0c0'];
-      const thPetals = th === 'mushroom' ? ['#c080d0', '#b070c0', '#d090e0'] :
-                       th === 'crystal' ? ['#80c0e0', '#70b0d0', '#90d0f0'] : petalColors;
-      const col = thPetals[p.colorIdx % thPetals.length];
-      const sz = p.size * 0.4 * p.scale;
-      ctx.save();
-      ctx.translate(wx, wy);
-      ctx.rotate(p.rot);
-      ctx.scale(Math.cos(p.tumbleX) * 0.8 + 0.2, 1);
-      ctx.globalAlpha = alpha * 0.65;
-      ctx.fillStyle = col;
-      ctx.beginPath();
-      ctx.moveTo(0, -sz);
-      ctx.quadraticCurveTo(sz * 0.8, -sz * 0.3, sz * 0.5, sz * 0.4);
-      ctx.quadraticCurveTo(0, sz * 0.6, -sz * 0.5, sz * 0.4);
-      ctx.quadraticCurveTo(-sz * 0.8, -sz * 0.3, 0, -sz);
-      ctx.fill();
-      // Vein
-      ctx.strokeStyle = 'rgba(255,255,255,0.15)';
-      ctx.lineWidth = 0.3;
-      ctx.beginPath(); ctx.moveTo(0, -sz * 0.8); ctx.lineTo(0, sz * 0.4); ctx.stroke();
-      ctx.globalAlpha = 1;
-      ctx.restore();
-
-    // --- SEED (helicopter) ---
-    } else if (p.type === 'seed') {
-      ctx.save();
-      ctx.translate(wx, wy);
-      ctx.rotate(p.rot);
-      ctx.globalAlpha = alpha * 0.55;
-      // Seed body
-      ctx.fillStyle = '#6a5a3a';
-      ctx.beginPath(); ctx.ellipse(0, 0, 1.5, 2.5, 0, 0, PI2); ctx.fill();
-      // Wing
-      ctx.fillStyle = 'rgba(140,120,80,0.6)';
-      ctx.beginPath();
-      ctx.moveTo(0, -2);
-      ctx.quadraticCurveTo(3, -6, 1, -10);
-      ctx.quadraticCurveTo(-0.5, -6, 0, -2);
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(100,80,50,0.3)';
-      ctx.lineWidth = 0.3;
-      ctx.beginPath(); ctx.moveTo(0, -2); ctx.lineTo(0.5, -9); ctx.stroke();
-      ctx.globalAlpha = 1;
-      ctx.restore();
-
-    // --- SPARKLE ---
-    } else if (p.type === 'sparkle') {
-      if (!p.flashOn) continue;
-      const hue = (G.time * 60 + p.phase * 200) % 360;
-      const flash = Math.pow(Math.max(0, Math.sin(G.time * 8 + p.phase * 10)), 4);
-      const sSize = 3 + flash * 6;
-      ctx.globalAlpha = flash * alpha * 0.8;
-      // 4-pointed star
-      ctx.fillStyle = `hsla(${hue},80%,80%,1)`;
-      ctx.beginPath();
-      ctx.moveTo(wx, wy - sSize);
-      ctx.lineTo(wx + sSize * 0.2, wy - sSize * 0.2);
-      ctx.lineTo(wx + sSize, wy);
-      ctx.lineTo(wx + sSize * 0.2, wy + sSize * 0.2);
-      ctx.lineTo(wx, wy + sSize);
-      ctx.lineTo(wx - sSize * 0.2, wy + sSize * 0.2);
-      ctx.lineTo(wx - sSize, wy);
-      ctx.lineTo(wx - sSize * 0.2, wy - sSize * 0.2);
-      ctx.closePath(); ctx.fill();
-      // 8-pointed secondary star (rotated)
-      const s2 = sSize * 0.5;
-      ctx.fillStyle = `hsla(${hue},70%,90%,${flash * 0.5})`;
-      ctx.beginPath();
-      for (let i = 0; i < 8; i++) {
-        const a = i * PI2 / 8 + Math.PI / 8;
-        const r = i % 2 === 0 ? s2 : s2 * 0.3;
-        if (i === 0) ctx.moveTo(wx + Math.cos(a) * r, wy + Math.sin(a) * r);
-        else ctx.lineTo(wx + Math.cos(a) * r, wy + Math.sin(a) * r);
-      }
-      ctx.closePath(); ctx.fill();
-      // Core + glow
-      ctx.fillStyle = `rgba(255,255,255,${flash * 0.9})`;
-      ctx.beginPath(); ctx.arc(wx, wy, 1.5, 0, PI2); ctx.fill();
-      const sg = ctx.createRadialGradient(wx, wy, 0, wx, wy, sSize * 2.5);
-      sg.addColorStop(0, `hsla(${hue},80%,85%,${flash * 0.25})`);
-      sg.addColorStop(1, `hsla(${hue},80%,85%,0)`);
-      ctx.fillStyle = sg;
-      ctx.fillRect(wx - sSize * 2.5, wy - sSize * 2.5, sSize * 5, sSize * 5);
-      ctx.globalAlpha = 1;
-
-    // --- WATER DROP ---
-    } else if (p.type === 'water_drop') {
-      const sz = 1.5 + p.size * 0.2;
-      ctx.globalAlpha = alpha * 0.5;
-      // Drop shape
-      ctx.fillStyle = 'rgba(140,180,220,0.6)';
-      ctx.beginPath();
-      ctx.moveTo(wx, wy - sz * 2);
-      ctx.quadraticCurveTo(wx + sz, wy, wx, wy + sz * 0.5);
-      ctx.quadraticCurveTo(wx - sz, wy, wx, wy - sz * 2);
-      ctx.fill();
-      // Highlight
-      ctx.fillStyle = 'rgba(220,240,255,0.4)';
-      ctx.beginPath(); ctx.arc(wx - sz * 0.2, wy - sz * 0.5, sz * 0.3, 0, PI2); ctx.fill();
-      // Splash
-      if (p.splashFrame > 0) {
-        const sr = (3 - p.splashFrame) * 3;
-        ctx.strokeStyle = `rgba(140,180,220,${p.splashFrame / 3 * 0.3})`;
-        ctx.lineWidth = 0.5;
-        ctx.beginPath(); ctx.arc(wx, wy + sz, sr, 0, PI2); ctx.stroke();
-      }
-      ctx.globalAlpha = 1;
-
-    // --- LIGHTNING BUG ---
-    } else if (p.type === 'lightning_bug') {
-      // Body
-      ctx.fillStyle = '#2a2a1a';
-      ctx.globalAlpha = alpha * 0.5;
-      ctx.beginPath(); ctx.ellipse(wx, wy, 1.5, 2.5, 0, 0, PI2); ctx.fill();
-      // Glow (synchronized with group)
-      if (p.flashOn) {
-        const flashIntensity = 0.5 + Math.sin(G.time * 2 + p.groupId * PI2 / 6) * 0.5;
-        const gr = 15 + flashIntensity * 10;
-        const lg = ctx.createRadialGradient(wx, wy + 1, 0, wx, wy + 1, gr);
-        lg.addColorStop(0, `rgba(180,255,80,${alpha * flashIntensity * 0.4})`);
-        lg.addColorStop(0.3, `rgba(150,230,60,${alpha * flashIntensity * 0.15})`);
-        lg.addColorStop(1, 'rgba(150,230,60,0)');
-        ctx.fillStyle = lg;
-        ctx.fillRect(wx - gr, wy + 1 - gr, gr * 2, gr * 2);
-        ctx.fillStyle = `rgba(200,255,120,${alpha * flashIntensity * 0.8})`;
-        ctx.beginPath(); ctx.arc(wx, wy + 1, 2, 0, PI2); ctx.fill();
-        ctx.fillStyle = `rgba(255,255,200,${alpha * flashIntensity * 0.5})`;
-        ctx.beginPath(); ctx.arc(wx, wy + 1, 1, 0, PI2); ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-
-    // --- COSMIC DUST ---
-    } else if (p.type === 'cosmic_dust') {
-      const twinkle = 0.3 + Math.pow(Math.max(0, Math.sin(G.time * 3 + p.phase * 7)), 4) * 0.7;
-      const sz = (1 + p.size * 0.15) * twinkle;
-      const hue = (p.phase * 200) % 360;
-      // Nebula glow
-      const ng = ctx.createRadialGradient(wx, wy, 0, wx, wy, sz * 8);
-      ng.addColorStop(0, `hsla(${hue},60%,70%,${alpha * 0.08 * twinkle})`);
-      ng.addColorStop(1, `hsla(${hue},60%,70%,0)`);
-      ctx.fillStyle = ng;
-      ctx.fillRect(wx - sz * 8, wy - sz * 8, sz * 16, sz * 16);
-      // Star point
-      ctx.fillStyle = `hsla(${hue},50%,85%,${alpha * 0.7 * twinkle})`;
-      ctx.beginPath(); ctx.arc(wx, wy, sz, 0, PI2); ctx.fill();
-      // Cross-hair twinkle
-      if (twinkle > 0.6) {
-        ctx.strokeStyle = `hsla(${hue},60%,90%,${alpha * (twinkle - 0.6) * 0.5})`;
-        ctx.lineWidth = 0.4;
-        const cr = sz * 3;
-        ctx.beginPath(); ctx.moveTo(wx - cr, wy); ctx.lineTo(wx + cr, wy); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(wx, wy - cr); ctx.lineTo(wx, wy + cr); ctx.stroke();
-      }
     }
   }
 
-  // === WEATHER OVERLAY (rain/snow across entire screen) ===
-  if (_weatherRain && G.area) {
-    ctx.globalAlpha = 0.06;
-    ctx.fillStyle = 'rgba(150,170,200,1)';
-    for (let i = 0; i < 40; i++) {
-      const rx = ((hash(i, Math.floor(G.time * 15)) & 0xffff) / 0xffff) * canvas.width;
-      const ry = ((hash(i + 100, Math.floor(G.time * 15)) & 0xffff) / 0xffff) * canvas.height;
-      ctx.fillRect(rx, ry, 1, 8 + (i % 5));
+  // --- Weather overlay (rain streaks across full screen) ---
+  if (_weatherRain) {
+    ctx.globalAlpha = 0.15;
+    ctx.strokeStyle = 'rgba(180,200,220,0.6)';
+    ctx.lineWidth = 0.5;
+    const rainCount = 120;
+    for (let i = 0; i < rainCount; i++) {
+      const rx = ((hash(i, 0) * 1000 + time * 80 + i * 37) % (w + 100)) - 50;
+      const ry = ((hash(0, i) * 1000 + time * 300 + i * 73) % (h + 80)) - 40;
+      ctx.beginPath();
+      ctx.moveTo(rx, ry);
+      ctx.lineTo(rx + 3 + _windStrength, ry + 12);
+      ctx.stroke();
     }
     ctx.globalAlpha = 1;
+  }
+
+  // --- Render all 800 particles by type ---
+  for (const p of ambientParts) {
+    if (p.opacity <= 0) continue;
+    const sx = p.x * w;
+    const sy = p.y * h;
+    const s = p.size * p.scale;
+
+    // ===== FIREFLY =====
+    if (p.type === 'firefly') {
+      const brightness = 0.5 + Math.sin(time * 3 + p.phase) * 0.5;
+      const glow = s * 4 * brightness;
+      ctx.globalCompositeOperation = 'lighter';
+      const g3 = ctx.createRadialGradient(sx, sy, 0, sx, sy, glow * 1.5);
+      g3.addColorStop(0, `rgba(200,255,120,${0.03 * brightness})`);
+      g3.addColorStop(1, 'rgba(180,230,80,0)');
+      ctx.fillStyle = g3;
+      ctx.fillRect(sx - glow * 1.5, sy - glow * 1.5, glow * 3, glow * 3);
+      const g2 = ctx.createRadialGradient(sx, sy, 0, sx, sy, glow);
+      g2.addColorStop(0, `rgba(220,255,140,${0.12 * brightness})`);
+      g2.addColorStop(0.5, `rgba(200,240,100,${0.05 * brightness})`);
+      g2.addColorStop(1, 'rgba(180,220,80,0)');
+      ctx.fillStyle = g2;
+      ctx.fillRect(sx - glow, sy - glow, glow * 2, glow * 2);
+      const g1 = ctx.createRadialGradient(sx, sy, 0, sx, sy, s * 1.5);
+      g1.addColorStop(0, `rgba(255,255,200,${0.5 * brightness})`);
+      g1.addColorStop(0.4, `rgba(240,255,160,${0.3 * brightness})`);
+      g1.addColorStop(1, 'rgba(200,240,100,0)');
+      ctx.fillStyle = g1;
+      ctx.fillRect(sx - s * 1.5, sy - s * 1.5, s * 3, s * 3);
+      ctx.fillStyle = `rgba(255,255,230,${0.8 * brightness})`;
+      ctx.beginPath();
+      ctx.arc(sx, sy, s * 0.4, 0, PI2);
+      ctx.fill();
+      // 5-position trail
+      const tAlpha = brightness * 0.3;
+      for (let ti = 0; ti < 4; ti++) {
+        const tx = [p.trailX, p.trail2X, p.trail3X, p.trail4X][ti] * w;
+        const ty = [p.trailY, p.trail2Y, p.trail3Y, p.trail4Y][ti] * h;
+        const ta = tAlpha * (1 - ti * 0.25);
+        ctx.fillStyle = `rgba(200,255,120,${ta})`;
+        ctx.beginPath();
+        ctx.arc(tx, ty, s * 0.3 * (1 - ti * 0.15), 0, PI2);
+        ctx.fill();
+      }
+      // Ground light pool
+      if (sy < h * 0.95) {
+        const poolR = glow * 0.8;
+        const pg = ctx.createRadialGradient(sx, h * 0.95, 0, sx, h * 0.95, poolR);
+        pg.addColorStop(0, `rgba(200,255,120,${0.04 * brightness})`);
+        pg.addColorStop(1, 'rgba(200,255,120,0)');
+        ctx.fillStyle = pg;
+        ctx.fillRect(sx - poolR, h * 0.95 - poolR, poolR * 2, poolR * 2);
+      }
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    // ===== DUST MOTE =====
+    else if (p.type === 'dust_mote') {
+      const alpha = 0.15 + Math.sin(time * 2 + p.phase) * 0.1;
+      ctx.fillStyle = `rgba(220,210,190,${alpha})`;
+      ctx.beginPath();
+      ctx.arc(sx, sy, s * 0.3, 0, PI2);
+      ctx.fill();
+      ctx.fillStyle = `rgba(255,250,230,${alpha * 0.5})`;
+      ctx.beginPath();
+      ctx.arc(sx - s * 0.1, sy - s * 0.1, s * 0.15, 0, PI2);
+      ctx.fill();
+    }
+
+    // ===== POLLEN =====
+    else if (p.type === 'pollen') {
+      const alpha = 0.3 + Math.sin(time * 1.5 + p.phase) * 0.15;
+      ctx.fillStyle = `rgba(230,240,120,${alpha})`;
+      ctx.beginPath();
+      ctx.arc(sx, sy, s * 0.4, 0, PI2);
+      ctx.fill();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = `rgba(255,255,180,${alpha * 0.3})`;
+      ctx.beginPath();
+      ctx.arc(sx, sy, s * 0.8, 0, PI2);
+      ctx.fill();
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    // ===== LEAF FALL =====
+    else if (p.type === 'leaf_fall') {
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.rotate(p.rot);
+      const scaleX = Math.cos(p.tumbleX) * 0.8 + 0.5;
+      ctx.scale(scaleX, 1);
+      const leafLen = s * 1.5;
+      const leafW = s * 0.7;
+      const autumnColors = ['#c44', '#d84', '#da4', '#a63', '#974', '#8a5'];
+      const leafCol = autumnColors[p.colorIdx % autumnColors.length];
+      ctx.fillStyle = leafCol;
+      ctx.beginPath();
+      ctx.moveTo(0, -leafLen);
+      ctx.bezierCurveTo(leafW, -leafLen * 0.5, leafW, leafLen * 0.3, 0, leafLen);
+      ctx.bezierCurveTo(-leafW, leafLen * 0.3, -leafW, -leafLen * 0.5, 0, -leafLen);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(80,50,30,0.4)';
+      ctx.lineWidth = 0.3;
+      ctx.beginPath();
+      ctx.moveTo(0, -leafLen * 0.9);
+      ctx.lineTo(0, leafLen * 0.8);
+      ctx.stroke();
+      for (let v = 0; v < 3; v++) {
+        const vy2 = -leafLen * 0.4 + v * leafLen * 0.4;
+        ctx.beginPath();
+        ctx.moveTo(0, vy2);
+        ctx.lineTo(leafW * 0.6, vy2 + leafLen * 0.1);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, vy2);
+        ctx.lineTo(-leafW * 0.6, vy2 + leafLen * 0.1);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 0.15;
+      ctx.fillStyle = 'rgba(255,255,200,1)';
+      ctx.beginPath();
+      ctx.ellipse(leafW * 0.2, -leafLen * 0.2, leafW * 0.3, leafLen * 0.2, -0.3, 0, PI2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.restore();
+    }
+
+    // ===== SNOWFLAKE =====
+    else if (p.type === 'snowflake') {
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.rotate(p.rot);
+      const r2 = s * 1.2;
+      ctx.strokeStyle = `rgba(230,240,255,${0.6 * p.scale})`;
+      ctx.lineWidth = 0.5;
+      for (let arm = 0; arm < 6; arm++) {
+        const a = arm * PI2 / 6;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2);
+        ctx.stroke();
+        for (let branch = 1; branch <= 2; branch++) {
+          const bDist = r2 * branch / 3;
+          const bLen = r2 * 0.3 / branch;
+          const bx = Math.cos(a) * bDist;
+          const by = Math.sin(a) * bDist;
+          ctx.beginPath();
+          ctx.moveTo(bx, by);
+          ctx.lineTo(bx + Math.cos(a + 0.5) * bLen, by + Math.sin(a + 0.5) * bLen);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(bx, by);
+          ctx.lineTo(bx + Math.cos(a - 0.5) * bLen, by + Math.sin(a - 0.5) * bLen);
+          ctx.stroke();
+        }
+      }
+      ctx.fillStyle = `rgba(255,255,255,${0.3 * p.scale})`;
+      ctx.beginPath();
+      ctx.arc(0, 0, s * 0.3, 0, PI2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // ===== EMBER =====
+    else if (p.type === 'ember') {
+      const lifeRatio = p.life / p.maxLife;
+      const brightness = 1 - lifeRatio;
+      ctx.globalCompositeOperation = 'lighter';
+      const eR = s * brightness;
+      const grad = ctx.createRadialGradient(sx, sy, 0, sx, sy, eR * 3);
+      grad.addColorStop(0, `rgba(255,180,50,${0.4 * brightness})`);
+      grad.addColorStop(0.4, `rgba(255,120,30,${0.15 * brightness})`);
+      grad.addColorStop(1, 'rgba(255,80,0,0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(sx - eR * 3, sy - eR * 3, eR * 6, eR * 6);
+      ctx.fillStyle = `rgba(255,240,200,${0.8 * brightness})`;
+      ctx.beginPath();
+      ctx.arc(sx, sy, eR * 0.4, 0, PI2);
+      ctx.fill();
+      ctx.fillStyle = `rgba(255,200,100,${0.5 * brightness})`;
+      ctx.beginPath();
+      ctx.arc(sx, sy, eR * 0.7, 0, PI2);
+      ctx.fill();
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    // ===== BUBBLE =====
+    else if (p.type === 'bubble') {
+      if (p.popFrame > 0) {
+        const popProgress = 1 - p.popFrame / 5;
+        ctx.strokeStyle = `rgba(180,220,255,${(1 - popProgress) * 0.5})`;
+        ctx.lineWidth = 0.5;
+        ctx.beginPath();
+        ctx.arc(sx, sy, s * (1 + popProgress * 3), 0, PI2);
+        ctx.stroke();
+        for (let d = 0; d < 5; d++) {
+          const a = d * PI2 / 5 + popProgress * 3;
+          ctx.fillStyle = `rgba(200,230,255,${(1 - popProgress) * 0.3})`;
+          ctx.beginPath();
+          ctx.arc(sx + Math.cos(a) * s * popProgress * 2, sy + Math.sin(a) * s * popProgress * 2, 0.5, 0, PI2);
+          ctx.fill();
+        }
+      } else {
+        const grad = ctx.createRadialGradient(sx - s * 0.2, sy - s * 0.3, s * 0.1, sx, sy, s);
+        grad.addColorStop(0, 'rgba(255,255,255,0.15)');
+        grad.addColorStop(0.3, 'rgba(200,230,255,0.08)');
+        grad.addColorStop(0.7, 'rgba(180,210,240,0.04)');
+        grad.addColorStop(0.95, 'rgba(160,200,255,0.12)');
+        grad.addColorStop(1, 'rgba(140,180,230,0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(sx, sy, s, 0, PI2);
+        ctx.fill();
+        const rainbow = ctx.createLinearGradient(sx - s, sy, sx + s, sy);
+        const hue = (time * 30 + p.phase * 60) % 360;
+        rainbow.addColorStop(0, `hsla(${hue},80%,70%,0.1)`);
+        rainbow.addColorStop(0.5, `hsla(${(hue + 120) % 360},80%,70%,0.08)`);
+        rainbow.addColorStop(1, `hsla(${(hue + 240) % 360},80%,70%,0.1)`);
+        ctx.strokeStyle = rainbow;
+        ctx.lineWidth = 0.6;
+        ctx.beginPath();
+        ctx.arc(sx, sy, s * 0.95, 0, PI2);
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(255,255,255,0.4)';
+        ctx.beginPath();
+        ctx.arc(sx - s * 0.3, sy - s * 0.3, s * 0.2, 0, PI2);
+        ctx.fill();
+      }
+    }
+
+    // ===== SPORE =====
+    else if (p.type === 'spore') {
+      const pulse = 0.6 + Math.sin(time * 2 + p.phase) * 0.3;
+      ctx.globalCompositeOperation = 'lighter';
+      const sporeGlow = ctx.createRadialGradient(sx, sy, 0, sx, sy, s * 3);
+      sporeGlow.addColorStop(0, `rgba(100,255,120,${0.08 * pulse})`);
+      sporeGlow.addColorStop(0.5, `rgba(60,200,80,${0.03 * pulse})`);
+      sporeGlow.addColorStop(1, 'rgba(40,150,60,0)');
+      ctx.fillStyle = sporeGlow;
+      ctx.fillRect(sx - s * 3, sy - s * 3, s * 6, s * 6);
+      ctx.fillStyle = `rgba(150,255,160,${0.5 * pulse})`;
+      ctx.beginPath();
+      ctx.arc(sx, sy, s * 0.5, 0, PI2);
+      ctx.fill();
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    // ===== CRYSTAL SHARD =====
+    else if (p.type === 'crystal_shard') {
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.rotate(p.rot);
+      const hue = (time * 40 + p.phase * 100) % 360;
+      ctx.fillStyle = `hsla(${hue},70%,75%,0.6)`;
+      ctx.beginPath();
+      ctx.moveTo(0, -s * 1.2);
+      ctx.lineTo(s * 0.4, 0);
+      ctx.lineTo(0, s * 0.6);
+      ctx.lineTo(-s * 0.4, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = `hsla(${hue},60%,85%,0.3)`;
+      ctx.beginPath();
+      ctx.moveTo(0, -s * 1.2);
+      ctx.lineTo(s * 0.4, 0);
+      ctx.lineTo(0, -s * 0.2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = `rgba(255,255,255,${0.3 + Math.sin(time * 5 + p.phase) * 0.2})`;
+      ctx.beginPath();
+      ctx.arc(s * 0.1, -s * 0.3, s * 0.15, 0, PI2);
+      ctx.fill();
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.restore();
+    }
+
+    // ===== DANDELION SEED =====
+    else if (p.type === 'dandelion_seed') {
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.strokeStyle = 'rgba(240,240,230,0.5)';
+      ctx.lineWidth = 0.3;
+      const parachuteR = s * 1.5;
+      for (let arm = 0; arm < 12; arm++) {
+        const a = arm * PI2 / 12 + Math.sin(time * 0.5 + p.phase) * 0.1;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(Math.cos(a) * parachuteR, Math.sin(a) * parachuteR - parachuteR * 0.3);
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(255,255,245,0.2)';
+        ctx.beginPath();
+        ctx.arc(Math.cos(a) * parachuteR, Math.sin(a) * parachuteR - parachuteR * 0.3, 0.5, 0, PI2);
+        ctx.fill();
+      }
+      ctx.fillStyle = 'rgba(180,160,120,0.6)';
+      ctx.beginPath();
+      ctx.arc(0, s * 0.5, s * 0.2, 0, PI2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(150,130,100,0.4)';
+      ctx.lineWidth = 0.3;
+      ctx.beginPath();
+      ctx.moveTo(0, s * 0.5);
+      ctx.lineTo(0, s * 1.5);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // ===== BUTTERFLY =====
+    else if (p.type === 'butterfly') {
+      if (p.landTimer > 0 && p.landTimer < 1) continue;
+      ctx.save();
+      ctx.translate(sx, sy);
+      const wingAngle = Math.sin(p.wingPhase) * 0.7;
+      const wingColors = ['#e44', '#48e', '#e8e', '#ea4', '#4e8', '#e84'];
+      const wCol = wingColors[p.colorIdx % wingColors.length];
+      const wSize = s * 1.8;
+      for (let side = -1; side <= 1; side += 2) {
+        ctx.save();
+        ctx.scale(side * Math.cos(wingAngle), 1);
+        ctx.globalAlpha = 0.7;
+        ctx.fillStyle = wCol;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(wSize * 0.8, -wSize * 0.6, wSize * 1.2, -wSize * 0.2, wSize * 0.6, wSize * 0.3);
+        ctx.bezierCurveTo(wSize * 0.3, wSize * 0.5, 0, wSize * 0.3, 0, 0);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.4)';
+        ctx.beginPath();
+        ctx.arc(wSize * 0.5, -wSize * 0.1, wSize * 0.15, 0, PI2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(0,0,0,0.3)';
+        ctx.beginPath();
+        ctx.arc(wSize * 0.5, -wSize * 0.1, wSize * 0.08, 0, PI2);
+        ctx.fill();
+        ctx.fillStyle = wCol;
+        ctx.globalAlpha = 0.5;
+        ctx.beginPath();
+        ctx.moveTo(0, wSize * 0.1);
+        ctx.bezierCurveTo(wSize * 0.4, wSize * 0.3, wSize * 0.5, wSize * 0.6, wSize * 0.2, wSize * 0.5);
+        ctx.bezierCurveTo(0, wSize * 0.5, 0, wSize * 0.3, 0, wSize * 0.1);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.restore();
+      }
+      ctx.fillStyle = '#333';
+      ctx.beginPath();
+      ctx.ellipse(0, 0, s * 0.15, s * 0.5, 0, 0, PI2);
+      ctx.fill();
+      ctx.strokeStyle = '#555';
+      ctx.lineWidth = 0.4;
+      ctx.beginPath();
+      ctx.moveTo(0, -s * 0.5);
+      ctx.bezierCurveTo(s * 0.4, -s * 1.2, s * 0.6, -s * 1.3, s * 0.5, -s * 1.1);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(0, -s * 0.5);
+      ctx.bezierCurveTo(-s * 0.4, -s * 1.2, -s * 0.6, -s * 1.3, -s * 0.5, -s * 1.1);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // ===== DRAGONFLY =====
+    else if (p.type === 'dragonfly') {
+      ctx.save();
+      ctx.translate(sx, sy);
+      const facing = Math.atan2(p.vy, p.vx);
+      ctx.rotate(facing);
+      const dLen = s * 2.5;
+      ctx.fillStyle = 'rgba(60,120,200,0.6)';
+      ctx.beginPath();
+      ctx.ellipse(0, 0, dLen * 0.12, dLen * 0.5, 0, 0, PI2);
+      ctx.fill();
+      for (let seg = 0; seg < 5; seg++) {
+        const segY = dLen * 0.15 + seg * dLen * 0.12;
+        ctx.strokeStyle = 'rgba(40,80,160,0.5)';
+        ctx.lineWidth = 0.3;
+        ctx.beginPath();
+        ctx.moveTo(-dLen * 0.1, segY);
+        ctx.lineTo(dLen * 0.1, segY);
+        ctx.stroke();
+      }
+      const wingBuzz = Math.sin(p.wingPhase * 3) * 0.3;
+      for (let side = -1; side <= 1; side += 2) {
+        ctx.globalAlpha = 0.25;
+        const iridHue = (time * 60 + p.phase * 100) % 360;
+        ctx.fillStyle = `hsla(${iridHue},60%,70%,0.3)`;
+        ctx.beginPath();
+        ctx.ellipse(side * dLen * 0.5, -dLen * 0.15 + wingBuzz * side, dLen * 0.5, dLen * 0.12, side * 0.2, 0, PI2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(side * dLen * 0.4, dLen * 0.1 - wingBuzz * side, dLen * 0.4, dLen * 0.1, side * 0.3, 0, PI2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+      ctx.fillStyle = 'rgba(100,180,255,0.7)';
+      ctx.beginPath();
+      ctx.arc(-dLen * 0.08, -dLen * 0.45, dLen * 0.07, 0, PI2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(dLen * 0.08, -dLen * 0.45, dLen * 0.07, 0, PI2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // ===== MOTH =====
+    else if (p.type === 'moth') {
+      ctx.save();
+      ctx.translate(sx, sy);
+      const mWing = Math.sin(p.wingPhase * 2) * 0.6;
+      for (let side = -1; side <= 1; side += 2) {
+        ctx.save();
+        ctx.scale(side * Math.cos(mWing), 1);
+        ctx.fillStyle = 'rgba(160,140,120,0.5)';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(s, -s * 0.8, s * 1.5, -s * 0.3, s * 0.8, s * 0.4);
+        ctx.bezierCurveTo(s * 0.3, s * 0.5, 0, s * 0.2, 0, 0);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(100,80,60,0.3)';
+        ctx.beginPath();
+        ctx.arc(s * 0.6, -s * 0.2, s * 0.15, 0, PI2);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.fillStyle = 'rgba(140,120,100,0.7)';
+      ctx.beginPath();
+      ctx.ellipse(0, 0, s * 0.12, s * 0.35, 0, 0, PI2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(130,110,90,0.5)';
+      ctx.lineWidth = 0.3;
+      for (let ant = -1; ant <= 1; ant += 2) {
+        ctx.beginPath();
+        ctx.moveTo(0, -s * 0.35);
+        ctx.bezierCurveTo(ant * s * 0.5, -s * 0.8, ant * s * 0.8, -s * 0.9, ant * s * 0.6, -s * 0.7);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // ===== RAIN DROP =====
+    else if (p.type === 'rain_drop') {
+      if (p.splashFrame > 0) continue;
+      ctx.globalAlpha = 0.3;
+      const rGrad = ctx.createLinearGradient(sx, sy - 8, sx + 2, sy);
+      rGrad.addColorStop(0, 'rgba(180,200,230,0)');
+      rGrad.addColorStop(0.5, 'rgba(190,210,240,0.5)');
+      rGrad.addColorStop(1, 'rgba(200,220,250,0.7)');
+      ctx.strokeStyle = rGrad;
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.moveTo(sx - 2, sy - 10);
+      ctx.lineTo(sx + 2, sy);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+
+    // ===== FOG WISP =====
+    else if (p.type === 'fog_wisp') {
+      const fogR = s * 8;
+      const alpha = 0.03 + Math.sin(time * 0.5 + p.phase) * 0.015;
+      const grad = ctx.createRadialGradient(sx, sy, fogR * 0.1, sx, sy, fogR);
+      const fc = _ambientLightColor;
+      grad.addColorStop(0, `rgba(${fc[0]},${fc[1]},${fc[2]},${alpha})`);
+      grad.addColorStop(0.4, `rgba(${fc[0]},${fc[1]},${fc[2]},${alpha * 0.6})`);
+      grad.addColorStop(1, `rgba(${fc[0]},${fc[1]},${fc[2]},0)`);
+      ctx.fillStyle = grad;
+      ctx.fillRect(sx - fogR, sy - fogR, fogR * 2, fogR * 2);
+    }
+
+    // ===== MIST GROUND =====
+    else if (p.type === 'mist_ground') {
+      const mistW = s * 12;
+      const mistH = s * 4;
+      const alpha = 0.04 + Math.sin(time * 0.3 + p.phase) * 0.02;
+      const grad = ctx.createRadialGradient(sx, sy, mistW * 0.1, sx, sy, mistW);
+      grad.addColorStop(0, `rgba(${_ambientLightColor[0]},${_ambientLightColor[1]},${_ambientLightColor[2]},${alpha})`);
+      grad.addColorStop(1, `rgba(${_ambientLightColor[0]},${_ambientLightColor[1]},${_ambientLightColor[2]},0)`);
+      ctx.fillStyle = grad;
+      ctx.fillRect(sx - mistW, sy - mistH, mistW * 2, mistH * 2);
+    }
+
+    // ===== LIGHT MOTE =====
+    else if (p.type === 'light_mote') {
+      const alpha = 0.3 + Math.sin(time * 2 + p.phase) * 0.25;
+      if (alpha < 0.05) continue;
+      ctx.globalCompositeOperation = 'lighter';
+      const mGrad = ctx.createRadialGradient(sx, sy, 0, sx, sy, s * 2);
+      mGrad.addColorStop(0, `rgba(255,255,240,${alpha})`);
+      mGrad.addColorStop(0.5, `rgba(255,250,220,${alpha * 0.4})`);
+      mGrad.addColorStop(1, 'rgba(255,245,200,0)');
+      ctx.fillStyle = mGrad;
+      ctx.fillRect(sx - s * 2, sy - s * 2, s * 4, s * 4);
+      ctx.fillStyle = `rgba(255,255,250,${alpha * 0.8})`;
+      ctx.beginPath();
+      ctx.arc(sx, sy, s * 0.3, 0, PI2);
+      ctx.fill();
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    // ===== SHADOW WISP =====
+    else if (p.type === 'shadow_wisp') {
+      const alpha = 0.2 + Math.sin(time * 1.5 + p.phase) * 0.1;
+      ctx.globalCompositeOperation = 'multiply';
+      const sGrad = ctx.createRadialGradient(sx, sy, 0, sx, sy, s * 3);
+      sGrad.addColorStop(0, `rgba(20,10,30,${alpha})`);
+      sGrad.addColorStop(0.5, `rgba(30,15,40,${alpha * 0.5})`);
+      sGrad.addColorStop(1, 'rgba(40,20,50,0)');
+      ctx.fillStyle = sGrad;
+      ctx.fillRect(sx - s * 3, sy - s * 3, s * 6, s * 6);
+      ctx.globalCompositeOperation = 'source-over';
+      for (let t2 = 0; t2 < 3; t2++) {
+        const tx = p.trailX * w + (p.trailX - p.trail2X) * w * t2 * 0.5;
+        const ty = p.trailY * h + (p.trailY - p.trail2Y) * h * t2 * 0.5;
+        ctx.fillStyle = `rgba(20,10,30,${alpha * 0.3 * (1 - t2 * 0.3)})`;
+        ctx.beginPath();
+        ctx.arc(tx, ty, s * 0.5 * (1 - t2 * 0.2), 0, PI2);
+        ctx.fill();
+      }
+    }
+
+    // ===== ASH FLAKE =====
+    else if (p.type === 'ash_flake') {
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = `rgba(160,150,140,${0.4 * p.scale})`;
+      ctx.fillRect(-s * 0.4, -s * 0.3, s * 0.8, s * 0.6);
+      ctx.fillStyle = `rgba(180,170,160,${0.2 * p.scale})`;
+      ctx.fillRect(-s * 0.3, -s * 0.2, s * 0.4, s * 0.3);
+      ctx.restore();
+    }
+
+    // ===== PETAL FALL =====
+    else if (p.type === 'petal_fall') {
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.rotate(p.rot);
+      const scaleX = Math.cos(p.tumbleX) * 0.6 + 0.5;
+      ctx.scale(scaleX, 1);
+      const petalColors = ['#fad', '#fce', '#fbb', '#ebc', '#fdf', '#fcf'];
+      ctx.fillStyle = petalColors[p.colorIdx % petalColors.length];
+      ctx.globalAlpha = 0.6;
+      ctx.beginPath();
+      ctx.moveTo(0, -s);
+      ctx.bezierCurveTo(s * 0.8, -s * 0.5, s * 0.6, s * 0.5, 0, s);
+      ctx.bezierCurveTo(-s * 0.6, s * 0.5, -s * 0.8, -s * 0.5, 0, -s);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.3)';
+      ctx.beginPath();
+      ctx.ellipse(s * 0.1, -s * 0.2, s * 0.15, s * 0.3, 0.2, 0, PI2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.restore();
+    }
+
+    // ===== SEED SPIN =====
+    else if (p.type === 'seed_spin') {
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = 'rgba(140,120,80,0.5)';
+      ctx.beginPath();
+      ctx.arc(0, 0, s * 0.25, 0, PI2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(120,100,60,0.4)';
+      ctx.lineWidth = 0.5;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(s, -s * 0.5, s * 1.5, -s, s * 1.2, -s * 1.5);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // ===== SPARKLE FLASH =====
+    else if (p.type === 'sparkle_flash') {
+      if (!p.flashOn) continue;
+      const alpha = 0.6 + Math.sin(time * 15) * 0.3;
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+      const sparkR = s * 0.6;
+      ctx.beginPath();
+      ctx.moveTo(sx, sy - sparkR);
+      ctx.lineTo(sx + sparkR * 0.2, sy - sparkR * 0.2);
+      ctx.lineTo(sx + sparkR, sy);
+      ctx.lineTo(sx + sparkR * 0.2, sy + sparkR * 0.2);
+      ctx.lineTo(sx, sy + sparkR);
+      ctx.lineTo(sx - sparkR * 0.2, sy + sparkR * 0.2);
+      ctx.lineTo(sx - sparkR, sy);
+      ctx.lineTo(sx - sparkR * 0.2, sy - sparkR * 0.2);
+      ctx.closePath();
+      ctx.fill();
+      const sGrad = ctx.createRadialGradient(sx, sy, 0, sx, sy, sparkR * 2);
+      sGrad.addColorStop(0, `rgba(255,255,240,${alpha * 0.3})`);
+      sGrad.addColorStop(1, 'rgba(255,255,220,0)');
+      ctx.fillStyle = sGrad;
+      ctx.fillRect(sx - sparkR * 2, sy - sparkR * 2, sparkR * 4, sparkR * 4);
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    // ===== WATER DROPLET =====
+    else if (p.type === 'water_droplet') {
+      if (p.splashFrame > 0) {
+        const splProg = 1 - p.splashFrame / 4;
+        ctx.strokeStyle = `rgba(170,200,230,${(1 - splProg) * 0.4})`;
+        ctx.lineWidth = 0.5;
+        ctx.beginPath();
+        ctx.arc(sx, sy, s * splProg * 3, 0, PI2);
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = 'rgba(180,210,240,0.5)';
+        ctx.beginPath();
+        ctx.moveTo(sx, sy - s * 0.6);
+        ctx.bezierCurveTo(sx + s * 0.4, sy, sx + s * 0.3, sy + s * 0.4, sx, sy + s * 0.5);
+        ctx.bezierCurveTo(sx - s * 0.3, sy + s * 0.4, sx - s * 0.4, sy, sx, sy - s * 0.6);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.3)';
+        ctx.beginPath();
+        ctx.arc(sx - s * 0.1, sy - s * 0.1, s * 0.1, 0, PI2);
+        ctx.fill();
+      }
+    }
+
+    // ===== LIGHTNING BUG =====
+    else if (p.type === 'lightning_bug') {
+      const baseAlpha = p.flashOn ? 0.8 : 0.1;
+      if (p.flashOn) {
+        ctx.globalCompositeOperation = 'lighter';
+        const lbGrad = ctx.createRadialGradient(sx, sy, 0, sx, sy, s * 5);
+        lbGrad.addColorStop(0, `rgba(200,255,100,${0.08})`);
+        lbGrad.addColorStop(1, 'rgba(180,230,80,0)');
+        ctx.fillStyle = lbGrad;
+        ctx.fillRect(sx - s * 5, sy - s * 5, s * 10, s * 10);
+        const lbGrad2 = ctx.createRadialGradient(sx, sy, 0, sx, sy, s * 2);
+        lbGrad2.addColorStop(0, `rgba(230,255,150,0.3)`);
+        lbGrad2.addColorStop(1, 'rgba(200,240,100,0)');
+        ctx.fillStyle = lbGrad2;
+        ctx.fillRect(sx - s * 2, sy - s * 2, s * 4, s * 4);
+        ctx.globalCompositeOperation = 'source-over';
+      }
+      ctx.fillStyle = `rgba(255,255,200,${baseAlpha})`;
+      ctx.beginPath();
+      ctx.arc(sx, sy, s * 0.4, 0, PI2);
+      ctx.fill();
+    }
+
+    // ===== COSMIC DUST =====
+    else if (p.type === 'cosmic_dust') {
+      const twinkle = 0.3 + Math.sin(time * 4 + p.phase) * 0.3;
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = `rgba(255,250,220,${twinkle})`;
+      ctx.beginPath();
+      ctx.arc(sx, sy, s * 0.25, 0, PI2);
+      ctx.fill();
+      if (twinkle > 0.4) {
+        ctx.strokeStyle = `rgba(255,250,220,${twinkle * 0.3})`;
+        ctx.lineWidth = 0.3;
+        ctx.beginPath();
+        ctx.moveTo(sx - s * 0.6, sy);
+        ctx.lineTo(sx + s * 0.6, sy);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(sx, sy - s * 0.6);
+        ctx.lineTo(sx, sy + s * 0.6);
+        ctx.stroke();
+      }
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    // ===== SMOKE PARTICLE =====
+    else if (p.type === 'smoke_particle') {
+      if (p.opacity <= 0) continue;
+      const smokeR = p.smokeSize + p.life * 1.5;
+      const alpha = p.opacity * 0.08;
+      const grad = ctx.createRadialGradient(sx, sy, 0, sx, sy, smokeR);
+      grad.addColorStop(0, `rgba(140,140,140,${alpha})`);
+      grad.addColorStop(0.5, `rgba(160,155,150,${alpha * 0.5})`);
+      grad.addColorStop(1, 'rgba(180,175,170,0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(sx - smokeR, sy - smokeR, smokeR * 2, smokeR * 2);
+    }
+
+    // ===== STEAM VENT =====
+    else if (p.type === 'steam_vent') {
+      if (p.opacity <= 0) continue;
+      const steamR = p.smokeSize;
+      const alpha = p.opacity * 0.1;
+      const grad = ctx.createRadialGradient(sx, sy, 0, sx, sy, steamR);
+      grad.addColorStop(0, `rgba(240,240,250,${alpha})`);
+      grad.addColorStop(0.4, `rgba(230,235,245,${alpha * 0.5})`);
+      grad.addColorStop(1, 'rgba(220,230,240,0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(sx - steamR, sy - steamR, steamR * 2, steamR * 2);
+    }
+
+    // ===== MAGIC ORB =====
+    else if (p.type === 'magic_orb') {
+      const hue = (p.colorHue + time * 30) % 360;
+      ctx.globalCompositeOperation = 'lighter';
+      const orbGrad = ctx.createRadialGradient(sx, sy, 0, sx, sy, s * 2.5);
+      orbGrad.addColorStop(0, `hsla(${hue},80%,70%,0.2)`);
+      orbGrad.addColorStop(0.5, `hsla(${hue},70%,60%,0.08)`);
+      orbGrad.addColorStop(1, `hsla(${hue},60%,50%,0)`);
+      ctx.fillStyle = orbGrad;
+      ctx.fillRect(sx - s * 2.5, sy - s * 2.5, s * 5, s * 5);
+      ctx.fillStyle = `hsla(${hue},90%,80%,0.6)`;
+      ctx.beginPath();
+      ctx.arc(sx, sy, s * 0.5, 0, PI2);
+      ctx.fill();
+      // Trail
+      for (let ti = 0; ti < 4; ti++) {
+        const tx = [p.trailX, p.trail2X, p.trail3X, p.trail4X][ti] * w;
+        const ty = [p.trailY, p.trail2Y, p.trail3Y, p.trail4Y][ti] * h;
+        ctx.fillStyle = `hsla(${hue},80%,70%,${0.15 * (1 - ti * 0.25)})`;
+        ctx.beginPath();
+        ctx.arc(tx, ty, s * 0.3 * (1 - ti * 0.2), 0, PI2);
+        ctx.fill();
+      }
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    // ===== FEATHER =====
+    else if (p.type === 'feather') {
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.rotate(p.rot);
+      const fLen = p.featherLen;
+      ctx.strokeStyle = 'rgba(200,190,170,0.4)';
+      ctx.lineWidth = 0.4;
+      ctx.beginPath();
+      ctx.moveTo(0, -fLen);
+      ctx.bezierCurveTo(fLen * 0.1, -fLen * 0.3, fLen * 0.05, fLen * 0.3, 0, fLen);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(220,210,195,0.3)';
+      for (let b = 0; b < 6; b++) {
+        const by2 = -fLen + b * fLen * 0.3;
+        const bw = fLen * 0.3 * (1 - Math.abs(b - 3) / 4);
+        ctx.beginPath();
+        ctx.moveTo(0, by2);
+        ctx.lineTo(bw, by2 + fLen * 0.1);
+        ctx.lineTo(0, by2 + fLen * 0.15);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(0, by2);
+        ctx.lineTo(-bw * 0.8, by2 + fLen * 0.1);
+        ctx.lineTo(0, by2 + fLen * 0.15);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // ===== SAND GRAIN =====
+    else if (p.type === 'sand_grain') {
+      ctx.fillStyle = `rgba(210,190,150,${0.3 * p.scale})`;
+      ctx.beginPath();
+      ctx.arc(sx, sy, s * 0.2, 0, PI2);
+      ctx.fill();
+    }
   }
 }
 
 // ============================================================
-// ULTRA POST-PROCESSING (23 cinematic passes)
+// MEGA POST-PROCESSING (25 cinematic passes)
 // ============================================================
 
 function renderPostFX() {
   const w = canvas.width, h = canvas.height;
   const cx = w / 2, cy = h / 2;
   const th = G.area ? G.area.theme : 'forest';
+  const time = G.time;
 
-  // --- 1. THEMED DEPTH FOG (multi-layer) ---
+  // --- Pass 1: Distance-based depth fog with per-theme coloring ---
   if (G.area && G.player) {
-    const pcx = G.player.x - G.camera.x, pcy = G.player.y - G.camera.y;
+    const px = G.player.x - G.camera.x, py = G.player.y - G.camera.y;
     const fogColors = {
-      forest: [20, 50, 15], treetop: [30, 40, 15], hill: [25, 45, 20],
-      underwater: [10, 35, 60], mushroom: [40, 15, 45], crystal: [15, 30, 50],
-      shadow: [15, 10, 25], greattree: [25, 18, 10], desert: [40, 30, 15],
+      forest: [80, 110, 70], treetop: [90, 120, 80], underwater: [30, 70, 120],
+      mushroom: [80, 50, 100], crystal: [60, 90, 130], shadow: [30, 20, 50],
+      hill: [100, 120, 90], desert: [140, 120, 80], greattree: [70, 60, 50],
     };
-    const fc = fogColors[th] || [20, 20, 20];
-    const fogRadius = Math.max(w, h) * 0.65;
-    // Near fog
-    const nearFog = ctx.createRadialGradient(pcx, pcy, 100, pcx, pcy, fogRadius * 0.8);
-    nearFog.addColorStop(0, 'rgba(0,0,0,0)');
-    nearFog.addColorStop(0.6, `rgba(${fc[0]},${fc[1]},${fc[2]},0.04)`);
-    nearFog.addColorStop(1, `rgba(${fc[0]},${fc[1]},${fc[2]},0.15)`);
-    ctx.fillStyle = nearFog;
-    ctx.fillRect(0, 0, w, h);
-    // Mid fog
-    const midFog = ctx.createRadialGradient(pcx, pcy, 60, pcx, pcy, fogRadius * 0.9);
-    midFog.addColorStop(0, 'rgba(0,0,0,0)');
-    midFog.addColorStop(0.4, 'rgba(0,0,0,0)');
-    midFog.addColorStop(0.75, `rgba(${fc[0]},${fc[1]},${fc[2]},0.08)`);
-    midFog.addColorStop(1, `rgba(${fc[0]},${fc[1]},${fc[2]},0.22)`);
-    ctx.fillStyle = midFog;
-    ctx.fillRect(0, 0, w, h);
-    // Far fog
-    const farFog = ctx.createRadialGradient(pcx, pcy, 40, pcx, pcy, fogRadius);
-    farFog.addColorStop(0, 'rgba(0,0,0,0)');
-    farFog.addColorStop(0.5, 'rgba(0,0,0,0)');
-    farFog.addColorStop(0.85, `rgba(${fc[0]},${fc[1]},${fc[2]},0.12)`);
-    farFog.addColorStop(1, `rgba(${fc[0]},${fc[1]},${fc[2]},0.35)`);
-    ctx.fillStyle = farFog;
+    const fc = fogColors[th] || [80, 100, 70];
+    const grad = ctx.createRadialGradient(px, py, h * 0.3, px, py, h * 0.9);
+    grad.addColorStop(0, 'rgba(0,0,0,0)');
+    grad.addColorStop(0.5, `rgba(${fc[0]},${fc[1]},${fc[2]},${0.06 * _fogDensity})`);
+    grad.addColorStop(0.8, `rgba(${fc[0]},${fc[1]},${fc[2]},${0.15 * _fogDensity})`);
+    grad.addColorStop(1, `rgba(${fc[0]},${fc[1]},${fc[2]},${0.25 * _fogDensity})`);
+    ctx.fillStyle = grad;
     ctx.fillRect(0, 0, w, h);
   }
 
-  // --- 2. ATMOSPHERIC SCATTERING ---
-  if (G.area) {
-    const atmoColors = {
-      forest: [40, 60, 80], treetop: [60, 70, 90], hill: [70, 90, 120],
-      underwater: [15, 40, 70], mushroom: [45, 20, 50], crystal: [30, 50, 80],
-      shadow: [15, 10, 25], greattree: [50, 40, 25], desert: [80, 70, 50],
-    };
-    const ac = atmoColors[th] || [40, 50, 60];
-    const isIndoor = th === 'shadow';
-    const atmoAlpha = isIndoor ? 0.07 : 0.05;
-    // Top scattering
-    const atmoGrad = ctx.createLinearGradient(0, 0, 0, h * 0.4);
-    atmoGrad.addColorStop(0, `rgba(${ac[0]},${ac[1]},${ac[2]},${atmoAlpha})`);
-    atmoGrad.addColorStop(1, `rgba(${ac[0]},${ac[1]},${ac[2]},0)`);
-    ctx.fillStyle = atmoGrad;
-    ctx.fillRect(0, 0, w, h * 0.4);
-    // Mie-like forward scattering (bright halo toward light direction)
-    if (th !== 'shadow' && th !== 'underwater') {
-      const sunX = w * 0.3, sunY = -h * 0.1;
-      const sg = ctx.createRadialGradient(sunX, sunY, 0, sunX, sunY, h * 0.6);
-      sg.addColorStop(0, `rgba(${ac[0] + 40},${ac[1] + 30},${ac[2]},${atmoAlpha * 0.6})`);
-      sg.addColorStop(0.4, `rgba(${ac[0] + 20},${ac[1] + 15},${ac[2]},${atmoAlpha * 0.2})`);
-      sg.addColorStop(1, `rgba(${ac[0]},${ac[1]},${ac[2]},0)`);
-      ctx.fillStyle = sg;
-      ctx.fillRect(0, 0, w, h * 0.5);
+  // --- Pass 2: Atmospheric Rayleigh scattering ---
+  {
+    const scatterAlpha = th === 'underwater' ? 0.06 : th === 'shadow' ? 0.04 : 0.02;
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0, `rgba(100,140,200,${scatterAlpha})`);
+    grad.addColorStop(0.5, 'rgba(100,140,200,0)');
+    grad.addColorStop(1, `rgba(200,160,100,${scatterAlpha * 0.5})`);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  // --- Pass 3: Vignette ---
+  {
+    const grad = ctx.createRadialGradient(cx, cy, h * 0.35, cx, cy, h * 0.85);
+    grad.addColorStop(0, 'rgba(0,0,0,0)');
+    grad.addColorStop(0.6, 'rgba(0,0,0,0)');
+    grad.addColorStop(0.85, 'rgba(0,0,0,0.12)');
+    grad.addColorStop(1, 'rgba(0,0,0,0.3)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  // --- Pass 4: Corner shadow intensification ---
+  {
+    const corners = [[0, 0], [w, 0], [0, h], [w, h]];
+    for (const [cx2, cy2] of corners) {
+      const g = ctx.createRadialGradient(cx2, cy2, 0, cx2, cy2, h * 0.4);
+      g.addColorStop(0, 'rgba(0,0,0,0.08)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(cx2 - h * 0.4, cy2 - h * 0.4, h * 0.8, h * 0.8);
     }
   }
 
-  // --- 3. THEMED VIGNETTE ---
-  const maxR = Math.hypot(cx, cy);
-  const vigColors = {
-    forest: [10, 25, 5], treetop: [20, 18, 8], hill: [10, 20, 10],
-    underwater: [5, 15, 35], mushroom: [20, 5, 25], crystal: [5, 15, 30],
-    shadow: [10, 5, 20], greattree: [18, 12, 5], desert: [25, 18, 8],
-  };
-  const vc = vigColors[th] || [10, 10, 10];
-  const vig = ctx.createRadialGradient(cx, cy, maxR * 0.25, cx, cy, maxR);
-  vig.addColorStop(0, 'rgba(0,0,0,0)');
-  vig.addColorStop(0.5, 'rgba(0,0,0,0)');
-  vig.addColorStop(0.7, `rgba(${vc[0]},${vc[1]},${vc[2]},0.12)`);
-  vig.addColorStop(0.85, `rgba(${vc[0]},${vc[1]},${vc[2]},0.3)`);
-  vig.addColorStop(1, `rgba(${vc[0]},${vc[1]},${vc[2]},0.55)`);
-  ctx.fillStyle = vig;
-  ctx.fillRect(0, 0, w, h);
-
-  // --- 4. CORNER SHADOWS ---
-  const cornerR = maxR * 0.5;
-  const corners = [[0, 0], [w, 0], [0, h], [w, h]];
-  for (const [cx2, cy2] of corners) {
-    const cg = ctx.createRadialGradient(cx2, cy2, cornerR * 0.5, cx2, cy2, cornerR);
-    cg.addColorStop(0, 'rgba(0,0,0,0)');
-    cg.addColorStop(1, 'rgba(0,0,0,0.14)');
-    ctx.fillStyle = cg;
-    ctx.fillRect(cx2 - cornerR, cy2 - cornerR, cornerR * 2, cornerR * 2);
-  }
-
-  // --- 5. VOLUMETRIC GOD RAYS (12 shafts with dust) ---
-  if (G.area && th !== 'shadow') {
-    ctx.save();
-    const rayAngle = -0.55 + Math.sin(G.time * 0.12) * 0.07;
-    ctx.rotate(rayAngle);
-    const rayColorMap = {
-      forest: [220, 200, 140], treetop: [230, 210, 150], hill: [210, 190, 130],
-      underwater: [80, 160, 220], mushroom: [180, 120, 200], crystal: [100, 180, 240],
-      greattree: [200, 170, 110], desert: [240, 210, 140],
-    };
-    const rayCol = rayColorMap[th] || [220, 200, 140];
-    const baseRayAlpha = th === 'underwater' ? 0.03 : th === 'crystal' ? 0.04 : 0.035;
-    const numRays = 12;
-    for (let i = 0; i < numRays; i++) {
-      const timeOff = G.time * 0.18 + i * 1.5;
-      const rx = -150 + i * (w / (numRays - 2)) + Math.sin(timeOff) * 60;
-      const brightness = 0.5 + Math.sin(G.time * 0.4 + i * 2.3) * 0.5;
-      const topW = 18 + Math.sin(G.time * 0.25 + i * 3) * 10;
-      const botW = topW * 2.8 + Math.sin(G.time * 0.15 + i) * 25;
-      const rayAlpha = baseRayAlpha * brightness;
-      // Trapezoidal ray
-      ctx.beginPath();
-      ctx.moveTo(rx - topW / 2, -80);
-      ctx.lineTo(rx + topW / 2, -80);
-      ctx.lineTo(rx + botW / 2, h * 1.6);
-      ctx.lineTo(rx - botW / 2, h * 1.6);
-      ctx.closePath();
-      const rayGrad = ctx.createLinearGradient(rx, -80, rx, h * 1.6);
-      rayGrad.addColorStop(0, `rgba(${rayCol[0]},${rayCol[1]},${rayCol[2]},${rayAlpha * 2})`);
-      rayGrad.addColorStop(0.15, `rgba(${rayCol[0]},${rayCol[1]},${rayCol[2]},${rayAlpha})`);
-      rayGrad.addColorStop(0.5, `rgba(${rayCol[0]},${rayCol[1]},${rayCol[2]},${rayAlpha * 0.6})`);
-      rayGrad.addColorStop(1, `rgba(${rayCol[0]},${rayCol[1]},${rayCol[2]},0)`);
-      ctx.fillStyle = rayGrad;
-      ctx.fill();
-      // Dust motes
+  // --- Pass 5: 12 Volumetric god rays with dust ---
+  if (th !== 'underwater' && th !== 'shadow') {
+    const sunX = w * 0.3 + Math.sin(time * 0.1) * w * 0.05;
+    const sunY = -h * 0.1;
+    ctx.globalCompositeOperation = 'lighter';
+    for (let r = 0; r < 12; r++) {
+      const angle = (r / 12) * PI2 + Math.sin(time * 0.15 + r) * 0.1;
+      const len = h * 1.3;
+      const rayW = 15 + Math.sin(time * 0.3 + r * 2) * 8;
+      const rayAlpha = 0.012 + Math.sin(time * 0.2 + r * 1.5) * 0.006;
+      ctx.save();
+      ctx.translate(sunX, sunY);
+      ctx.rotate(angle);
+      const rGrad = ctx.createLinearGradient(0, 0, 0, len);
+      rGrad.addColorStop(0, `rgba(255,240,200,${rayAlpha * 2})`);
+      rGrad.addColorStop(0.3, `rgba(255,235,180,${rayAlpha})`);
+      rGrad.addColorStop(1, 'rgba(255,230,160,0)');
+      ctx.fillStyle = rGrad;
+      ctx.fillRect(-rayW / 2, 0, rayW, len);
       for (let d = 0; d < 4; d++) {
-        const dy = ((G.time * 15 + i * 200 + d * 350) % (h * 1.7)) - 80;
-        const rayW = topW + (botW - topW) * (dy / (h * 1.6));
-        const dx = rx + Math.sin(G.time * 0.5 + d * 2 + i) * rayW * 0.3;
-        const dustBright = Math.sin(G.time * 3 + d * 5 + i * 2) * 0.5 + 0.5;
-        ctx.fillStyle = `rgba(${rayCol[0]},${rayCol[1]},${rayCol[2]},${rayAlpha * dustBright * 3})`;
-        ctx.beginPath(); ctx.arc(dx, dy, 1.2 + dustBright, 0, PI2); ctx.fill();
+        const dy = ((time * 20 + d * 97 + r * 53) % len);
+        const dx = Math.sin(time * 0.5 + d + r) * rayW * 0.3;
+        ctx.fillStyle = `rgba(255,250,220,${rayAlpha * 3})`;
+        ctx.beginPath();
+        ctx.arc(dx, dy, 1, 0, PI2);
+        ctx.fill();
       }
+      ctx.restore();
     }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  // --- Pass 6: Underwater caustics ---
+  if (th === 'underwater') {
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = 0.04;
+    for (let i = 0; i < 20; i++) {
+      const cx2 = ((hash(i, 3) * 1000 + time * 15) % (w + 60)) - 30;
+      const cy2 = ((hash(3, i) * 1000 + time * 10) % (h + 60)) - 30;
+      const cr = 15 + Math.sin(time * 2 + i) * 8;
+      ctx.strokeStyle = 'rgba(100,200,255,0.5)';
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      for (let a = 0; a < PI2; a += 0.3) {
+        const r2 = cr + Math.sin(a * 3 + time * 3 + i) * cr * 0.3;
+        const px = cx2 + Math.cos(a) * r2;
+        const py = cy2 + Math.sin(a) * r2;
+        if (a === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  // --- Pass 7: Bloom (bright area glow) ---
+  {
+    ctx.globalCompositeOperation = 'lighter';
+    const bloomAlpha = th === 'crystal' ? 0.03 : th === 'mushroom' ? 0.02 : 0.01;
+    const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, h * 0.6);
+    grad.addColorStop(0, `rgba(255,255,240,${bloomAlpha})`);
+    grad.addColorStop(1, 'rgba(255,255,240,0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  // --- Pass 8: Heat shimmer ---
+  if (th === 'desert') {
+    ctx.save();
+    const shimmerY = h * 0.7;
+    const shimmerH = h * 0.3;
+    ctx.globalAlpha = 0.015;
+    for (let i = 0; i < 8; i++) {
+      const offset = Math.sin(time * 1.5 + i * 0.8) * 3;
+      ctx.drawImage(canvas, 0, shimmerY + offset, w, shimmerH / 8, 0, shimmerY + i * shimmerH / 8, w, shimmerH / 8);
+    }
+    ctx.globalAlpha = 1;
     ctx.restore();
   }
 
-  // --- 6. UNDERWATER CAUSTICS ---
-  if (th === 'underwater') {
-    ctx.globalAlpha = 0.045;
-    for (let i = 0; i < 8; i++) {
-      const cx2 = w * 0.15 + i * w * 0.1 + Math.sin(G.time * (0.8 + i * 0.3) + i * 2) * 70;
-      const cy2 = h * 0.25 + Math.cos(G.time * (0.6 + i * 0.2) + i * 3) * 60;
-      const cr = 45 + Math.sin(G.time * 0.5 + i) * 25;
-      const cg = ctx.createRadialGradient(cx2, cy2, 0, cx2, cy2, cr);
-      cg.addColorStop(0, 'rgba(100,200,255,0.5)');
-      cg.addColorStop(0.5, 'rgba(80,180,240,0.2)');
-      cg.addColorStop(1, 'rgba(60,160,220,0)');
-      ctx.fillStyle = cg;
-      ctx.fillRect(cx2 - cr, cy2 - cr, cr * 2, cr * 2);
-    }
-    // Animated caustic web lines
-    ctx.strokeStyle = 'rgba(120,210,255,0.03)';
-    ctx.lineWidth = 1;
-    for (let i = 0; i < 6; i++) {
-      ctx.beginPath();
-      for (let x = 0; x <= w; x += 20) {
-        const y = h * 0.3 + i * h * 0.1 + Math.sin(x * 0.02 + G.time * (1 + i * 0.3)) * 20;
-        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
+  // --- Pass 9: Per-theme color grading ---
+  {
+    const grading = {
+      forest: 'rgba(40,60,20,0.03)', treetop: 'rgba(50,70,30,0.03)', underwater: 'rgba(20,40,80,0.05)',
+      mushroom: 'rgba(60,30,70,0.04)', crystal: 'rgba(30,50,80,0.03)', shadow: 'rgba(20,10,40,0.06)',
+      hill: 'rgba(50,55,35,0.02)', desert: 'rgba(70,50,20,0.04)', greattree: 'rgba(50,40,20,0.04)',
+    };
+    ctx.fillStyle = grading[th] || 'rgba(40,50,30,0.02)';
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  // --- Pass 10: Film grain ---
+  {
+    ctx.globalAlpha = 0.015;
+    for (let i = 0; i < 100; i++) {
+      const gx = (hash(i, Math.floor(time * 10)) * w * 3) % w;
+      const gy = (hash(Math.floor(time * 10), i) * h * 3) % h;
+      const gb = Math.random() > 0.5 ? 255 : 0;
+      ctx.fillStyle = `rgb(${gb},${gb},${gb})`;
+      ctx.fillRect(gx, gy, 1, 1);
     }
     ctx.globalAlpha = 1;
   }
 
-  // --- 7. BLOOM (player + bright sources) ---
-  if (G.area) {
-    const bloomAlpha = th === 'crystal' ? 0.035 : th === 'mushroom' ? 0.03 : 0.018;
-    if (G.player) {
-      const px = G.player.x - G.camera.x, py = G.player.y - G.camera.y;
-      const bg = ctx.createRadialGradient(px, py, 0, px, py, 70);
-      bg.addColorStop(0, `rgba(255,240,200,${bloomAlpha * 2.5})`);
-      bg.addColorStop(0.4, `rgba(255,240,200,${bloomAlpha})`);
-      bg.addColorStop(1, 'rgba(255,240,200,0)');
-      ctx.fillStyle = bg;
-      ctx.fillRect(px - 70, py - 70, 140, 140);
-    }
-    // Boss bloom
-    if (G.boss) {
-      const bx = G.boss.x - G.camera.x, by = G.boss.y - G.camera.y;
-      const bossBloom = ctx.createRadialGradient(bx, by, 0, bx, by, 100);
-      bossBloom.addColorStop(0, `rgba(255,180,100,${bloomAlpha * 3})`);
-      bossBloom.addColorStop(0.5, `rgba(255,150,80,${bloomAlpha})`);
-      bossBloom.addColorStop(1, 'rgba(255,150,80,0)');
-      ctx.fillStyle = bossBloom;
-      ctx.fillRect(bx - 100, by - 100, 200, 200);
+  // --- Pass 11: CRT scanlines ---
+  {
+    ctx.fillStyle = 'rgba(0,0,0,0.02)';
+    for (let y = 0; y < h; y += 3) {
+      ctx.fillRect(0, y, w, 1);
     }
   }
 
-  // --- 8. HEAT SHIMMER ---
-  if (th === 'desert' || th === 'mushroom') {
-    const shimmerH = h * 0.18;
-    const shimmerY = h - shimmerH;
-    const shimCol = th === 'mushroom' ? '50,20,50' : '50,35,15';
-    const shimmerGrad = ctx.createLinearGradient(0, shimmerY, 0, h);
-    shimmerGrad.addColorStop(0, `rgba(${shimCol},0)`);
-    shimmerGrad.addColorStop(0.5, `rgba(${shimCol},0.05)`);
-    shimmerGrad.addColorStop(1, `rgba(${shimCol},0.09)`);
-    ctx.fillStyle = shimmerGrad;
-    ctx.fillRect(0, shimmerY, w, shimmerH);
-    ctx.strokeStyle = `rgba(${shimCol},0.03)`;
-    ctx.lineWidth = 1.5;
-    for (let hl = 0; hl < 4; hl++) {
-      const hly = shimmerY + hl * shimmerH * 0.25 + 10;
+  // --- Pass 12: Lens flare ---
+  if (th !== 'underground' && th !== 'shadow') {
+    const sunX = w * 0.25;
+    const sunY = h * 0.1;
+    ctx.globalCompositeOperation = 'lighter';
+    const flareAlpha = 0.03 + Math.sin(time * 0.5) * 0.01;
+    // Main flare
+    const fg = ctx.createRadialGradient(sunX, sunY, 0, sunX, sunY, 40);
+    fg.addColorStop(0, `rgba(255,250,220,${flareAlpha * 3})`);
+    fg.addColorStop(0.5, `rgba(255,240,180,${flareAlpha})`);
+    fg.addColorStop(1, 'rgba(255,230,150,0)');
+    ctx.fillStyle = fg;
+    ctx.fillRect(sunX - 40, sunY - 40, 80, 80);
+    // Anamorphic horizontal streak
+    ctx.globalAlpha = flareAlpha * 0.5;
+    const streakGrad = ctx.createLinearGradient(sunX - w * 0.3, sunY, sunX + w * 0.3, sunY);
+    streakGrad.addColorStop(0, 'rgba(255,240,200,0)');
+    streakGrad.addColorStop(0.4, 'rgba(255,245,210,0.5)');
+    streakGrad.addColorStop(0.5, 'rgba(255,250,220,0.8)');
+    streakGrad.addColorStop(0.6, 'rgba(255,245,210,0.5)');
+    streakGrad.addColorStop(1, 'rgba(255,240,200,0)');
+    ctx.fillStyle = streakGrad;
+    ctx.fillRect(sunX - w * 0.3, sunY - 2, w * 0.6, 4);
+    ctx.globalAlpha = 1;
+    // Hexagonal bokeh ghosts
+    const ghostCount = 5;
+    for (let g = 1; g <= ghostCount; g++) {
+      const gx = sunX + (cx - sunX) * g * 0.4;
+      const gy = sunY + (cy - sunY) * g * 0.4;
+      const gr = 8 + g * 3;
+      const ga = flareAlpha * 0.3 / g;
+      const hue = (g * 60 + 180) % 360;
+      ctx.strokeStyle = `hsla(${hue},60%,70%,${ga})`;
+      ctx.lineWidth = 0.5;
       ctx.beginPath();
-      for (let hx = 0; hx <= w; hx += 6) {
-        const hy = hly + Math.sin(G.time * 2.5 + hx * 0.03 + hl * 2) * 2.5;
-        if (hx === 0) ctx.moveTo(hx, hy); else ctx.lineTo(hx, hy);
+      for (let v = 0; v < 6; v++) {
+        const va = v * PI2 / 6;
+        const vx = gx + Math.cos(va) * gr;
+        const vy = gy + Math.sin(va) * gr;
+        if (v === 0) ctx.moveTo(vx, vy);
+        else ctx.lineTo(vx, vy);
       }
+      ctx.closePath();
       ctx.stroke();
     }
+    ctx.globalCompositeOperation = 'source-over';
   }
 
-  // --- 9. COLOR GRADING ---
-  if (G.area) {
-    const gradeMap = {
-      forest: 'rgba(15,35,8,0.08)',
-      treetop: 'rgba(30,25,8,0.07)',
-      hill: 'rgba(15,30,12,0.06)',
-      underwater: 'rgba(8,18,45,0.13)',
-      mushroom: 'rgba(30,8,35,0.10)',
-      crystal: 'rgba(8,20,40,0.10)',
-      shadow: 'rgba(15,8,25,0.15)',
-      greattree: 'rgba(25,15,6,0.10)',
-      desert: 'rgba(30,20,5,0.08)',
-    };
-    ctx.fillStyle = gradeMap[th] || 'rgba(0,0,0,0)';
+  // --- Pass 13: Chromatic aberration at edges ---
+  {
+    const abAmount = 1.5;
+    ctx.globalAlpha = 0.02;
+    ctx.drawImage(canvas, -abAmount, 0, w + abAmount, h);
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.fillStyle = 'rgb(255,0,0)';
     ctx.fillRect(0, 0, w, h);
-    const pushMap = {
-      forest: 'rgba(20,10,0,0.03)', underwater: 'rgba(0,5,15,0.04)',
-      crystal: 'rgba(0,8,15,0.03)', mushroom: 'rgba(10,0,10,0.03)',
-      shadow: 'rgba(5,0,10,0.05)', greattree: 'rgba(15,8,0,0.03)',
-    };
-    if (pushMap[th]) {
-      ctx.fillStyle = pushMap[th];
-      ctx.fillRect(0, 0, w, h);
-    }
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
   }
 
-  // --- 10. FILM GRAIN ---
-  const grainAlpha = 0.018;
-  const grainTime = Math.floor(G.time * 12);
-  ctx.fillStyle = `rgba(0,0,0,${grainAlpha})`;
-  for (let gy = 0; gy < h; gy += 4) {
-    for (let gx = 0; gx < w; gx += 4) {
-      if (((gx * 7 + gy * 13 + grainTime * 31) & 0xff) > 128) {
-        ctx.fillRect(gx, gy, 4, 4);
-      }
-    }
-  }
-
-  // --- 11. SCANLINES ---
-  ctx.fillStyle = 'rgba(0,0,0,0.02)';
-  for (let sy = 0; sy < h; sy += 3) {
-    ctx.fillRect(0, sy, w, 1);
-  }
-
-  // --- 12. LENS FLARE ---
-  if (G.boss && G.area) {
-    const bx = G.boss.x - G.camera.x, by = G.boss.y - G.camera.y;
-    const bDist = Math.hypot(bx - cx, by - cy);
-    if (bDist < maxR * 0.8) {
-      const flareStrength = (1 - bDist / (maxR * 0.8)) * 0.1;
-      const fg = ctx.createRadialGradient(bx, by, 0, bx, by, 55);
-      fg.addColorStop(0, `rgba(255,220,150,${flareStrength})`);
-      fg.addColorStop(0.5, `rgba(255,200,100,${flareStrength * 0.3})`);
-      fg.addColorStop(1, 'rgba(255,200,100,0)');
-      ctx.fillStyle = fg;
-      ctx.fillRect(bx - 55, by - 55, 110, 110);
-      // Ghost flares
-      const dx = cx - bx, dy = cy - by;
-      for (let f = 0; f < 4; f++) {
-        const ft = 0.2 + f * 0.2;
-        const gfx = bx + dx * ft, gfy = by + dy * ft;
-        const gfr = 6 + f * 5;
-        const gfColors = ['rgba(255,180,100,', 'rgba(100,200,255,', 'rgba(200,150,255,', 'rgba(255,240,180,'];
-        ctx.fillStyle = gfColors[f] + `${flareStrength * 0.4})`;
-        ctx.beginPath(); ctx.arc(gfx, gfy, gfr, 0, PI2); ctx.fill();
-      }
-      // Anamorphic horizontal streak
-      ctx.globalAlpha = flareStrength * 0.3;
-      const streakG = ctx.createLinearGradient(bx - 100, by, bx + 100, by);
-      streakG.addColorStop(0, 'rgba(255,200,100,0)');
-      streakG.addColorStop(0.5, 'rgba(255,220,150,0.3)');
-      streakG.addColorStop(1, 'rgba(255,200,100,0)');
-      ctx.fillStyle = streakG;
-      ctx.fillRect(bx - 100, by - 2, 200, 4);
-      ctx.globalAlpha = 1;
-    }
-  }
-
-  // --- 13. CHROMATIC ABERRATION ---
-  if (G.area) {
-    const edgeW = 45;
-    const lgR = ctx.createLinearGradient(0, 0, edgeW, 0);
-    lgR.addColorStop(0, 'rgba(255,0,0,0.028)');
-    lgR.addColorStop(1, 'rgba(255,0,0,0)');
-    ctx.fillStyle = lgR;
-    ctx.fillRect(0, 0, edgeW, h);
-    const rgC = ctx.createLinearGradient(w - edgeW, 0, w, 0);
-    rgC.addColorStop(0, 'rgba(0,255,255,0)');
-    rgC.addColorStop(1, 'rgba(0,255,255,0.028)');
-    ctx.fillStyle = rgC;
-    ctx.fillRect(w - edgeW, 0, edgeW, h);
-    const tgM = ctx.createLinearGradient(0, 0, 0, edgeW * 0.7);
-    tgM.addColorStop(0, 'rgba(255,0,255,0.018)');
-    tgM.addColorStop(1, 'rgba(255,0,255,0)');
-    ctx.fillStyle = tgM;
-    ctx.fillRect(0, 0, w, edgeW * 0.7);
-    const bgG = ctx.createLinearGradient(0, h - edgeW * 0.7, 0, h);
-    bgG.addColorStop(0, 'rgba(0,255,0,0)');
-    bgG.addColorStop(1, 'rgba(0,255,0,0.018)');
-    ctx.fillStyle = bgG;
-    ctx.fillRect(0, h - edgeW * 0.7, w, edgeW * 0.7);
-  }
-
-  // --- 14. RAIN OVERLAY ---
-  if (_weatherRain && G.area) {
-    const rainMist = ctx.createLinearGradient(0, h * 0.65, 0, h);
-    rainMist.addColorStop(0, 'rgba(150,170,190,0)');
-    rainMist.addColorStop(1, 'rgba(150,170,190,0.07)');
-    ctx.fillStyle = rainMist;
-    ctx.fillRect(0, h * 0.65, w, h * 0.35);
-    ctx.fillStyle = 'rgba(100,120,140,0.035)';
+  // --- Pass 14: Rain mist overlay ---
+  if (_weatherRain) {
+    ctx.fillStyle = `rgba(160,180,200,${0.04 * _fogDensity})`;
+    ctx.fillRect(0, 0, w, h);
+    const mistGrad = ctx.createLinearGradient(0, h * 0.6, 0, h);
+    mistGrad.addColorStop(0, 'rgba(160,180,200,0)');
+    mistGrad.addColorStop(1, `rgba(160,180,200,${0.06 * _fogDensity})`);
+    ctx.fillStyle = mistGrad;
     ctx.fillRect(0, 0, w, h);
   }
 
-  // --- 15. SCREEN SHAKE (during combat) ---
+  // --- Pass 15: Screen shake ---
   if (Math.abs(_screenShakeX) > 0.1 || Math.abs(_screenShakeY) > 0.1) {
     ctx.save();
     ctx.translate(_screenShakeX, _screenShakeY);
+    ctx.restore();
   }
 
-  // --- 16. LIGHT STREAKS (anamorphic) ---
-  if (G.area && (th === 'crystal' || th === 'greattree')) {
-    ctx.globalAlpha = 0.02;
-    for (let i = 0; i < 3; i++) {
-      const sy = h * 0.3 + i * h * 0.15 + Math.sin(G.time * 0.5 + i * 2) * 20;
-      const sg = ctx.createLinearGradient(0, sy, w, sy);
-      const col = th === 'crystal' ? '100,180,240' : '200,170,110';
-      sg.addColorStop(0, `rgba(${col},0)`);
-      sg.addColorStop(0.3 + Math.sin(G.time * 0.3 + i) * 0.1, `rgba(${col},0.5)`);
-      sg.addColorStop(0.7 - Math.sin(G.time * 0.3 + i) * 0.1, `rgba(${col},0.5)`);
-      sg.addColorStop(1, `rgba(${col},0)`);
-      ctx.fillStyle = sg;
-      ctx.fillRect(0, sy - 1.5, w, 3);
+  // --- Pass 16: Anamorphic light streaks ---
+  if (th === 'crystal' || th === 'greattree') {
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = 0.015;
+    for (let i = 0; i < 5; i++) {
+      const ly = (hash(i, 7) * h * 2 + time * 8) % h;
+      const lGrad = ctx.createLinearGradient(0, ly, w, ly);
+      lGrad.addColorStop(0, 'rgba(255,250,230,0)');
+      lGrad.addColorStop(0.3, 'rgba(255,250,230,0.3)');
+      lGrad.addColorStop(0.5, 'rgba(255,255,240,0.5)');
+      lGrad.addColorStop(0.7, 'rgba(255,250,230,0.3)');
+      lGrad.addColorStop(1, 'rgba(255,250,230,0)');
+      ctx.fillStyle = lGrad;
+      ctx.fillRect(0, ly - 1, w, 2);
     }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  // --- Pass 17: Edge depth-of-field ---
+  {
+    const dofAlpha = 0.008;
+    ctx.globalAlpha = dofAlpha;
+    ctx.drawImage(canvas, -1, -1, w + 2, h + 2);
+    ctx.drawImage(canvas, 1, 1, w - 2, h - 2);
     ctx.globalAlpha = 1;
   }
 
-  // --- 17. DEPTH OF FIELD (edge blur simulation) ---
-  if (G.area) {
-    const dofW = 60;
-    // Left
-    const dofL = ctx.createLinearGradient(0, 0, dofW, 0);
-    dofL.addColorStop(0, 'rgba(0,0,0,0.04)');
-    dofL.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = dofL;
-    ctx.fillRect(0, 0, dofW, h);
-    // Right
-    const dofR = ctx.createLinearGradient(w - dofW, 0, w, 0);
-    dofR.addColorStop(0, 'rgba(0,0,0,0)');
-    dofR.addColorStop(1, 'rgba(0,0,0,0.04)');
-    ctx.fillStyle = dofR;
-    ctx.fillRect(w - dofW, 0, dofW, h);
+  // --- Pass 18: Screen-space ambient occlusion ---
+  {
+    ctx.fillStyle = 'rgba(0,0,0,0.01)';
+    ctx.fillRect(0, 0, w, 2);
+    ctx.fillRect(0, 0, 2, h);
+    ctx.fillRect(w - 2, 0, 2, h);
+    ctx.fillRect(0, h - 2, w, 2);
   }
 
-  // --- 18. SCREEN-SPACE AO (edge darkening at walls) ---
-  if (G.area && G.player) {
-    const aoStrength = th === 'shadow' ? 0.06 : 0.03;
-    // Bottom edge darkening (simulates ground contact AO)
-    const aoGrad = ctx.createLinearGradient(0, h * 0.85, 0, h);
-    aoGrad.addColorStop(0, 'rgba(0,0,0,0)');
-    aoGrad.addColorStop(1, `rgba(0,0,0,${aoStrength})`);
-    ctx.fillStyle = aoGrad;
-    ctx.fillRect(0, h * 0.85, w, h * 0.15);
-  }
-
-  // --- 19. TONE MAPPING (per-theme HDR curve) ---
-  if (G.area) {
-    const toneMaps = {
-      forest: 'rgba(10,5,0,0.02)',
-      underwater: 'rgba(0,5,10,0.03)',
-      mushroom: 'rgba(8,0,8,0.02)',
-      crystal: 'rgba(0,5,10,0.02)',
-      shadow: 'rgba(5,2,8,0.04)',
-      greattree: 'rgba(8,4,0,0.02)',
+  // --- Pass 19: Tone mapping with per-theme curves ---
+  {
+    const toneColors = {
+      forest: 'rgba(255,250,230,0.01)', underwater: 'rgba(200,220,255,0.02)',
+      shadow: 'rgba(150,130,180,0.02)', mushroom: 'rgba(220,200,240,0.015)',
+      crystal: 'rgba(200,220,255,0.015)', desert: 'rgba(255,230,200,0.02)',
     };
-    if (toneMaps[th]) {
-      ctx.fillStyle = toneMaps[th];
+    if (toneColors[th]) {
+      ctx.fillStyle = toneColors[th];
       ctx.fillRect(0, 0, w, h);
     }
   }
 
-  // --- 20. DAY/NIGHT TINT ---
-  if (G.area) {
-    const isUnder = th === 'underwater' || th === 'shadow' || th === 'mushroom' || th === 'crystal';
-    if (isUnder) {
-      ctx.fillStyle = 'rgba(10,15,30,0.04)';
+  // --- Pass 20: Day/night tint ---
+  {
+    const nightThemes = ['shadow', 'mushroom'];
+    const underThemes = ['underwater', 'crystal'];
+    if (nightThemes.includes(th)) {
+      ctx.fillStyle = 'rgba(10,5,30,0.04)';
       ctx.fillRect(0, 0, w, h);
-    } else {
-      ctx.fillStyle = 'rgba(255,240,220,0.01)';
+    } else if (underThemes.includes(th)) {
+      ctx.fillStyle = 'rgba(10,30,50,0.03)';
       ctx.fillRect(0, 0, w, h);
     }
   }
 
-  // --- 21. PARTICLE GLOW COMPOSITING ---
-  // (handled by renderAmbient with additive glow)
+  // --- Pass 21: Particle glow compositing ---
+  if (th === 'mushroom' || th === 'crystal' || th === 'greattree') {
+    ctx.globalCompositeOperation = 'lighter';
+    const glowAlpha = 0.01;
+    const grad = ctx.createRadialGradient(cx, cy, h * 0.1, cx, cy, h * 0.5);
+    const gc = th === 'mushroom' ? '100,255,120' : th === 'crystal' ? '150,200,255' : '255,220,150';
+    grad.addColorStop(0, `rgba(${gc},${glowAlpha})`);
+    grad.addColorStop(1, `rgba(${gc},0)`);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'source-over';
+  }
 
-  // --- 22. SCREEN FLASH (damage / boss defeat) ---
+  // --- Pass 22: Damage flash ---
   if (_damageFlash > 0) {
-    ctx.fillStyle = `rgba(255,50,30,${_damageFlash * 0.12})`;
+    if (_damageFlash > 0.7) {
+      ctx.fillStyle = `rgba(255,255,255,${(_damageFlash - 0.7) * 1.5})`;
+      ctx.fillRect(0, 0, w, h);
+    }
+    ctx.fillStyle = `rgba(255,30,30,${_damageFlash * 0.15})`;
     ctx.fillRect(0, 0, w, h);
-    // Red vignette
-    const dvig = ctx.createRadialGradient(cx, cy, maxR * 0.3, cx, cy, maxR);
-    dvig.addColorStop(0, 'rgba(0,0,0,0)');
-    dvig.addColorStop(0.5, 'rgba(0,0,0,0)');
-    dvig.addColorStop(1, `rgba(180,0,0,${_damageFlash * 0.15})`);
-    ctx.fillStyle = dvig;
-    ctx.fillRect(0, 0, w, h);
-  }
-
-  // --- 23. LOW HP DESATURATION ---
-  if (G.player && G.player.hp < G.player.maxHp * 0.25) {
-    const desat = 1 - (G.player.hp / (G.player.maxHp * 0.25));
-    ctx.fillStyle = `rgba(80,70,65,${desat * 0.12})`;
-    ctx.fillRect(0, 0, w, h);
-    // Pulsing red edge
-    const heartbeat = Math.sin(G.time * 4) * 0.5 + 0.5;
-    const hbVig = ctx.createRadialGradient(cx, cy, maxR * 0.4, cx, cy, maxR);
-    hbVig.addColorStop(0, 'rgba(0,0,0,0)');
-    hbVig.addColorStop(0.6, 'rgba(0,0,0,0)');
-    hbVig.addColorStop(1, `rgba(120,0,0,${desat * heartbeat * 0.1})`);
-    ctx.fillStyle = hbVig;
+    const dGrad = ctx.createRadialGradient(cx, cy, h * 0.3, cx, cy, h * 0.8);
+    dGrad.addColorStop(0, 'rgba(0,0,0,0)');
+    dGrad.addColorStop(1, `rgba(180,0,0,${_damageFlash * 0.2})`);
+    ctx.fillStyle = dGrad;
     ctx.fillRect(0, 0, w, h);
   }
 
-  // Restore from screen shake
-  if (Math.abs(_screenShakeX) > 0.1 || Math.abs(_screenShakeY) > 0.1) {
-    ctx.restore();
+  // --- Pass 23: Low-HP desaturation with heartbeat ---
+  if (G.player && G.player.hp <= G.player.maxHp * 0.25) {
+    const hpRatio = G.player.hp / G.player.maxHp;
+    const desatAmount = (0.25 - hpRatio) * 4;
+    const heartbeat = Math.sin(time * 6) * 0.5 + 0.5;
+    ctx.fillStyle = `rgba(80,70,70,${desatAmount * 0.08})`;
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = `rgba(180,0,0,${desatAmount * heartbeat * 0.06})`;
+    ctx.fillRect(0, 0, w, h);
+    const hGrad = ctx.createRadialGradient(cx, cy, h * 0.2, cx, cy, h * 0.7);
+    hGrad.addColorStop(0, 'rgba(0,0,0,0)');
+    hGrad.addColorStop(1, `rgba(100,0,0,${desatAmount * heartbeat * 0.1})`);
+    ctx.fillStyle = hGrad;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  // --- Pass 24: Boss phase transition flash ---
+  if (_bossPhaseFlash > 0) {
+    const flash = _bossPhaseFlash;
+    if (flash > 0.5) {
+      ctx.fillStyle = `rgba(255,255,255,${(flash - 0.5) * 1.2})`;
+      ctx.fillRect(0, 0, w, h);
+    }
+    const orbCol = G.boss ? G.boss.orbColor : '#fff';
+    ctx.fillStyle = `rgba(255,200,100,${flash * 0.1})`;
+    ctx.fillRect(0, 0, w, h);
+    const pGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, h * flash);
+    pGrad.addColorStop(0, `rgba(255,220,150,${flash * 0.15})`);
+    pGrad.addColorStop(1, 'rgba(255,200,100,0)');
+    ctx.fillStyle = pGrad;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  // --- Pass 25: Speed lines during charge ---
+  if (_speedLineTimer > 0 && G.player) {
+    const px = G.player.x - G.camera.x, py = G.player.y - G.camera.y;
+    const alpha = _speedLineTimer * 0.3;
+    ctx.strokeStyle = `rgba(255,255,255,${alpha})`;
+    ctx.lineWidth = 1;
+    for (let i = 0; i < 20; i++) {
+      const angle = hash(i, 42) * PI2;
+      const startR = 40 + hash(42, i) * 60;
+      const endR = startR + 30 + hash(i, 43) * 40;
+      ctx.beginPath();
+      ctx.moveTo(px + Math.cos(angle) * startR, py + Math.sin(angle) * startR);
+      ctx.lineTo(px + Math.cos(angle) * endR, py + Math.sin(angle) * endR);
+      ctx.stroke();
+    }
   }
 }
 
 
-// PLAYER RENDERING (detailed 3D-style)
-// ============================================================
-// ============================================================
-// ULTRA-DETAILED PLAYER RENDERING (insect/bug protagonist)
-// ============================================================
 function renderPlayer() {
   const p = G.player;
   if (!p) return;
@@ -8960,10 +9593,11 @@ function renderPlayer() {
   const speedRatio = clamp(p.speed / 120, 0.5, 2.5);
   const time = G.time;
   const hpRatio = p.hp / p.maxHp;
-  const facing = p.dir; // 0=down,1=up,2=left,3=right
+  const facing = p.dir;
   const bodyTilt = moving ? Math.sin(time * 3) * 0.03 : 0;
+  const PI2 = Math.PI * 2;
+  const PI = Math.PI;
 
-  // Orb-based tint for body coloring
   let orbR = 0, orbG = 0, orbB = 0;
   if (p.orbs && p.orbs.length > 0) {
     for (const orb of p.orbs) {
@@ -8985,381 +9619,612 @@ function renderPlayer() {
   ctx.translate(sx, sy);
   ctx.rotate(bodyTilt);
 
-  // === 3-LAYER GROUND SHADOW SYSTEM ===
-  // Layer 1: soft ambient occlusion
+  // ==========================================
+  // 1. SHADOW SYSTEM (3 layers + contact patches)
+  // ==========================================
   const shadowScale = 1 + (moving ? Math.sin(time * 6) * 0.08 : 0);
-  ctx.fillStyle = 'rgba(0,0,0,0.08)';
-  ctx.beginPath(); ctx.ellipse(4, 16, 24 * shadowScale, 10, 0.12, 0, PI2); ctx.fill();
-  // Layer 2: medium penumbra
+  // Outer penumbra
+  const outerShadow = ctx.createRadialGradient(4, 15, 2, 4, 15, 28 * shadowScale);
+  outerShadow.addColorStop(0, 'rgba(0,0,0,0.12)');
+  outerShadow.addColorStop(0.5, 'rgba(0,0,0,0.06)');
+  outerShadow.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = outerShadow;
+  ctx.beginPath(); ctx.ellipse(4, 16, 28 * shadowScale, 11, 0.12, 0, PI2); ctx.fill();
+  // Mid shadow
   ctx.fillStyle = 'rgba(0,0,0,0.18)';
   ctx.beginPath(); ctx.ellipse(2.5, 13, 18 * shadowScale, 7, 0.06, 0, PI2); ctx.fill();
-  // Layer 3: hard contact shadow directly under body
-  ctx.fillStyle = 'rgba(0,0,0,0.38)';
-  ctx.beginPath(); ctx.ellipse(1, 11, 12, 4.5, 0, 0, PI2); ctx.fill();
+  // Core contact shadow
+  const coreShadow = ctx.createRadialGradient(1, 11, 1, 1, 11, 13);
+  coreShadow.addColorStop(0, 'rgba(0,0,0,0.42)');
+  coreShadow.addColorStop(0.7, 'rgba(0,0,0,0.25)');
+  coreShadow.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = coreShadow;
+  ctx.beginPath(); ctx.ellipse(1, 11, 13, 5, 0, 0, PI2); ctx.fill();
+  // Per-leg contact shadows
+  for (let lsi = 0; lsi < 6; lsi++) {
+    const lsa = lsi * PI2 / 6 + time * 0.3;
+    const lsx = Math.cos(lsa) * 14;
+    const lsy = 12 + Math.sin(lsa) * 4;
+    ctx.fillStyle = 'rgba(0,0,0,0.06)';
+    ctx.beginPath(); ctx.arc(lsx, lsy, 3, 0, PI2); ctx.fill();
+  }
 
-  // === LOW HP VISUAL DAMAGE ===
   const damaged = hpRatio < 0.4;
   const critical = hpRatio < 0.2;
 
-  // === CHARGE ATTACK GROUND EFFECT ===
+  // ==========================================
+  // 2. CHARGE ATTACK GROUND EFFECTS
+  // ==========================================
   if (p.chargePower > 0.3) {
     const chargePct = clamp(p.chargePower, 0, 1);
-    // Ground energy ring
+    // Pulsing ground aura
+    const auraR = 25 + chargePct * 30 + Math.sin(time * 5) * 5;
+    const auraGrad = ctx.createRadialGradient(0, 8, 2, 0, 8, auraR);
+    auraGrad.addColorStop(0, `rgba(${200 + orbR},${180 + orbG},${80 + orbB},${chargePct * 0.15})`);
+    auraGrad.addColorStop(0.5, `rgba(${200 + orbR},${180 + orbG},${80 + orbB},${chargePct * 0.06})`);
+    auraGrad.addColorStop(1, 'rgba(200,180,80,0)');
+    ctx.fillStyle = auraGrad;
+    ctx.fillRect(-auraR, 8 - auraR, auraR * 2, auraR * 2);
+
+    // Energy ring
     const ringR = 20 + chargePct * 25 + Math.sin(time * 8) * 3;
-    ctx.strokeStyle = `rgba(${200 + orbR},${180 + orbG},${80 + orbB},${chargePct * 0.4})`;
-    ctx.lineWidth = 1.5 + chargePct;
+    ctx.strokeStyle = `rgba(${200 + orbR},${180 + orbG},${80 + orbB},${chargePct * 0.5})`;
+    ctx.lineWidth = 1.5 + chargePct * 1.5;
+    ctx.setLineDash([3, 2]);
     ctx.beginPath(); ctx.arc(0, 8, ringR, 0, PI2); ctx.stroke();
+    ctx.setLineDash([]);
+    // Secondary ring
+    ctx.strokeStyle = `rgba(255,220,120,${chargePct * 0.25})`;
+    ctx.lineWidth = 0.8;
+    ctx.beginPath(); ctx.arc(0, 8, ringR * 0.7, time * 2, time * 2 + PI * 1.5); ctx.stroke();
+
     // Ground cracks radiating outward
-    if (chargePct > 0.6) {
-      ctx.strokeStyle = `rgba(255,200,80,${(chargePct - 0.6) * 0.6})`;
+    if (chargePct > 0.5) {
       ctx.lineWidth = 1;
-      for (let ci = 0; ci < 8; ci++) {
-        const ca = ci * PI2 / 8 + time * 0.5;
-        const crLen = 8 + chargePct * 20;
+      for (let ci = 0; ci < 12; ci++) {
+        const ca = ci * PI2 / 12 + time * 0.3;
+        const crLen = 8 + chargePct * 25;
+        const brightness = 180 + Math.sin(time * 4 + ci) * 40;
+        ctx.strokeStyle = `rgba(${brightness},${brightness - 40},50,${(chargePct - 0.5) * 0.7})`;
         ctx.beginPath();
         ctx.moveTo(Math.cos(ca) * 8, 8 + Math.sin(ca) * 3);
+        // Jagged crack line
+        const mid1X = Math.cos(ca) * crLen * 0.4 + Math.sin(ci * 7) * 3;
+        const mid1Y = 8 + Math.sin(ca) * crLen * 0.12 + Math.cos(ci * 5) * 2;
+        const mid2X = Math.cos(ca) * crLen * 0.7 + Math.cos(ci * 11) * 2;
+        const mid2Y = 8 + Math.sin(ca) * crLen * 0.21;
+        ctx.lineTo(mid1X, mid1Y);
+        ctx.lineTo(mid2X, mid2Y);
         ctx.lineTo(Math.cos(ca) * crLen, 8 + Math.sin(ca) * crLen * 0.3);
         ctx.stroke();
+        // Branch cracks
+        if (chargePct > 0.75 && ci % 2 === 0) {
+          const branchA = ca + 0.4;
+          ctx.beginPath();
+          ctx.moveTo(mid1X, mid1Y);
+          ctx.lineTo(mid1X + Math.cos(branchA) * 8, mid1Y + Math.sin(branchA) * 3);
+          ctx.stroke();
+        }
+      }
+      // Rune symbols on ground
+      if (chargePct > 0.8) {
+        ctx.strokeStyle = `rgba(255,200,80,${(chargePct - 0.8) * 1.5})`;
+        ctx.lineWidth = 0.8;
+        for (let ri = 0; ri < 6; ri++) {
+          const ra = ri * PI2 / 6 + time * 0.5;
+          const rx = Math.cos(ra) * (ringR * 0.85);
+          const ry = 8 + Math.sin(ra) * (ringR * 0.3);
+          ctx.save();
+          ctx.translate(rx, ry);
+          ctx.rotate(ra);
+          ctx.beginPath();
+          ctx.moveTo(-3, -3); ctx.lineTo(0, -5); ctx.lineTo(3, -3);
+          ctx.lineTo(2, 0); ctx.lineTo(3, 3); ctx.lineTo(0, 5); ctx.lineTo(-3, 3);
+          ctx.closePath(); ctx.stroke();
+          ctx.restore();
+        }
       }
     }
+
     // Orbiting charge particles
-    const cpCount = Math.floor(chargePct * 10);
+    const cpCount = Math.floor(chargePct * 12);
     for (let ci = 0; ci < cpCount; ci++) {
-      const ca = time * (3 + chargePct * 4) + ci * PI2 / cpCount;
-      const cr = 15 + chargePct * 15 + Math.sin(time * 6 + ci) * 4;
+      const ca = time * (3 + chargePct * 5) + ci * PI2 / cpCount;
+      const cr = 15 + chargePct * 18 + Math.sin(time * 6 + ci) * 4;
       const cpx = Math.cos(ca) * cr;
       const cpy = Math.sin(ca) * cr * 0.4;
-      const cpSize = 1.5 + chargePct * 1.5;
-      ctx.fillStyle = `rgba(255,${200 + ci * 5},${80 + ci * 10},${0.6 + Math.sin(time * 4 + ci) * 0.2})`;
+      const cpSize = 1.5 + chargePct * 2;
+      // Particle trail
+      for (let ti = 0; ti < 5; ti++) {
+        const tca = ca - ti * 0.15;
+        const tcr = cr - ti * 0.5;
+        const tcx = Math.cos(tca) * tcr;
+        const tcy = Math.sin(tca) * tcr * 0.4;
+        ctx.fillStyle = `rgba(255,${200 + ci * 4},${80 + ci * 8},${(0.4 - ti * 0.07) * chargePct})`;
+        ctx.beginPath(); ctx.arc(tcx, tcy, cpSize * (1 - ti * 0.15), 0, PI2); ctx.fill();
+      }
+      // Core particle
+      ctx.fillStyle = `rgba(255,${220 + ci * 3},${120 + ci * 5},${0.8})`;
       ctx.beginPath(); ctx.arc(cpx, cpy, cpSize, 0, PI2); ctx.fill();
       // Particle glow
-      const cpGlow = ctx.createRadialGradient(cpx, cpy, 0, cpx, cpy, cpSize * 4);
-      cpGlow.addColorStop(0, `rgba(255,220,100,0.3)`);
+      const cpGlow = ctx.createRadialGradient(cpx, cpy, 0, cpx, cpy, cpSize * 5);
+      cpGlow.addColorStop(0, `rgba(255,230,120,0.3)`);
       cpGlow.addColorStop(1, 'rgba(255,220,100,0)');
       ctx.fillStyle = cpGlow;
-      ctx.fillRect(cpx - cpSize * 4, cpy - cpSize * 4, cpSize * 8, cpSize * 8);
+      ctx.fillRect(cpx - cpSize * 5, cpy - cpSize * 5, cpSize * 10, cpSize * 10);
     }
   }
 
-  // === LEGS (6 legs, tripod gait, 3 segments each with IK-style positioning) ===
+  // ==========================================
+  // 3. LEGS (6 legs, 3 segments each, tripod gait with IK)
+  // ==========================================
   const legPhase = p.walkFrame;
   const legPositions = [
-    { side: -1, yOff: -7, group: 0, len: 1.0 },   // front-left
-    { side: 1,  yOff: -7, group: 1, len: 1.0 },   // front-right
-    { side: -1, yOff: 0,  group: 1, len: 1.15 },  // mid-left (longest)
-    { side: 1,  yOff: 0,  group: 0, len: 1.15 },  // mid-right (longest)
-    { side: -1, yOff: 7,  group: 0, len: 0.95 },  // rear-left
-    { side: 1,  yOff: 7,  group: 1, len: 0.95 },  // rear-right
+    { side: -1, yOff: -7, group: 0, len: 1.0, name: 'FL' },
+    { side: 1,  yOff: -7, group: 1, len: 1.0, name: 'FR' },
+    { side: -1, yOff: 0,  group: 1, len: 1.15, name: 'ML' },
+    { side: 1,  yOff: 0,  group: 0, len: 1.15, name: 'MR' },
+    { side: -1, yOff: 7,  group: 0, len: 0.95, name: 'RL' },
+    { side: 1,  yOff: 7,  group: 1, len: 0.95, name: 'RR' },
   ];
 
   for (let li = 0; li < legPositions.length; li++) {
     const leg = legPositions[li];
-    const phase = leg.group === 0 ? Math.sin(legPhase) : Math.sin(legPhase + Math.PI);
-    const liftAmt = moving ? Math.max(0, phase) * 4 : 0;
-    const strideAmt = moving ? phase * 5 * leg.len : 0;
+    const phase = leg.group === 0 ? Math.sin(legPhase) : Math.sin(legPhase + PI);
+    const liftAmt = moving ? Math.max(0, phase) * 4.5 : 0;
+    const strideAmt = moving ? phase * 5.5 * leg.len : 0;
     const baseX = leg.side * 9;
     const baseY = leg.yOff;
-
-    // IK-style segment calculation
     const targetX = baseX + leg.side * 18 * leg.len + strideAmt * 0.4;
     const targetY = baseY + 10 - liftAmt;
 
-    // Coxa (first segment, thick, connects to thorax)
+    // Coxa (first segment)
     const coxaLen = 6 * leg.len;
     const coxaAngle = Math.atan2(targetY - baseY, targetX - baseX);
     const coxaEndX = baseX + Math.cos(coxaAngle) * coxaLen;
     const coxaEndY = baseY + Math.sin(coxaAngle) * coxaLen * 0.5;
 
-    // Femur (second segment, medium)
-    const femurLen = 8 * leg.len;
+    // Femur (second segment)
+    const femurLen = 8.5 * leg.len;
     const femurAngle = Math.atan2(targetY - coxaEndY, targetX - coxaEndX);
     const femurEndX = coxaEndX + Math.cos(femurAngle) * femurLen;
     const femurEndY = coxaEndY + Math.sin(femurAngle) * femurLen * 0.6 - liftAmt * 0.3;
 
-    // Tarsus (third segment, thin, reaches to ground)
+    // Tarsus (third segment)
     const tarsusEndX = targetX;
     const tarsusEndY = targetY;
 
     // Leg tip shadow on ground
-    ctx.fillStyle = 'rgba(0,0,0,0.1)';
-    ctx.beginPath(); ctx.arc(tarsusEndX + 1, tarsusEndY + 10 - liftAmt * 0.3, 2, 0, PI2); ctx.fill();
+    ctx.fillStyle = `rgba(0,0,0,${0.08 + liftAmt * 0.005})`;
+    ctx.beginPath(); ctx.arc(tarsusEndX + 1, tarsusEndY + 10 - liftAmt * 0.3, 2.5 - liftAmt * 0.15, 0, PI2); ctx.fill();
 
-    // Draw segments with bezier curves for organic look
     ctx.lineCap = 'round';
 
-    // Coxa segment (thickest)
-    const coxaColor = damaged ? '#3a2510' : '#4a3018';
-    ctx.strokeStyle = coxaColor;
-    ctx.lineWidth = 3.5;
+    // Coxa segment (thickest) with gradient
+    const coxaGrad = ctx.createLinearGradient(baseX, baseY, coxaEndX, coxaEndY);
+    coxaGrad.addColorStop(0, damaged ? '#3a2510' : '#4a3018');
+    coxaGrad.addColorStop(1, damaged ? '#4a2a18' : '#5a3820');
+    ctx.strokeStyle = coxaGrad;
+    ctx.lineWidth = 3.8;
     ctx.beginPath();
     ctx.moveTo(baseX, baseY);
-    ctx.quadraticCurveTo(baseX + leg.side * 3, baseY - 1, coxaEndX, coxaEndY);
+    ctx.quadraticCurveTo(baseX + leg.side * 3, baseY - 1.5, coxaEndX, coxaEndY);
+    ctx.stroke();
+    // Coxa highlight (top edge)
+    ctx.strokeStyle = `rgba(${baseR + 40},${baseG + 20},${baseB + 10},0.15)`;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(baseX, baseY - 1.5);
+    ctx.quadraticCurveTo(baseX + leg.side * 3, baseY - 3, coxaEndX, coxaEndY - 1.5);
     ctx.stroke();
 
-    // Femur segment (medium)
-    ctx.strokeStyle = damaged ? '#4a2a18' : '#5a3a20';
-    ctx.lineWidth = 2.5;
+    // Femur segment (medium) with gradient
+    const femGrad = ctx.createLinearGradient(coxaEndX, coxaEndY, femurEndX, femurEndY);
+    femGrad.addColorStop(0, damaged ? '#4a2a18' : '#5a3a20');
+    femGrad.addColorStop(1, damaged ? '#5a3220' : '#6a4228');
+    ctx.strokeStyle = femGrad;
+    ctx.lineWidth = 2.8;
     ctx.beginPath();
     ctx.moveTo(coxaEndX, coxaEndY);
     ctx.quadraticCurveTo(
-      (coxaEndX + femurEndX) / 2 + leg.side * 2,
-      (coxaEndY + femurEndY) / 2 - 2,
+      (coxaEndX + femurEndX) / 2 + leg.side * 2.5,
+      (coxaEndY + femurEndY) / 2 - 2.5,
       femurEndX, femurEndY
     );
     ctx.stroke();
+    // Femur highlight
+    ctx.strokeStyle = `rgba(${baseR + 30},${baseG + 15},${baseB + 5},0.12)`;
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    ctx.moveTo(coxaEndX, coxaEndY - 1);
+    ctx.quadraticCurveTo(
+      (coxaEndX + femurEndX) / 2 + leg.side * 2,
+      (coxaEndY + femurEndY) / 2 - 3.5,
+      femurEndX, femurEndY - 1
+    );
+    ctx.stroke();
 
-    // Tibia/Tarsus segment (thinnest)
-    ctx.strokeStyle = damaged ? '#5a3a20' : '#6a4a28';
-    ctx.lineWidth = 1.6;
+    // Tibia/Tarsus segment (thinnest) with gradient
+    const tibGrad = ctx.createLinearGradient(femurEndX, femurEndY, tarsusEndX, tarsusEndY);
+    tibGrad.addColorStop(0, damaged ? '#5a3a20' : '#6a4a28');
+    tibGrad.addColorStop(1, damaged ? '#4a3018' : '#5a3a20');
+    ctx.strokeStyle = tibGrad;
+    ctx.lineWidth = 1.8;
     ctx.beginPath();
     ctx.moveTo(femurEndX, femurEndY);
     ctx.quadraticCurveTo(
       (femurEndX + tarsusEndX) / 2,
-      (femurEndY + tarsusEndY) / 2 + 1,
+      (femurEndY + tarsusEndY) / 2 + 1.5,
       tarsusEndX, tarsusEndY
     );
     ctx.stroke();
 
-    // Hair-like spines on femur (2-3 tiny lines)
-    ctx.strokeStyle = 'rgba(90,60,30,0.3)';
-    ctx.lineWidth = 0.5;
-    for (let si = 0; si < 3; si++) {
-      const st = 0.2 + si * 0.3;
+    // Hair-like spines on femur and tibia (5-7 tiny lines)
+    ctx.strokeStyle = `rgba(90,60,30,${damaged ? 0.15 : 0.25})`;
+    ctx.lineWidth = 0.4;
+    for (let si = 0; si < 5; si++) {
+      const st = 0.15 + si * 0.18;
       const spx = lerp(coxaEndX, femurEndX, st);
       const spy = lerp(coxaEndY, femurEndY, st);
+      const spLen = 2 + Math.sin(si * 1.3) * 0.8;
       ctx.beginPath();
       ctx.moveTo(spx, spy);
-      ctx.lineTo(spx + leg.side * 2, spy - 2.5);
+      ctx.lineTo(spx + leg.side * spLen, spy - spLen);
+      ctx.stroke();
+    }
+    for (let si = 0; si < 3; si++) {
+      const st = 0.2 + si * 0.3;
+      const spx = lerp(femurEndX, tarsusEndX, st);
+      const spy = lerp(femurEndY, tarsusEndY, st);
+      ctx.beginPath();
+      ctx.moveTo(spx, spy);
+      ctx.lineTo(spx + leg.side * 1.5, spy - 2);
       ctx.stroke();
     }
 
     // Joint spheres (ball-and-socket appearance)
     // Coxa-femur joint
-    ctx.fillStyle = '#5a4025';
-    ctx.beginPath(); ctx.arc(coxaEndX, coxaEndY, 2.2, 0, PI2); ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,0.1)';
-    ctx.beginPath(); ctx.arc(coxaEndX - 0.5, coxaEndY - 0.5, 1, 0, PI2); ctx.fill();
+    const jGrad1 = ctx.createRadialGradient(coxaEndX - 0.5, coxaEndY - 0.5, 0, coxaEndX, coxaEndY, 2.5);
+    jGrad1.addColorStop(0, '#7a5a35');
+    jGrad1.addColorStop(0.5, '#5a4025');
+    jGrad1.addColorStop(1, '#3a2a15');
+    ctx.fillStyle = jGrad1;
+    ctx.beginPath(); ctx.arc(coxaEndX, coxaEndY, 2.5, 0, PI2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.15)';
+    ctx.beginPath(); ctx.arc(coxaEndX - 0.6, coxaEndY - 0.6, 0.9, 0, PI2); ctx.fill();
+
     // Femur-tarsus joint
-    ctx.fillStyle = '#6a5030';
-    ctx.beginPath(); ctx.arc(femurEndX, femurEndY, 1.7, 0, PI2); ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,0.08)';
+    const jGrad2 = ctx.createRadialGradient(femurEndX - 0.3, femurEndY - 0.3, 0, femurEndX, femurEndY, 2);
+    jGrad2.addColorStop(0, '#7a5a35');
+    jGrad2.addColorStop(0.5, '#6a5030');
+    jGrad2.addColorStop(1, '#4a3520');
+    ctx.fillStyle = jGrad2;
+    ctx.beginPath(); ctx.arc(femurEndX, femurEndY, 2, 0, PI2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.1)';
     ctx.beginPath(); ctx.arc(femurEndX - 0.3, femurEndY - 0.3, 0.7, 0, PI2); ctx.fill();
 
-    // Tiny claws at tip (2 curved hooks)
-    ctx.strokeStyle = '#3a2010';
-    ctx.lineWidth = 0.8;
-    ctx.beginPath();
-    ctx.moveTo(tarsusEndX, tarsusEndY);
-    ctx.quadraticCurveTo(tarsusEndX + leg.side * 1.5, tarsusEndY + 1, tarsusEndX + leg.side * 2, tarsusEndY + 2.5);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(tarsusEndX, tarsusEndY);
-    ctx.quadraticCurveTo(tarsusEndX - leg.side * 0.5, tarsusEndY + 1.5, tarsusEndX - leg.side * 0.5, tarsusEndY + 2.5);
-    ctx.stroke();
+    // Tiny claws at tip (2 curved hooks with metallic shading)
+    for (let ci = 0; ci < 2; ci++) {
+      const clawDir = ci === 0 ? leg.side : -leg.side * 0.5;
+      const clawGrad = ctx.createLinearGradient(tarsusEndX, tarsusEndY, tarsusEndX + clawDir * 2, tarsusEndY + 3);
+      clawGrad.addColorStop(0, '#2a1808');
+      clawGrad.addColorStop(0.5, '#4a3018');
+      clawGrad.addColorStop(1, '#1a0a04');
+      ctx.strokeStyle = clawGrad;
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.moveTo(tarsusEndX, tarsusEndY);
+      ctx.quadraticCurveTo(tarsusEndX + clawDir * 1.8, tarsusEndY + 1.2, tarsusEndX + clawDir * 2.2, tarsusEndY + 3);
+      ctx.stroke();
+      // Claw tip highlight
+      ctx.fillStyle = 'rgba(200,180,140,0.2)';
+      ctx.beginPath(); ctx.arc(tarsusEndX + clawDir * 2.2, tarsusEndY + 3, 0.5, 0, PI2); ctx.fill();
+    }
 
     // Footstep dust when leg strikes ground
     if (moving && liftAmt < 0.3 && phase < -0.85) {
-      for (let di = 0; di < 3; di++) {
-        const dx = tarsusEndX + (Math.random() - 0.5) * 6;
-        const dy = tarsusEndY + 1 + Math.random() * 3;
-        const ds = 1.5 + Math.random() * 2;
-        ctx.fillStyle = `rgba(140,120,80,${0.1 + Math.random() * 0.08})`;
+      for (let di = 0; di < 4; di++) {
+        const dx = tarsusEndX + (Math.random() - 0.5) * 8;
+        const dy = tarsusEndY + 1 + Math.random() * 4;
+        const ds = 1 + Math.random() * 2.5;
+        const dustAlpha = 0.08 + Math.random() * 0.06;
+        ctx.fillStyle = `rgba(140,120,80,${dustAlpha})`;
         ctx.beginPath(); ctx.arc(dx, dy, ds, 0, PI2); ctx.fill();
       }
     }
   }
 
-  // === ABDOMEN (rear body section, large oval with breathing + segments) ===
+  // ==========================================
+  // 4. ABDOMEN (rear body section)
+  // ==========================================
   const abdBreath = 1 + breath * 0.025;
-  const abdW = 12 * abdBreath;
-  const abdH = 14 * abdBreath;
+  const abdW = 12.5 * abdBreath;
+  const abdH = 14.5 * abdBreath;
 
-  // Abdomen base gradient (3D shading)
-  const abdGrad = ctx.createRadialGradient(-4, 0, 2, 3, 6, abdH + 2);
-  abdGrad.addColorStop(0, `rgb(${baseR + 30},${baseG + 20},${baseB + 10})`);
-  abdGrad.addColorStop(0.2, `rgb(${baseR + 10},${baseG + 5},${baseB})`);
-  abdGrad.addColorStop(0.5, `rgb(${baseR - 20},${baseG - 15},${baseB - 10})`);
-  abdGrad.addColorStop(0.8, `rgb(${baseR - 60},${baseG - 50},${baseB - 20})`);
-  abdGrad.addColorStop(1, `rgb(${baseR - 90},${baseG - 70},${baseB - 30})`);
+  // Abdomen base gradient (deep 3D shading)
+  const abdGrad = ctx.createRadialGradient(-4, -1, 1, 3, 7, abdH + 3);
+  abdGrad.addColorStop(0, `rgb(${baseR + 35},${baseG + 25},${baseB + 12})`);
+  abdGrad.addColorStop(0.15, `rgb(${baseR + 15},${baseG + 8},${baseB + 3})`);
+  abdGrad.addColorStop(0.4, `rgb(${baseR},${baseG},${baseB})`);
+  abdGrad.addColorStop(0.65, `rgb(${baseR - 25},${baseG - 20},${baseB - 12})`);
+  abdGrad.addColorStop(0.85, `rgb(${baseR - 55},${baseG - 45},${baseB - 22})`);
+  abdGrad.addColorStop(1, `rgb(${baseR - 85},${baseG - 65},${baseB - 30})`);
   ctx.fillStyle = abdGrad;
   ctx.beginPath(); ctx.ellipse(0, 3, abdW, abdH, 0, 0, PI2); ctx.fill();
 
   // Abdomen outline
-  ctx.strokeStyle = `rgba(40,25,10,0.4)`;
+  ctx.strokeStyle = 'rgba(40,25,10,0.45)';
   ctx.lineWidth = 0.8;
   ctx.beginPath(); ctx.ellipse(0, 3, abdW, abdH, 0, 0, PI2); ctx.stroke();
 
-  // Segment lines (5 horizontal bands with curvature)
-  ctx.lineWidth = 0.6;
-  for (let i = 0; i < 5; i++) {
-    const segY = -5 + i * 4;
-    const segProgress = (i + 1) / 6;
-    const segW = abdW * Math.sin(segProgress * Math.PI) * 0.95;
-    ctx.strokeStyle = `rgba(50,35,15,${0.25 + i * 0.03})`;
+  // Segment lines (6 horizontal bands with curvature and alternating shading)
+  for (let i = 0; i < 6; i++) {
+    const segY = -6 + i * 3.5;
+    const segProgress = (i + 1) / 7;
+    const segW = abdW * Math.sin(segProgress * PI) * 0.95;
+
+    // Alternating segment shading
+    if (i % 2 === 0) {
+      ctx.fillStyle = `rgba(${baseR - 10},${baseG - 8},${baseB - 5},0.08)`;
+      ctx.beginPath();
+      ctx.moveTo(-segW, segY);
+      ctx.quadraticCurveTo(0, segY + 1.5, segW, segY);
+      ctx.lineTo(segW, segY + 3);
+      ctx.quadraticCurveTo(0, segY + 4.5, -segW, segY + 3);
+      ctx.closePath(); ctx.fill();
+    }
+
+    // Segment line
+    ctx.strokeStyle = `rgba(50,35,15,${0.22 + i * 0.03})`;
+    ctx.lineWidth = 0.6;
     ctx.beginPath();
     ctx.moveTo(-segW, segY);
-    ctx.quadraticCurveTo(-segW * 0.3, segY + 1.2, 0, segY + 0.9);
-    ctx.quadraticCurveTo(segW * 0.3, segY + 0.5, segW, segY);
+    ctx.quadraticCurveTo(-segW * 0.3, segY + 1.3, 0, segY + 1);
+    ctx.quadraticCurveTo(segW * 0.3, segY + 0.6, segW, segY);
     ctx.stroke();
   }
 
-  // Subsurface scattering hint (warm glow on edges)
-  ctx.fillStyle = `rgba(${baseR + 50},${baseG + 30},${baseB + 20},0.08)`;
-  ctx.beginPath(); ctx.ellipse(0, 3, abdW + 2, abdH + 2, 0, 0, PI2); ctx.fill();
-
-  // Iridescent sheen (shifts with viewing angle)
-  const iriAngle = facing * Math.PI / 2;
-  const iriShift = Math.sin(iriAngle + time * 0.3);
-  const sheenGrad = ctx.createLinearGradient(-abdW, -abdH, abdW, abdH);
-  sheenGrad.addColorStop(0, `rgba(${130 + iriShift * 40},${160 + iriShift * 20},${200 - iriShift * 30},0.06)`);
-  sheenGrad.addColorStop(0.5, `rgba(${180 + iriShift * 20},${140 - iriShift * 10},${100 + iriShift * 40},0.04)`);
-  sheenGrad.addColorStop(1, 'rgba(100,120,180,0)');
-  ctx.fillStyle = sheenGrad;
-  ctx.beginPath(); ctx.ellipse(0, 3, abdW - 1, abdH - 1, 0, 0, PI2); ctx.fill();
-
-  // Damage cracks on carapace (low HP)
-  if (damaged) {
-    ctx.strokeStyle = `rgba(60,30,10,${0.4 + (critical ? 0.3 : 0)})`;
-    ctx.lineWidth = critical ? 1.2 : 0.8;
-    // Main crack
-    ctx.beginPath();
-    ctx.moveTo(-3, -6);
-    ctx.lineTo(-1, -2);
-    ctx.lineTo(-4, 2);
-    ctx.lineTo(-2, 5);
-    ctx.stroke();
-    // Branch crack
-    ctx.beginPath();
-    ctx.moveTo(-1, -2);
-    ctx.lineTo(2, -1);
-    ctx.lineTo(4, 1);
-    ctx.stroke();
-    if (critical) {
-      // Glowing inner damage
-      ctx.strokeStyle = 'rgba(255,100,50,0.3)';
-      ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(-3, -6); ctx.lineTo(-1, -2); ctx.lineTo(-4, 2); ctx.stroke();
+  // Surface texture dots (chitin microstructure)
+  ctx.fillStyle = 'rgba(60,40,20,0.06)';
+  for (let dy = -10; dy < 12; dy += 2.5) {
+    for (let dx = -9; dx < 9; dx += 2.5) {
+      const off = (Math.floor(dy / 2.5) % 2) * 1.25;
+      const ddx = dx + off;
+      const distFromCenter = Math.hypot(ddx, dy - 3) / Math.max(abdW, abdH);
+      if (distFromCenter < 0.85) {
+        ctx.beginPath(); ctx.arc(ddx, dy, 0.4, 0, PI2); ctx.fill();
+      }
     }
   }
 
-  // === THORAX (middle section, connecting head and abdomen) ===
-  const thoraxGrad = ctx.createRadialGradient(-2, -10, 1, 1, -8, 8);
-  thoraxGrad.addColorStop(0, `rgb(${baseR + 15},${baseG + 10},${baseB + 5})`);
-  thoraxGrad.addColorStop(0.5, `rgb(${baseR - 10},${baseG - 10},${baseB - 5})`);
-  thoraxGrad.addColorStop(1, `rgb(${baseR - 40},${baseG - 30},${baseB - 15})`);
-  ctx.fillStyle = thoraxGrad;
-  ctx.beginPath(); ctx.ellipse(0, -9, 8, 6, 0, 0, PI2); ctx.fill();
-  ctx.strokeStyle = 'rgba(40,25,10,0.3)';
-  ctx.lineWidth = 0.6;
-  ctx.beginPath(); ctx.ellipse(0, -9, 8, 6, 0, 0, PI2); ctx.stroke();
-
-  // Thorax texture - subtle cross-hatching
-  ctx.strokeStyle = 'rgba(60,40,20,0.12)';
-  ctx.lineWidth = 0.4;
-  for (let tx = -6; tx <= 6; tx += 3) {
-    ctx.beginPath(); ctx.moveTo(tx, -13); ctx.lineTo(tx + 2, -5); ctx.stroke();
+  // Spiracle marks (breathing holes along sides)
+  for (let si = 0; si < 4; si++) {
+    const spY = -4 + si * 3.5;
+    for (let ss = -1; ss <= 1; ss += 2) {
+      const spX = ss * (abdW * 0.8 * Math.sin((si + 1) / 5 * PI));
+      ctx.fillStyle = `rgba(30,15,5,${0.2 + Math.sin(time * 2 + si) * 0.05})`;
+      ctx.beginPath(); ctx.ellipse(spX, spY, 1.2, 0.6, ss * 0.3, 0, PI2); ctx.fill();
+      ctx.fillStyle = 'rgba(60,40,20,0.1)';
+      ctx.beginPath(); ctx.ellipse(spX, spY, 0.6, 0.3, ss * 0.3, 0, PI2); ctx.fill();
+    }
   }
 
-  // === ELYTRA (wing covers, layered with hexagonal texture) ===
-  const elytraOpen = moving ? Math.sin(time * 8) * 2 * speedRatio : 0;
-  const elytraBreath = 1 + breath * 0.01;
-  const iriShiftE = Math.sin(facing * 1.57 + time * 0.5) * 20;
+  // Subsurface scattering hint (warm edge glow)
+  ctx.fillStyle = `rgba(${baseR + 60},${baseG + 40},${baseB + 25},0.06)`;
+  ctx.beginPath(); ctx.ellipse(0, 3, abdW + 2.5, abdH + 2.5, 0, 0, PI2); ctx.fill();
+
+  // Iridescent sheen (multi-band rainbow shift)
+  const iriAngle = facing * PI / 2;
+  for (let band = 0; band < 4; band++) {
+    const bandShift = Math.sin(iriAngle + time * 0.3 + band * 0.8);
+    const bandY = -6 + band * 5;
+    const bandW = abdW * Math.sin((band + 1) / 5 * PI) * 0.9;
+    const bandAlpha = 0.04 + Math.abs(bandShift) * 0.03;
+    const r = clamp(130 + bandShift * 50 + band * 15, 60, 240);
+    const g = clamp(160 + bandShift * 25 - band * 5, 60, 240);
+    const b = clamp(200 - bandShift * 35 + band * 10, 60, 240);
+    ctx.fillStyle = `rgba(${r},${g},${b},${bandAlpha})`;
+    ctx.beginPath(); ctx.ellipse(0, bandY, bandW, 3, 0, 0, PI2); ctx.fill();
+  }
+
+  // Damage cracks on carapace
+  if (damaged) {
+    ctx.strokeStyle = `rgba(60,30,10,${0.4 + (critical ? 0.3 : 0)})`;
+    ctx.lineWidth = critical ? 1.3 : 0.9;
+    // Main crack
+    ctx.beginPath();
+    ctx.moveTo(-3, -7); ctx.lineTo(-1, -3); ctx.lineTo(-4, 1); ctx.lineTo(-2, 5); ctx.lineTo(-3, 8);
+    ctx.stroke();
+    // Branch crack
+    ctx.beginPath(); ctx.moveTo(-1, -3); ctx.lineTo(2, -1); ctx.lineTo(5, 1); ctx.stroke();
+    // Second branch
+    ctx.beginPath(); ctx.moveTo(-4, 1); ctx.lineTo(-6, 3); ctx.lineTo(-5, 6); ctx.stroke();
+    if (critical) {
+      ctx.strokeStyle = 'rgba(255,100,50,0.35)';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(-3, -7); ctx.lineTo(-1, -3); ctx.lineTo(-4, 1); ctx.stroke();
+      // Glowing inner damage
+      ctx.fillStyle = 'rgba(255,120,40,0.08)';
+      ctx.beginPath(); ctx.ellipse(-2, -1, 5, 4, 0, 0, PI2); ctx.fill();
+    }
+  }
+
+  // ==========================================
+  // 5. THORAX (middle section)
+  // ==========================================
+  const thoraxGrad = ctx.createRadialGradient(-2, -11, 1, 2, -7, 9);
+  thoraxGrad.addColorStop(0, `rgb(${baseR + 20},${baseG + 12},${baseB + 6})`);
+  thoraxGrad.addColorStop(0.4, `rgb(${baseR - 5},${baseG - 8},${baseB - 3})`);
+  thoraxGrad.addColorStop(0.8, `rgb(${baseR - 35},${baseG - 28},${baseB - 14})`);
+  thoraxGrad.addColorStop(1, `rgb(${baseR - 55},${baseG - 42},${baseB - 20})`);
+  ctx.fillStyle = thoraxGrad;
+  ctx.beginPath(); ctx.ellipse(0, -9, 8.5, 6.5, 0, 0, PI2); ctx.fill();
+  ctx.strokeStyle = 'rgba(40,25,10,0.35)';
+  ctx.lineWidth = 0.6;
+  ctx.beginPath(); ctx.ellipse(0, -9, 8.5, 6.5, 0, 0, PI2); ctx.stroke();
+
+  // Thorax cross-hatch texture
+  ctx.strokeStyle = `rgba(60,40,20,0.1)`;
+  ctx.lineWidth = 0.35;
+  for (let tx = -6; tx <= 6; tx += 2.5) {
+    ctx.beginPath(); ctx.moveTo(tx, -14); ctx.lineTo(tx + 2, -4); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(tx + 5, -14); ctx.lineTo(tx - 1, -4); ctx.stroke();
+  }
+
+  // Wing attachment points
+  for (let ws = -1; ws <= 1; ws += 2) {
+    ctx.fillStyle = `rgba(${baseR - 20},${baseG - 15},${baseB - 8},0.4)`;
+    ctx.beginPath(); ctx.arc(ws * 7, -9, 1.8, 0, PI2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.08)';
+    ctx.beginPath(); ctx.arc(ws * 7 - 0.3, -9.3, 0.7, 0, PI2); ctx.fill();
+  }
+
+  // ==========================================
+  // 6. ELYTRA (wing covers with hexagonal texture)
+  // ==========================================
+  const elytraOpen = moving ? Math.sin(time * 8) * 2.5 * speedRatio : 0;
+  const elytraBreath = 1 + breath * 0.012;
+  const iriShiftE = Math.sin(facing * 1.57 + time * 0.5) * 25;
 
   for (let side = -1; side <= 1; side += 2) {
     ctx.save();
     ctx.translate(side * (-1 - elytraOpen * 0.6), -4);
 
-    // Wing case shape (bezier curves for natural form)
-    const eGrad = ctx.createRadialGradient(side * -3, -4, 1, side * 2, 2, 13);
-    eGrad.addColorStop(0, `rgb(${clamp(baseR + 20 + iriShiftE * side, 60, 230)},${clamp(baseG + 10 - iriShiftE * 0.3 * side, 40, 180)},${clamp(baseB + iriShiftE * 0.5 * side, 20, 130)})`);
-    eGrad.addColorStop(0.3, `rgb(${clamp(baseR - iriShiftE * 0.3, 50, 200)},${clamp(baseG - 10, 40, 150)},${baseB - 5})`);
-    eGrad.addColorStop(0.7, `rgb(${baseR - 40},${baseG - 30},${baseB - 15})`);
-    eGrad.addColorStop(1, `rgb(${baseR - 70},${baseG - 55},${baseB - 25})`);
+    // Wing case shape (bezier curves)
+    const eGrad = ctx.createRadialGradient(side * -3, -4, 0.5, side * 2, 3, 14);
+    const eR = clamp(baseR + 25 + iriShiftE * side, 55, 235);
+    const eG = clamp(baseG + 12 - iriShiftE * 0.3 * side, 35, 185);
+    const eB = clamp(baseB + iriShiftE * 0.5 * side, 15, 135);
+    eGrad.addColorStop(0, `rgb(${eR + 10},${eG + 5},${eB + 3})`);
+    eGrad.addColorStop(0.2, `rgb(${eR},${eG},${eB})`);
+    eGrad.addColorStop(0.5, `rgb(${eR - 25},${eG - 20},${eB - 10})`);
+    eGrad.addColorStop(0.8, `rgb(${eR - 50},${eG - 40},${eB - 20})`);
+    eGrad.addColorStop(1, `rgb(${eR - 75},${eG - 55},${eB - 28})`);
     ctx.fillStyle = eGrad;
 
     ctx.beginPath();
     ctx.moveTo(0, -11);
-    ctx.bezierCurveTo(side * -11, -9, side * -12, 5, side * -5, 9);
-    ctx.bezierCurveTo(side * -2, 10, 0, 9, 0, 9);
+    ctx.bezierCurveTo(side * -12, -10, side * -13, 5, side * -5.5, 9.5);
+    ctx.bezierCurveTo(side * -2, 10.5, 0, 9.5, 0, 9.5);
     ctx.lineTo(0, -11);
     ctx.fill();
 
-    // Elytra outline
-    ctx.strokeStyle = `rgba(40,25,10,0.3)`;
-    ctx.lineWidth = 0.6;
+    ctx.strokeStyle = 'rgba(40,25,10,0.35)';
+    ctx.lineWidth = 0.7;
     ctx.stroke();
 
-    // Hexagonal texture pattern (chitin microstructure)
-    ctx.strokeStyle = `rgba(80,55,20,0.12)`;
-    ctx.lineWidth = 0.3;
-    for (let hy = -9; hy < 8; hy += 2.5) {
-      for (let hx = side === -1 ? -11 : 0; side === -1 ? hx < 0 : hx < 11; hx += 2.5) {
-        const off = (Math.floor(hy / 2.5) % 2) * 1.25;
+    // Hexagonal chitin microstructure
+    ctx.strokeStyle = `rgba(80,55,20,0.1)`;
+    ctx.lineWidth = 0.25;
+    for (let hy = -10; hy < 9; hy += 2.2) {
+      for (let hx = side === -1 ? -12 : 0; side === -1 ? hx < 0 : hx < 12; hx += 2.2) {
+        const off = (Math.floor(hy / 2.2) % 2) * 1.1;
         const hcx = hx + off;
-        const hcy = hy;
-        // Check if inside the wing shape (approximate)
-        const distFromCenter = Math.hypot(hcx - side * -3, hcy) / 10;
-        if (distFromCenter < 1.1) {
+        const distFromCenter = Math.hypot(hcx - side * -3, hy) / 11;
+        if (distFromCenter < 1.05) {
           ctx.beginPath();
           for (let hi = 0; hi < 6; hi++) {
             const ha = hi * PI2 / 6;
-            const px = hcx + Math.cos(ha) * 1.1;
-            const py = hcy + Math.sin(ha) * 1.1;
+            const px = hcx + Math.cos(ha) * 1.0;
+            const py = hy + Math.sin(ha) * 1.0;
             if (hi === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
           }
           ctx.closePath();
           ctx.stroke();
+          // Per-facet iridescent tint
+          const facetHue = Math.sin(time * 0.4 + hcx * 0.5 + hy * 0.3) * 20;
+          const facetAlpha = 0.03 + Math.sin(time * 0.6 + hcx + hy) * 0.015;
+          ctx.fillStyle = `rgba(${clamp(140 + facetHue, 80, 220)},${clamp(160 - facetHue * 0.5, 80, 220)},${clamp(180 + facetHue * 0.8, 80, 220)},${facetAlpha})`;
+          ctx.fill();
         }
       }
     }
 
-    // Specular highlight streak
-    const specAlpha = 0.2 + Math.sin(time * 0.8 + side) * 0.06;
-    ctx.fillStyle = `rgba(255,235,190,${specAlpha})`;
-    ctx.beginPath();
-    ctx.ellipse(side * -5, -5, 4.5, 2.5, side * -0.4, 0, PI2);
-    ctx.fill();
+    // Main specular highlight streak
+    const specAlpha = 0.22 + Math.sin(time * 0.8 + side) * 0.06;
+    const specGrad = ctx.createLinearGradient(side * -8, -7, side * -2, -2);
+    specGrad.addColorStop(0, `rgba(255,245,210,0)`);
+    specGrad.addColorStop(0.3, `rgba(255,245,210,${specAlpha})`);
+    specGrad.addColorStop(0.7, `rgba(255,245,210,${specAlpha * 0.6})`);
+    specGrad.addColorStop(1, `rgba(255,245,210,0)`);
+    ctx.fillStyle = specGrad;
+    ctx.beginPath(); ctx.ellipse(side * -5, -4.5, 5, 2.5, side * -0.4, 0, PI2); ctx.fill();
 
     // Secondary smaller highlight
-    ctx.fillStyle = `rgba(255,245,220,${specAlpha * 0.4})`;
-    ctx.beginPath(); ctx.ellipse(side * -3, 0, 2, 1.2, side * -0.2, 0, PI2); ctx.fill();
+    ctx.fillStyle = `rgba(255,250,230,${specAlpha * 0.35})`;
+    ctx.beginPath(); ctx.ellipse(side * -3, 1, 2.2, 1.3, side * -0.2, 0, PI2); ctx.fill();
+
+    // Edge trim highlight
+    ctx.strokeStyle = `rgba(255,240,200,0.12)`;
+    ctx.lineWidth = 0.5;
+    ctx.beginPath();
+    ctx.moveTo(0, -10);
+    ctx.bezierCurveTo(side * -11, -9, side * -12, 4, side * -5, 9);
+    ctx.stroke();
 
     ctx.restore();
   }
 
-  // === GOSSAMER WINGS (underneath elytra, visible when moving) ===
+  // ==========================================
+  // 7. GOSSAMER WINGS (underneath elytra)
+  // ==========================================
   if (moving && elytraOpen > 0.5) {
-    const wingBuzz = Math.sin(time * 40) * 0.5; // fast vibration
-    const wingAlpha = clamp(elytraOpen / 3, 0, 0.25);
+    const wingBuzz = Math.sin(time * 45) * 0.5;
+    const wingAlpha = clamp(elytraOpen / 3, 0, 0.3);
     for (let ws = -1; ws <= 1; ws += 2) {
       ctx.save();
       ctx.translate(ws * -2, -6);
       ctx.scale(1, 0.7 + wingBuzz * 0.1);
 
-      // Wing membrane (translucent)
-      ctx.fillStyle = `rgba(200,220,240,${wingAlpha})`;
+      // Wing membrane
+      const wingGrad = ctx.createLinearGradient(0, -4, ws * -18, 6);
+      wingGrad.addColorStop(0, `rgba(200,220,240,${wingAlpha})`);
+      wingGrad.addColorStop(0.5, `rgba(180,210,235,${wingAlpha * 0.7})`);
+      wingGrad.addColorStop(1, `rgba(160,200,230,${wingAlpha * 0.3})`);
+      ctx.fillStyle = wingGrad;
       ctx.beginPath();
       ctx.moveTo(0, -4);
-      ctx.bezierCurveTo(ws * -16, -8, ws * -18, 6, ws * -6, 10);
-      ctx.bezierCurveTo(ws * -2, 11, 0, 8, 0, 4);
+      ctx.bezierCurveTo(ws * -16, -9, ws * -19, 7, ws * -6, 11);
+      ctx.bezierCurveTo(ws * -2, 12, 0, 8, 0, 4);
       ctx.fill();
 
-      // Vein network
-      ctx.strokeStyle = `rgba(140,160,180,${wingAlpha * 0.8})`;
-      ctx.lineWidth = 0.3;
+      // Iridescent shimmer on wings
+      const wingIri = ctx.createLinearGradient(0, -4, ws * -15, 5);
+      wingIri.addColorStop(0, `rgba(${200 + Math.sin(time) * 30},${150 + Math.cos(time * 0.7) * 30},${220 + Math.sin(time * 1.3) * 30},${wingAlpha * 0.3})`);
+      wingIri.addColorStop(1, `rgba(180,220,255,0)`);
+      ctx.fillStyle = wingIri;
+      ctx.beginPath();
+      ctx.moveTo(0, -4);
+      ctx.bezierCurveTo(ws * -16, -9, ws * -19, 7, ws * -6, 11);
+      ctx.bezierCurveTo(ws * -2, 12, 0, 8, 0, 4);
+      ctx.fill();
+
+      // Vein network (main + cross veins)
+      ctx.strokeStyle = `rgba(140,160,180,${wingAlpha * 0.9})`;
+      ctx.lineWidth = 0.35;
       // Main vein
       ctx.beginPath();
       ctx.moveTo(0, -2);
-      ctx.quadraticCurveTo(ws * -8, -4, ws * -14, 0);
+      ctx.quadraticCurveTo(ws * -8, -5, ws * -15, 1);
+      ctx.stroke();
+      // Secondary vein
+      ctx.beginPath();
+      ctx.moveTo(0, 1);
+      ctx.quadraticCurveTo(ws * -7, -1, ws * -14, 5);
+      ctx.stroke();
+      // Tertiary vein
+      ctx.beginPath();
+      ctx.moveTo(0, 4);
+      ctx.quadraticCurveTo(ws * -5, 3, ws * -10, 8);
       ctx.stroke();
       // Cross veins
-      for (let vi = 0; vi < 4; vi++) {
-        const vt = 0.2 + vi * 0.2;
-        const vx = lerp(0, ws * -14, vt);
-        const vy = lerp(-2, 0, vt);
+      for (let vi = 0; vi < 6; vi++) {
+        const vt = 0.15 + vi * 0.14;
+        const vx = lerp(0, ws * -15, vt);
+        const vy = lerp(-2, 1, vt);
         ctx.beginPath();
         ctx.moveTo(vx, vy);
-        ctx.lineTo(vx + ws * -2, vy + 5);
+        ctx.lineTo(vx + ws * -1.5, vy + 5 + vi * 0.5);
         ctx.stroke();
       }
 
@@ -9367,43 +10232,74 @@ function renderPlayer() {
     }
   }
 
-  // === HEAD (with compound eyes and mandibles) ===
-  const headBob = moving ? Math.sin(time * 5) * 0.5 : 0;
+  // ==========================================
+  // 8. HEAD (compound eyes, mandibles, antennae)
+  // ==========================================
+  const headBob = moving ? Math.sin(time * 5) * 0.6 : 0;
   const headY = -16 + headBob;
 
-  // Head shape
-  const headGrad = ctx.createRadialGradient(-2, headY - 2, 1, 1, headY + 1, 9);
-  headGrad.addColorStop(0, `rgb(${baseR + 20},${baseG + 15},${baseB + 8})`);
-  headGrad.addColorStop(0.4, `rgb(${baseR},${baseG},${baseB})`);
+  // Head shape (gradient)
+  const headGrad = ctx.createRadialGradient(-2, headY - 2, 0.5, 1, headY + 2, 10);
+  headGrad.addColorStop(0, `rgb(${baseR + 25},${baseG + 18},${baseB + 10})`);
+  headGrad.addColorStop(0.3, `rgb(${baseR + 5},${baseG + 2},${baseB})`);
+  headGrad.addColorStop(0.7, `rgb(${baseR - 20},${baseG - 15},${baseB - 8})`);
   headGrad.addColorStop(1, `rgb(${baseR - 50},${baseG - 40},${baseB - 20})`);
   ctx.fillStyle = headGrad;
-  ctx.beginPath(); ctx.ellipse(0, headY, 7, 6, 0, 0, PI2); ctx.fill();
-  ctx.strokeStyle = 'rgba(40,25,10,0.35)';
+  ctx.beginPath(); ctx.ellipse(0, headY, 7.5, 6.5, 0, 0, PI2); ctx.fill();
+  ctx.strokeStyle = 'rgba(40,25,10,0.4)';
   ctx.lineWidth = 0.6;
-  ctx.beginPath(); ctx.ellipse(0, headY, 7, 6, 0, 0, PI2); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(0, headY, 7.5, 6.5, 0, 0, PI2); ctx.stroke();
 
-  // === COMPOUND EYES (many hexagonal facets) ===
+  // Head texture dots
+  ctx.fillStyle = 'rgba(60,40,20,0.05)';
+  for (let dy = -5; dy < 5; dy += 2) {
+    for (let dx = -5; dx < 5; dx += 2) {
+      if (Math.hypot(dx, dy) < 5.5) {
+        ctx.beginPath(); ctx.arc(dx, headY + dy, 0.3, 0, PI2); ctx.fill();
+      }
+    }
+  }
+
+  // Palps (small mouth appendages)
+  for (let ps = -1; ps <= 1; ps += 2) {
+    ctx.strokeStyle = '#4a3018';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(ps * 1.5, headY + 5);
+    ctx.quadraticCurveTo(ps * 2.5, headY + 6.5, ps * 2, headY + 7.5);
+    ctx.stroke();
+    ctx.fillStyle = '#5a3a20';
+    ctx.beginPath(); ctx.arc(ps * 2, headY + 7.5, 0.6, 0, PI2); ctx.fill();
+  }
+
+  // ==========================================
+  // 8a. COMPOUND EYES (many hexagonal facets)
+  // ==========================================
   for (let eyeSide = -1; eyeSide <= 1; eyeSide += 2) {
-    const eyeX = eyeSide * 4.5;
+    const eyeX = eyeSide * 4.8;
     const eyeY = headY - 1.5;
-    const eyeR = 3.5;
+    const eyeR = 3.8;
 
-    // Eye base (dark)
-    ctx.fillStyle = '#1a0a05';
+    // Eye base
+    const eyeBase = ctx.createRadialGradient(eyeX, eyeY, 0, eyeX, eyeY, eyeR);
+    eyeBase.addColorStop(0, '#1a1005');
+    eyeBase.addColorStop(0.5, '#120a03');
+    eyeBase.addColorStop(1, '#0a0502');
+    ctx.fillStyle = eyeBase;
     ctx.beginPath(); ctx.arc(eyeX, eyeY, eyeR, 0, PI2); ctx.fill();
 
-    // Individual facets (hexagonal compound eye)
-    const facetR = 0.75;
-    for (let fy = -2.5; fy <= 2.5; fy += 1.3) {
-      for (let fx = -2.5; fx <= 2.5; fx += 1.3) {
-        const off = (Math.floor(fy / 1.3) % 2) * 0.65;
+    // Individual hexagonal facets
+    const facetR = 0.72;
+    for (let fy = -3; fy <= 3; fy += 1.2) {
+      for (let fx = -3; fx <= 3; fx += 1.2) {
+        const off = (Math.floor(fy / 1.2) % 2) * 0.6;
         const fcx = fx + off;
         const fDist = Math.hypot(fcx, fy);
-        if (fDist < eyeR - 0.5) {
-          // Each facet slightly different brightness for compound eye look
-          const facetBright = 40 + hash(Math.floor(fx * 10), Math.floor(fy * 10)) * 60;
-          const facetGreen = facetBright + 20 + Math.sin(time * 2 + fx + fy) * 10;
-          ctx.fillStyle = `rgb(${facetBright},${clamp(facetGreen, 0, 255)},${facetBright - 10})`;
+        if (fDist < eyeR - 0.4) {
+          const facetBright = 35 + hash(Math.floor(fx * 10), Math.floor(fy * 10)) * 65;
+          const facetGreen = facetBright + 25 + Math.sin(time * 2.2 + fx * 0.8 + fy * 0.6) * 12;
+          const facetBlue = facetBright * 0.3 + Math.sin(time * 1.5 + fx + fy * 2) * 8;
+          ctx.fillStyle = `rgb(${clamp(facetBright, 20, 120)},${clamp(facetGreen, 40, 160)},${clamp(facetBlue, 10, 80)})`;
           ctx.beginPath();
           for (let hi = 0; hi < 6; hi++) {
             const ha = hi * PI2 / 6;
@@ -9411,205 +10307,297 @@ function renderPlayer() {
             const hpy = eyeY + fy + Math.sin(ha) * facetR;
             if (hi === 0) ctx.moveTo(hpx, hpy); else ctx.lineTo(hpx, hpy);
           }
-          ctx.closePath();
-          ctx.fill();
+          ctx.closePath(); ctx.fill();
+          // Facet border
+          ctx.strokeStyle = 'rgba(10,5,0,0.15)';
+          ctx.lineWidth = 0.15;
+          ctx.stroke();
         }
       }
     }
 
-    // Eye specular highlight
-    ctx.fillStyle = 'rgba(255,255,255,0.25)';
-    ctx.beginPath(); ctx.arc(eyeX - eyeSide * 0.8, eyeY - 1, 1.2, 0, PI2); ctx.fill();
+    // Eye specular highlight (main)
+    const eyeSpec = ctx.createRadialGradient(eyeX - eyeSide * 0.8, eyeY - 1.2, 0, eyeX - eyeSide * 0.8, eyeY - 1.2, 2);
+    eyeSpec.addColorStop(0, 'rgba(255,255,255,0.35)');
+    eyeSpec.addColorStop(0.5, 'rgba(255,255,255,0.1)');
+    eyeSpec.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = eyeSpec;
+    ctx.fillRect(eyeX - 3, eyeY - 3.5, 6, 5);
 
     // Eye rim light
-    ctx.strokeStyle = 'rgba(100,180,80,0.15)';
-    ctx.lineWidth = 0.6;
+    ctx.strokeStyle = `rgba(${100 + orbR},${180 + orbG},${80 + orbB},0.18)`;
+    ctx.lineWidth = 0.7;
     ctx.beginPath(); ctx.arc(eyeX, eyeY, eyeR, 0, PI2); ctx.stroke();
 
-    // Damaged eye (low HP)
+    // Eye glow (subtle ambient)
+    const eyeGlow = ctx.createRadialGradient(eyeX, eyeY, eyeR, eyeX, eyeY, eyeR + 3);
+    eyeGlow.addColorStop(0, `rgba(80,160,60,0.06)`);
+    eyeGlow.addColorStop(1, 'rgba(80,160,60,0)');
+    ctx.fillStyle = eyeGlow;
+    ctx.fillRect(eyeX - eyeR - 3, eyeY - eyeR - 3, (eyeR + 3) * 2, (eyeR + 3) * 2);
+
+    // Damaged eye
     if (critical && eyeSide === 1) {
-      ctx.strokeStyle = 'rgba(200,50,30,0.5)';
-      ctx.lineWidth = 0.8;
-      ctx.beginPath(); ctx.moveTo(eyeX - 2, eyeY - 2); ctx.lineTo(eyeX + 2, eyeY + 2); ctx.stroke();
+      ctx.strokeStyle = 'rgba(200,50,30,0.6)';
+      ctx.lineWidth = 0.9;
+      ctx.beginPath(); ctx.moveTo(eyeX - 2.5, eyeY - 2.5); ctx.lineTo(eyeX + 2.5, eyeY + 2.5); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(eyeX + 2, eyeY - 2); ctx.lineTo(eyeX - 1, eyeY + 2); ctx.stroke();
     }
   }
 
-  // === ANTENNAE (segmented, curling, responsive to direction) ===
+  // ==========================================
+  // 8b. ANTENNAE (segmented, curling)
+  // ==========================================
   const antSway = Math.sin(time * 2.5) * 3;
   const dirOffset = facing === 2 ? -3 : facing === 3 ? 3 : 0;
   const antUp = facing === 1 ? -4 : facing === 0 ? 2 : 0;
 
   for (let as = -1; as <= 1; as += 2) {
-    ctx.strokeStyle = damaged ? '#3a2510' : '#5a3a20';
-    ctx.lineWidth = 1.4;
-    ctx.lineCap = 'round';
+    const antBaseX = as * 3.5;
+    const antBaseY = headY - 5.5;
 
-    // Antenna segments via bezier curve
-    const antBaseX = as * 3;
-    const antBaseY = headY - 5;
-    const antMidX = antBaseX + as * (6 + antSway * 0.3) + dirOffset;
-    const antMidY = antBaseY - 8 + antUp;
-    const antTipX = antMidX + as * (3 + antSway * 0.5) + dirOffset * 0.5;
-    const antTipY = antMidY - 6 + Math.sin(time * 3 + as) * 2;
+    // 8 segments along the antenna
+    let prevX = antBaseX, prevY = antBaseY;
+    const segCount = 8;
+    for (let si = 0; si < segCount; si++) {
+      const t = (si + 1) / segCount;
+      const sway = antSway * t * t;
+      const segX = antBaseX + as * (t * 10 + sway * 0.5) + dirOffset * t;
+      const segY = antBaseY - t * 14 + antUp * t + Math.sin(time * 3 + as + si * 0.5) * t * 2;
 
-    // Main antenna stroke
-    ctx.beginPath();
-    ctx.moveTo(antBaseX, antBaseY);
-    ctx.quadraticCurveTo(antMidX, antMidY, antTipX, antTipY);
-    ctx.stroke();
+      // Segment line with thickness gradient
+      const segThick = 1.6 - t * 1.1;
+      const segColor = damaged ? `rgba(58,37,16,${0.8 - t * 0.3})` : `rgba(90,58,32,${0.9 - t * 0.3})`;
+      ctx.strokeStyle = segColor;
+      ctx.lineWidth = segThick;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(prevX, prevY);
+      ctx.lineTo(segX, segY);
+      ctx.stroke();
 
-    // Segment joints (3 visible bumps along antenna)
-    for (let si = 0; si < 3; si++) {
-      const st = 0.25 + si * 0.25;
-      // Approximate point on quadratic curve
-      const sx = (1 - st) * (1 - st) * antBaseX + 2 * (1 - st) * st * antMidX + st * st * antTipX;
-      const sy = (1 - st) * (1 - st) * antBaseY + 2 * (1 - st) * st * antMidY + st * st * antTipY;
-      ctx.fillStyle = '#6a4a28';
-      ctx.beginPath(); ctx.arc(sx, sy, 0.9, 0, PI2); ctx.fill();
+      // Segment joint
+      if (si > 0 && si < segCount - 1) {
+        ctx.fillStyle = `rgba(106,74,40,${0.6 - t * 0.2})`;
+        ctx.beginPath(); ctx.arc(segX, segY, segThick * 0.5 + 0.3, 0, PI2); ctx.fill();
+      }
+
+      prevX = segX;
+      prevY = segY;
     }
 
     // Tip glow (sensory organ)
-    const tipGlow = ctx.createRadialGradient(antTipX, antTipY, 0, antTipX, antTipY, 5);
-    tipGlow.addColorStop(0, `rgba(${180 + orbR},${200 + orbG},${100 + orbB},0.35)`);
+    const tipGlow = ctx.createRadialGradient(prevX, prevY, 0, prevX, prevY, 6);
+    tipGlow.addColorStop(0, `rgba(${180 + orbR},${200 + orbG},${100 + orbB},0.4)`);
+    tipGlow.addColorStop(0.4, `rgba(${180 + orbR},${200 + orbG},${100 + orbB},0.12)`);
     tipGlow.addColorStop(1, 'rgba(180,200,100,0)');
     ctx.fillStyle = tipGlow;
-    ctx.fillRect(antTipX - 5, antTipY - 5, 10, 10);
-    ctx.fillStyle = `rgba(${200 + orbR},${220 + orbG},${120 + orbB},0.6)`;
-    ctx.beginPath(); ctx.arc(antTipX, antTipY, 1.2, 0, PI2); ctx.fill();
+    ctx.fillRect(prevX - 6, prevY - 6, 12, 12);
+    ctx.fillStyle = `rgba(${210 + orbR},${230 + orbG},${130 + orbB},0.7)`;
+    ctx.beginPath(); ctx.arc(prevX, prevY, 1.4, 0, PI2); ctx.fill();
 
-    // Bent antenna (low HP damage)
+    // Bent antenna (low HP)
     if (damaged && as === -1) {
+      const bendX = antBaseX + as * 5 + dirOffset * 0.5;
+      const bendY = antBaseY - 7 + antUp * 0.5;
       ctx.strokeStyle = 'rgba(90,60,30,0.5)';
       ctx.lineWidth = 1.2;
       ctx.beginPath();
-      ctx.moveTo(antMidX, antMidY);
-      ctx.lineTo(antMidX + as * 2, antMidY + 4); // droops down
+      ctx.moveTo(bendX, bendY);
+      ctx.lineTo(bendX + as * 2, bendY + 5);
       ctx.stroke();
     }
   }
 
-  // === MANDIBLES (open/close when attacking, animated) ===
-  const mandibleOpen = p.attacking ? Math.sin(time * 15) * 4 + 4 : 1 + Math.sin(time * 1.5) * 0.5;
-  const mandY = headY + 4;
+  // ==========================================
+  // 8c. MANDIBLES (serrated, animated)
+  // ==========================================
+  const mandibleOpen = p.attacking ? Math.sin(time * 15) * 4.5 + 4.5 : 1 + Math.sin(time * 1.5) * 0.5;
+  const mandY = headY + 4.5;
 
   for (let ms = -1; ms <= 1; ms += 2) {
-    ctx.strokeStyle = '#3a2010';
-    ctx.lineWidth = 2;
+    // Main mandible shape
+    const mandGrad = ctx.createLinearGradient(ms * 2, mandY, ms * (3 + mandibleOpen), mandY + 5);
+    mandGrad.addColorStop(0, '#3a2010');
+    mandGrad.addColorStop(0.5, '#4a2818');
+    mandGrad.addColorStop(1, '#2a1508');
+    ctx.strokeStyle = mandGrad;
+    ctx.lineWidth = 2.2;
     ctx.lineCap = 'round';
     ctx.beginPath();
     ctx.moveTo(ms * 2, mandY);
-    ctx.quadraticCurveTo(ms * (3 + mandibleOpen * 0.5), mandY + 2, ms * (2 + mandibleOpen), mandY + 4);
+    ctx.quadraticCurveTo(ms * (3.5 + mandibleOpen * 0.5), mandY + 2.5, ms * (2.5 + mandibleOpen), mandY + 5);
     ctx.stroke();
 
-    // Mandible tip (serrated edge)
-    ctx.fillStyle = '#2a1808';
+    // Inner mandible fill (thicker, darker)
+    ctx.strokeStyle = '#1a0a04';
+    ctx.lineWidth = 1.4;
     ctx.beginPath();
-    ctx.arc(ms * (2 + mandibleOpen), mandY + 4, 1, 0, PI2);
-    ctx.fill();
+    ctx.moveTo(ms * 2.2, mandY + 0.3);
+    ctx.quadraticCurveTo(ms * (3.3 + mandibleOpen * 0.4), mandY + 2.3, ms * (2.3 + mandibleOpen * 0.9), mandY + 4.5);
+    ctx.stroke();
 
-    // Inner mandible ridge
-    ctx.strokeStyle = 'rgba(60,30,10,0.3)';
+    // Serrated inner edge (3-4 tiny teeth)
+    ctx.strokeStyle = 'rgba(60,30,10,0.4)';
     ctx.lineWidth = 0.5;
-    ctx.beginPath();
-    ctx.moveTo(ms * 2.5, mandY + 1);
-    ctx.quadraticCurveTo(ms * (3 + mandibleOpen * 0.3), mandY + 2.5, ms * (2 + mandibleOpen * 0.7), mandY + 3.5);
-    ctx.stroke();
+    for (let ti = 0; ti < 4; ti++) {
+      const tt = 0.2 + ti * 0.2;
+      const tx = lerp(ms * 2.2, ms * (2.5 + mandibleOpen), tt);
+      const ty = lerp(mandY + 0.5, mandY + 5, tt);
+      ctx.beginPath();
+      ctx.moveTo(tx, ty);
+      ctx.lineTo(tx - ms * 1.2, ty + 0.8);
+      ctx.stroke();
+    }
+
+    // Mandible tip
+    ctx.fillStyle = '#2a1808';
+    ctx.beginPath(); ctx.arc(ms * (2.5 + mandibleOpen), mandY + 5, 1.2, 0, PI2); ctx.fill();
+    ctx.fillStyle = 'rgba(200,180,140,0.15)';
+    ctx.beginPath(); ctx.arc(ms * (2.5 + mandibleOpen) - ms * 0.3, mandY + 4.5, 0.4, 0, PI2); ctx.fill();
   }
 
-  // === RIM LIGHT (bright edge highlight for 3D pop) ===
-  ctx.strokeStyle = `rgba(255,240,200,0.12)`;
-  ctx.lineWidth = 1.2;
-  ctx.beginPath(); ctx.ellipse(0, 3, abdW + 0.5, abdH + 0.5, 0, -0.8, 0.8); ctx.stroke();
-  ctx.beginPath(); ctx.ellipse(0, headY, 7.5, 6.5, 0, -1.2, -0.2); ctx.stroke();
+  // ==========================================
+  // 9. RIM LIGHT + SPECULAR + EFFECTS
+  // ==========================================
+  // Rim light (bright edge highlight)
+  ctx.strokeStyle = 'rgba(255,240,200,0.14)';
+  ctx.lineWidth = 1.3;
+  ctx.beginPath(); ctx.ellipse(0, 3, abdW + 0.5, abdH + 0.5, 0, -0.9, 0.9); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(0, headY, 8, 7, 0, -1.3, -0.1); ctx.stroke();
 
-  // === SPECULAR HIGHLIGHT (main body) ===
-  ctx.fillStyle = 'rgba(255,245,220,0.12)';
-  ctx.beginPath(); ctx.ellipse(-3, -1, 5, 3, -0.3, 0, PI2); ctx.fill();
+  // Main specular highlight
+  const mainSpec = ctx.createRadialGradient(-3, -2, 0, -3, -2, 6);
+  mainSpec.addColorStop(0, 'rgba(255,248,225,0.14)');
+  mainSpec.addColorStop(0.5, 'rgba(255,248,225,0.05)');
+  mainSpec.addColorStop(1, 'rgba(255,248,225,0)');
+  ctx.fillStyle = mainSpec;
+  ctx.beginPath(); ctx.ellipse(-3, -1, 6, 3.5, -0.3, 0, PI2); ctx.fill();
 
-  // === ATTACK EFFECTS ===
+  // Attack effects
   if (p.attacking) {
-    // Mandible snap particle burst
     const atkProgress = p.attackTimer;
-    if (atkProgress < 0.15) {
-      // Impact sparks
-      const sparkCount = 6;
+    if (atkProgress < 0.18) {
+      // Impact spark shower
+      const sparkCount = 12;
       for (let si = 0; si < sparkCount; si++) {
         const sa = time * 20 + si * PI2 / sparkCount;
-        const sr = 8 + atkProgress * 50;
+        const sr = 8 + atkProgress * 55;
         const spx = Math.cos(sa) * sr;
         const spy = headY + 5 + Math.sin(sa) * sr * 0.6;
-        ctx.fillStyle = `rgba(255,${200 + si * 10},${80 + si * 20},${0.6 - atkProgress * 3})`;
-        ctx.beginPath(); ctx.arc(spx, spy, 1.5 - atkProgress * 5, 0, PI2); ctx.fill();
+        const sparkSize = 1.8 - atkProgress * 8;
+        if (sparkSize > 0.2) {
+          ctx.fillStyle = `rgba(255,${200 + si * 5},${80 + si * 12},${0.7 - atkProgress * 3})`;
+          ctx.beginPath(); ctx.arc(spx, spy, sparkSize, 0, PI2); ctx.fill();
+          // Spark glow
+          ctx.fillStyle = `rgba(255,220,100,${(0.3 - atkProgress * 1.2) * 0.5})`;
+          ctx.beginPath(); ctx.arc(spx, spy, sparkSize * 2.5, 0, PI2); ctx.fill();
+        }
       }
       // Motion lines
-      ctx.strokeStyle = `rgba(255,220,150,${0.3 - atkProgress * 1.5})`;
-      ctx.lineWidth = 1;
-      for (let mi = 0; mi < 4; mi++) {
-        const mx = (mi - 1.5) * 6;
-        ctx.beginPath(); ctx.moveTo(mx, headY - 2); ctx.lineTo(mx, headY - 10 - atkProgress * 30); ctx.stroke();
+      ctx.strokeStyle = `rgba(255,220,150,${0.35 - atkProgress * 1.5})`;
+      ctx.lineWidth = 1.2;
+      for (let mi = 0; mi < 5; mi++) {
+        const mx = (mi - 2) * 5;
+        ctx.beginPath(); ctx.moveTo(mx, headY - 2); ctx.lineTo(mx, headY - 12 - atkProgress * 35); ctx.stroke();
       }
     }
   }
 
-  // === CHARGE ENERGY SPHERE (growing when charging) ===
+  // Charge energy sphere
   if (p.chargePower > 0) {
     const cp = clamp(p.chargePower, 0, 1);
-    const sphereR = 5 + cp * 15;
-    const sphereY = headY - 8 - cp * 5;
+    const sphereR = 5 + cp * 16;
+    const sphereY = headY - 9 - cp * 6;
     // Outer glow
-    const sGlow = ctx.createRadialGradient(0, sphereY, 0, 0, sphereY, sphereR * 2);
-    sGlow.addColorStop(0, `rgba(${200 + orbR},${180 + orbG},${100 + orbB},${cp * 0.4})`);
-    sGlow.addColorStop(0.5, `rgba(${200 + orbR},${180 + orbG},${100 + orbB},${cp * 0.15})`);
-    sGlow.addColorStop(1, `rgba(200,180,100,0)`);
+    const sGlow = ctx.createRadialGradient(0, sphereY, 0, 0, sphereY, sphereR * 2.5);
+    sGlow.addColorStop(0, `rgba(${200 + orbR},${180 + orbG},${100 + orbB},${cp * 0.35})`);
+    sGlow.addColorStop(0.3, `rgba(${200 + orbR},${180 + orbG},${100 + orbB},${cp * 0.15})`);
+    sGlow.addColorStop(0.7, `rgba(200,180,100,${cp * 0.04})`);
+    sGlow.addColorStop(1, 'rgba(200,180,100,0)');
     ctx.fillStyle = sGlow;
-    ctx.fillRect(-sphereR * 2, sphereY - sphereR * 2, sphereR * 4, sphereR * 4);
-    // Core sphere
+    ctx.fillRect(-sphereR * 2.5, sphereY - sphereR * 2.5, sphereR * 5, sphereR * 5);
+    // Core sphere gradient
     const coreGrad = ctx.createRadialGradient(0, sphereY, 0, 0, sphereY, sphereR);
-    coreGrad.addColorStop(0, `rgba(255,255,240,${cp * 0.8})`);
-    coreGrad.addColorStop(0.4, `rgba(255,${200 + orbG},${100 + orbB},${cp * 0.6})`);
-    coreGrad.addColorStop(1, `rgba(200,150,60,0)`);
+    coreGrad.addColorStop(0, `rgba(255,255,245,${cp * 0.85})`);
+    coreGrad.addColorStop(0.3, `rgba(255,${210 + orbG},${110 + orbB},${cp * 0.65})`);
+    coreGrad.addColorStop(0.7, `rgba(220,${170 + orbG},${70 + orbB},${cp * 0.3})`);
+    coreGrad.addColorStop(1, 'rgba(200,150,60,0)');
     ctx.fillStyle = coreGrad;
     ctx.beginPath(); ctx.arc(0, sphereY, sphereR, 0, PI2); ctx.fill();
+    // Inner swirl pattern
+    if (cp > 0.3) {
+      ctx.strokeStyle = `rgba(255,255,220,${(cp - 0.3) * 0.3})`;
+      ctx.lineWidth = 0.6;
+      for (let swi = 0; swi < 3; swi++) {
+        const swa = time * 4 + swi * PI2 / 3;
+        ctx.beginPath();
+        for (let swt = 0; swt < 20; swt++) {
+          const t = swt / 20;
+          const angle = swa + t * PI * 2;
+          const r = t * sphereR * 0.8;
+          const px = Math.cos(angle) * r;
+          const py = sphereY + Math.sin(angle) * r * 0.5;
+          if (swt === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+    }
     // Electric arcs
     if (cp > 0.5) {
-      ctx.strokeStyle = `rgba(255,255,200,${(cp - 0.5) * 0.6})`;
-      ctx.lineWidth = 0.8;
-      for (let ai = 0; ai < 4; ai++) {
-        const aa = time * 8 + ai * PI2 / 4;
-        const ar = sphereR * 0.8;
+      ctx.strokeStyle = `rgba(255,255,210,${(cp - 0.5) * 0.65})`;
+      ctx.lineWidth = 0.9;
+      for (let ai = 0; ai < 6; ai++) {
+        const aa = time * 8 + ai * PI2 / 6;
+        const ar = sphereR * 0.85;
         ctx.beginPath();
         ctx.moveTo(Math.cos(aa) * ar * 0.3, sphereY + Math.sin(aa) * ar * 0.3);
         const midA = aa + 0.5;
-        ctx.quadraticCurveTo(
-          Math.cos(midA) * ar * 0.8 + Math.sin(time * 15 + ai) * 3,
-          sphereY + Math.sin(midA) * ar * 0.8,
-          Math.cos(aa + 1) * ar,
-          sphereY + Math.sin(aa + 1) * ar
-        );
+        const jitterX = Math.sin(time * 18 + ai * 3) * 4;
+        const jitterY = Math.cos(time * 15 + ai * 2) * 2;
+        ctx.lineTo(Math.cos(midA) * ar * 0.6 + jitterX, sphereY + Math.sin(midA) * ar * 0.6 + jitterY);
+        ctx.lineTo(Math.cos(aa + 1) * ar, sphereY + Math.sin(aa + 1) * ar);
         ctx.stroke();
       }
     }
   }
 
-  // === MOVEMENT BODY BOB ===
-  // Already handled via headBob and walking frame
-
-  // === DAMAGE FLASH (white with red afterimage) ===
+  // Damage flash
   if (p.invincible > 0 && p.invincible < 0.5) {
     ctx.globalCompositeOperation = 'lighter';
-    ctx.fillStyle = `rgba(255,100,80,${p.invincible * 0.3})`;
-    ctx.beginPath(); ctx.ellipse(0, 0, 16, 18, 0, 0, PI2); ctx.fill();
+    ctx.fillStyle = `rgba(255,100,80,${p.invincible * 0.35})`;
+    ctx.beginPath(); ctx.ellipse(0, 0, 18, 20, 0, 0, PI2); ctx.fill();
     ctx.globalCompositeOperation = 'source-over';
   }
 
-  // === CRITICAL HP WARNING PARTICLES ===
+  // Critical HP warning particles
   if (critical) {
-    for (let ci = 0; ci < 3; ci++) {
-      const ca = time * 2 + ci * 2.1;
-      const cx = Math.sin(ca) * 12;
-      const cy = -5 + Math.cos(ca * 0.7) * 8;
-      ctx.fillStyle = `rgba(255,60,30,${0.2 + Math.sin(time * 4 + ci) * 0.1})`;
-      ctx.beginPath(); ctx.arc(cx, cy, 2, 0, PI2); ctx.fill();
+    for (let ci = 0; ci < 5; ci++) {
+      const ca = time * 2 + ci * 1.3;
+      const cx = Math.sin(ca) * 14;
+      const cy = -5 + Math.cos(ca * 0.7) * 10;
+      const cSize = 1.5 + Math.sin(time * 5 + ci) * 0.8;
+      ctx.fillStyle = `rgba(255,60,30,${0.25 + Math.sin(time * 4 + ci) * 0.12})`;
+      ctx.beginPath(); ctx.arc(cx, cy, cSize, 0, PI2); ctx.fill();
+      // Particle glow
+      ctx.fillStyle = `rgba(255,40,20,0.08)`;
+      ctx.beginPath(); ctx.arc(cx, cy, cSize * 3, 0, PI2); ctx.fill();
+    }
+  }
+
+  // Speed lines when moving fast
+  if (moving && speedRatio > 1.5) {
+    ctx.strokeStyle = `rgba(255,255,255,${(speedRatio - 1.5) * 0.08})`;
+    ctx.lineWidth = 0.5;
+    const moveDir = facing === 0 ? 1 : facing === 1 ? -1 : 0;
+    const moveDirX = facing === 2 ? -1 : facing === 3 ? 1 : 0;
+    for (let sli = 0; sli < 4; sli++) {
+      const slx = (sli - 1.5) * 7 - moveDirX * 15;
+      const sly = (sli - 1.5) * 3 - moveDir * 15;
+      ctx.beginPath();
+      ctx.moveTo(slx, sly);
+      ctx.lineTo(slx - moveDirX * 12, sly - moveDir * 12);
+      ctx.stroke();
     }
   }
 
@@ -9617,7 +10605,7 @@ function renderPlayer() {
 }
 
 // ============================================================
-// ULTRA-DETAILED ENEMY RENDERING
+// MEGA-DETAILED ENEMY RENDERING
 // ============================================================
 
 function renderNPCs() {
@@ -10616,9 +11604,11 @@ function renderNPCs() {
 // ULTRA-DETAILED ENEMY RENDERING
 // ============================================================
 function renderEnemies() {
+  const PI2 = Math.PI * 2;
+  const PI = Math.PI;
   for (const e of G.enemies) {
     const sx = e.x - G.camera.x, sy = e.y - G.camera.y;
-    if (sx < -80 || sx > canvas.width + 80 || sy < -80 || sy > canvas.height + 80) continue;
+    if (sx < -90 || sx > canvas.width + 90 || sy < -90 || sy > canvas.height + 90) continue;
 
     const flash = e.flashTimer > 0;
     const hpRatio = e.hp / e.maxHp;
@@ -10629,354 +11619,336 @@ function renderEnemies() {
     const time = G.time;
     const enraged = hpRatio < 0.3;
 
+    // Type classification
+    const tn = (e.type || '').toLowerCase();
+    const isSpider = tn.includes('spider') || tn.includes('scorpion') || tn.includes('tick') || tn.includes('mite');
+    const isBeetle = tn.includes('beetle') || tn.includes('scarab') || tn.includes('weevil');
+    const isFlying = tn.includes('fly') || tn.includes('moth') || tn.includes('butterfly') || tn.includes('bee') || tn.includes('wasp') || tn.includes('dragonfly');
+    const isWorm = tn.includes('worm') || tn.includes('caterpillar') || tn.includes('centipede') || tn.includes('millipede');
+    const isArmored = isBeetle || tn.includes('shell') || tn.includes('armor');
+    const isFast = e.speed > 80;
+
     ctx.save();
     ctx.translate(sx, sy + bob);
-
-    // Shake when enraged
     if (enraged) {
-      ctx.translate(Math.sin(time * 15 + e.x) * 1.5, Math.cos(time * 12 + e.y) * 0.8);
+      ctx.translate(Math.sin(time * 15 + e.x) * 2, Math.cos(time * 12 + e.y) * 1);
     }
 
-    // === 2-LAYER SHADOW ===
-    const shadowPulse = enraged ? 1 + Math.sin(time * 6) * 0.1 : 1;
-    ctx.fillStyle = 'rgba(0,0,0,0.15)';
-    ctx.beginPath(); ctx.ellipse(2, sz + 5 - bob, sz * 1.2 * shadowPulse, sz * 0.38, 0.05, 0, PI2); ctx.fill();
+    // 2-layer shadow
+    const shadowPulse = enraged ? 1 + Math.sin(time * 6) * 0.12 : 1;
+    ctx.fillStyle = 'rgba(0,0,0,0.12)';
+    ctx.beginPath(); ctx.ellipse(2, sz + 5 - bob, sz * 1.3 * shadowPulse, sz * 0.4, 0.05, 0, PI2); ctx.fill();
     ctx.fillStyle = 'rgba(0,0,0,0.3)';
-    ctx.beginPath(); ctx.ellipse(1, sz + 2 - bob, sz * 0.85, sz * 0.26, 0, 0, PI2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(1, sz + 2 - bob, sz * 0.9, sz * 0.28, 0, 0, PI2); ctx.fill();
 
-    // === THREAT AURA (pulsing when near player or enraged) ===
-    if (G.player) {
-      const d = Math.hypot(e.x - G.player.x, e.y - G.player.y);
-      const auraDist = enraged ? 120 + e.size * 3 : 80 + e.size * 2;
-      if (d < auraDist) {
-        const threatAlpha = clamp((1 - d / auraDist) * (enraged ? 0.4 : 0.25), 0, 0.4);
-        const auraR = sz * 2.2 + Math.sin(time * (enraged ? 6 : 4) + e.x) * 4;
-        const aura = ctx.createRadialGradient(0, 0, sz * 0.4, 0, 0, auraR);
-        const auraCol = enraged ? '255,30,20' : '255,80,50';
-        aura.addColorStop(0, `rgba(${auraCol},0)`);
-        aura.addColorStop(0.6, `rgba(${auraCol},${threatAlpha * 0.4})`);
-        aura.addColorStop(1, `rgba(${auraCol},0)`);
-        ctx.fillStyle = aura;
-        ctx.fillRect(-auraR, -auraR, auraR * 2, auraR * 2);
-      }
-    }
-
-    // === ENRAGED FLAMES (low HP) ===
+    // Threat aura
     if (enraged) {
-      for (let fi = 0; fi < 6; fi++) {
-        const fx = Math.sin(time * 7 + fi * 1.5) * sz * 0.6;
-        const fy = -sz * 0.4 - fi * 1.5;
-        const fh = 5 + Math.sin(time * 9 + fi * 2) * 3;
-        const flameGrad = ctx.createLinearGradient(fx, fy, fx, fy - fh);
-        flameGrad.addColorStop(0, `rgba(255,${60 + fi * 15},10,${0.35 - fi * 0.04})`);
-        flameGrad.addColorStop(0.5, `rgba(255,${120 + fi * 10},40,${0.2 - fi * 0.025})`);
-        flameGrad.addColorStop(1, `rgba(255,200,80,0)`);
-        ctx.fillStyle = flameGrad;
-        ctx.beginPath();
-        ctx.moveTo(fx - 2.5, fy);
-        ctx.quadraticCurveTo(fx - 1, fy - fh * 0.6, fx, fy - fh);
-        ctx.quadraticCurveTo(fx + 1, fy - fh * 0.6, fx + 2.5, fy);
-        ctx.fill();
-      }
-      // Ember particles
-      for (let ei = 0; ei < 4; ei++) {
-        const ea = time * 3 + ei * 1.7;
-        const er = sz * 0.8 + Math.sin(ea) * 3;
-        const ex = Math.sin(ea) * er;
-        const ey = -sz * 0.5 - Math.abs(Math.cos(ea * 0.5)) * 8 - ei * 2;
-        ctx.fillStyle = `rgba(255,${150 + ei * 20},50,${0.4 - ei * 0.08})`;
-        ctx.beginPath(); ctx.arc(ex, ey, 1.2, 0, PI2); ctx.fill();
+      const auraR = sz * 2.5 + Math.sin(time * 4) * 5;
+      const auraGrad = ctx.createRadialGradient(0, 0, sz * 0.5, 0, 0, auraR);
+      auraGrad.addColorStop(0, 'rgba(255,30,10,0.08)');
+      auraGrad.addColorStop(0.5, 'rgba(255,30,10,0.03)');
+      auraGrad.addColorStop(1, 'rgba(255,0,0,0)');
+      ctx.fillStyle = auraGrad;
+      ctx.fillRect(-auraR, -auraR, auraR * 2, auraR * 2);
+      // Pulsing rings
+      for (let ri = 0; ri < 3; ri++) {
+        const rr = sz * 1.5 + ri * 6 + Math.sin(time * 5 + ri) * 3;
+        ctx.strokeStyle = `rgba(255,40,20,${0.08 - ri * 0.02})`;
+        ctx.lineWidth = 0.6;
+        ctx.beginPath(); ctx.arc(0, 0, rr, 0, PI2); ctx.stroke();
       }
     }
 
-    // === ANIMATED LEGS (4-6 depending on size, 2-3 segments) ===
-    const legCount = isLarge ? 6 : 4;
-    const legSegs = isLarge ? 3 : 2;
-    const legPhase = time * 5 + e.x * 0.2;
-    const legBaseColor = flash ? '#ddd' : lightenColor(e.color, -30);
-    ctx.lineCap = 'round';
+    // Legs
+    const legCount = isSpider ? 8 : isWorm ? 0 : 6;
+    const legPhaseE = time * 3 + e.x;
+    for (let li = 0; li < legCount; li++) {
+      const side = li % 2 === 0 ? -1 : 1;
+      const yIdx = Math.floor(li / 2);
+      const yOff = -sz * 0.5 + yIdx * (sz / Math.max(1, Math.floor(legCount / 2) - 1));
+      const group = li % 2;
+      const phase = group === 0 ? Math.sin(legPhaseE + li) : Math.sin(legPhaseE + li + PI);
+      const liftAmt = e.moving ? Math.max(0, phase) * 3 : 0;
+      const baseX = side * sz * 0.6;
+      const baseY = yOff;
+      const targetX = baseX + side * sz * 1.2;
+      const targetY = baseY + sz * 0.5 - liftAmt;
+      const midX = (baseX + targetX) / 2 + side * 2;
+      const midY = (baseY + targetY) / 2 - 3;
 
-    for (let i = 0; i < legCount; i++) {
-      const side = i % 2 === 0 ? -1 : 1;
-      const yPos = -sz * 0.5 + (Math.floor(i / 2) / (legCount / 2 - 1 || 1)) * sz;
-      const phase = Math.sin(legPhase + i * Math.PI * 0.5);
-      const liftAmt = Math.max(0, phase) * 3;
-      const strideAmt = phase * 4;
-      const legLen = sz * 0.55;
-
-      // Segment 1 (coxa)
-      const seg1EndX = side * (sz * 0.65 + legLen * 0.35);
-      const seg1EndY = yPos + strideAmt * 0.15;
-      ctx.strokeStyle = legBaseColor;
-      ctx.lineWidth = isLarge ? 2 : 1.5;
-      ctx.beginPath();
-      ctx.moveTo(side * sz * 0.55, yPos);
-      ctx.quadraticCurveTo(side * sz * 0.6, yPos - 1, seg1EndX, seg1EndY);
-      ctx.stroke();
-
-      // Segment 2 (femur)
-      const seg2EndX = seg1EndX + side * legLen * 0.4;
-      const seg2EndY = seg1EndY + strideAmt * 0.3 - liftAmt * 0.5;
+      // Leg with 2 segments
+      ctx.strokeStyle = e.color || '#4a3a2a';
+      ctx.lineWidth = isLarge ? 2 : 1.4;
+      ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(baseX, baseY); ctx.quadraticCurveTo(midX, midY - 1, midX, midY); ctx.stroke();
       ctx.lineWidth = isLarge ? 1.5 : 1;
-      ctx.beginPath();
-      ctx.moveTo(seg1EndX, seg1EndY);
-      ctx.lineTo(seg2EndX, seg2EndY);
-      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(midX, midY); ctx.lineTo(targetX, targetY); ctx.stroke();
 
-      // Segment 3 (tarsus - only for large)
-      if (legSegs >= 3) {
-        const seg3EndX = seg2EndX + side * legLen * 0.25;
-        const seg3EndY = seg2EndY + 2 - liftAmt;
-        ctx.lineWidth = 0.8;
-        ctx.beginPath(); ctx.moveTo(seg2EndX, seg2EndY); ctx.lineTo(seg3EndX, seg3EndY); ctx.stroke();
-        // Joint
-        ctx.fillStyle = flash ? '#ccc' : lightenColor(e.color, -20);
-        ctx.beginPath(); ctx.arc(seg2EndX, seg2EndY, 1.2, 0, PI2); ctx.fill();
-      }
-
-      // Coxa-femur joint
-      ctx.fillStyle = flash ? '#ccc' : lightenColor(e.color, -15);
-      ctx.beginPath(); ctx.arc(seg1EndX, seg1EndY, 1.5, 0, PI2); ctx.fill();
+      // Joint
+      ctx.fillStyle = e.color || '#5a4a3a';
+      ctx.beginPath(); ctx.arc(midX, midY, isLarge ? 1.5 : 1, 0, PI2); ctx.fill();
+      // Claw
+      ctx.strokeStyle = '#2a1a0a';
+      ctx.lineWidth = 0.6;
+      ctx.beginPath(); ctx.moveTo(targetX, targetY); ctx.lineTo(targetX + side * 1.5, targetY + 1.5); ctx.stroke();
     }
 
-    // === BODY (organic bezier shape, type-aware) ===
-    // Determine body style from type name
-    const typeName = (e.type || '').toLowerCase();
-    const isSpiky = typeName.includes('thorn') || typeName.includes('spike') || typeName.includes('stag') || typeName.includes('horn') || typeName.includes('mantis') || typeName.includes('scorpion');
-    const isFast = typeName.includes('dart') || typeName.includes('swift') || typeName.includes('dash') || typeName.includes('flutter') || typeName.includes('skip') || typeName.includes('flea');
-    const isTank = typeName.includes('shell') || typeName.includes('armor') || typeName.includes('iron') || typeName.includes('stone') || typeName.includes('boulder') || typeName.includes('guard');
-
-    // Body gradient
-    const bodyGrad = ctx.createRadialGradient(-sz * 0.2, -sz * 0.25, sz * 0.08, sz * 0.1, sz * 0.15, sz * 1.15);
-    bodyGrad.addColorStop(0, flash ? '#fff' : lightenColor(e.color, 55));
-    bodyGrad.addColorStop(0.25, flash ? '#eee' : lightenColor(e.color, 25));
-    bodyGrad.addColorStop(0.55, flash ? '#ccc' : e.color);
-    bodyGrad.addColorStop(0.8, flash ? '#999' : lightenColor(e.color, -35));
-    bodyGrad.addColorStop(1, flash ? '#777' : lightenColor(e.color, -55));
-    ctx.fillStyle = bodyGrad;
-
-    if (isSpiky) {
-      // Angular body with spines
-      ctx.beginPath();
-      ctx.moveTo(0, -sz * 1.1);
-      ctx.lineTo(sz * 0.5, -sz * 0.7);
-      ctx.lineTo(sz * 0.85, -sz * 0.1);
-      ctx.lineTo(sz * 0.7, sz * 0.5);
-      ctx.lineTo(sz * 0.3, sz * 0.9);
-      ctx.lineTo(-sz * 0.3, sz * 0.9);
-      ctx.lineTo(-sz * 0.7, sz * 0.5);
-      ctx.lineTo(-sz * 0.85, -sz * 0.1);
-      ctx.lineTo(-sz * 0.5, -sz * 0.7);
-      ctx.closePath();
-      ctx.fill();
-      // Spines
-      ctx.strokeStyle = flash ? '#ddd' : lightenColor(e.color, -20);
-      ctx.lineWidth = 1.5;
+    // Body segments for worms
+    if (isWorm) {
       for (let si = 0; si < 5; si++) {
-        const sa = -1 + si * 0.5;
-        const spx = Math.cos(sa) * sz * 0.8;
-        const spy = Math.sin(sa) * sz * 0.6;
-        ctx.beginPath(); ctx.moveTo(spx, spy);
-        ctx.lineTo(spx + Math.cos(sa) * sz * 0.4, spy + Math.sin(sa) * sz * 0.3);
-        ctx.stroke();
+        const segY = -sz + si * sz * 0.5;
+        const segSz = sz * (0.8 + Math.sin(si * 0.5) * 0.15);
+        const segColor = e.color || '#6a5a4a';
+        ctx.fillStyle = segColor;
+        ctx.beginPath(); ctx.ellipse(Math.sin(time * 2 + si) * 2, segY, segSz * 0.8, segSz * 0.5, 0, 0, PI2); ctx.fill();
       }
-    } else if (isFast) {
-      // Sleek streamlined body
-      ctx.beginPath();
-      ctx.moveTo(0, -sz * 1.15);
-      ctx.bezierCurveTo(sz * 0.4, -sz * 1.1, sz * 0.6, -sz * 0.4, sz * 0.5, sz * 0.3);
-      ctx.bezierCurveTo(sz * 0.3, sz * 0.9, -sz * 0.3, sz * 0.9, -sz * 0.5, sz * 0.3);
-      ctx.bezierCurveTo(-sz * 0.6, -sz * 0.4, -sz * 0.4, -sz * 1.1, 0, -sz * 1.15);
-      ctx.fill();
-    } else if (isTank) {
-      // Bulky armored body
-      ctx.beginPath();
-      ctx.moveTo(0, -sz * 0.9);
-      ctx.lineTo(sz * 0.6, -sz * 0.7);
-      ctx.lineTo(sz * 0.9, -sz * 0.1);
-      ctx.lineTo(sz * 0.85, sz * 0.5);
-      ctx.lineTo(sz * 0.5, sz * 0.95);
-      ctx.lineTo(-sz * 0.5, sz * 0.95);
-      ctx.lineTo(-sz * 0.85, sz * 0.5);
-      ctx.lineTo(-sz * 0.9, -sz * 0.1);
-      ctx.lineTo(-sz * 0.6, -sz * 0.7);
-      ctx.closePath();
-      ctx.fill();
-      // Armor plate lines
-      ctx.strokeStyle = `rgba(0,0,0,0.2)`;
-      ctx.lineWidth = 0.8;
-      for (let ai = -2; ai <= 2; ai++) {
-        const ay = ai * sz * 0.25;
-        const aw = sz * (0.75 - Math.abs(ai) * 0.1);
-        ctx.beginPath(); ctx.moveTo(-aw, ay); ctx.lineTo(aw, ay); ctx.stroke();
+    }
+
+    // Main body (non-worm)
+    if (!isWorm) {
+      // Parse color
+      let cr = 100, cg = 80, cb = 60;
+      if (e.color) {
+        const c = (e.color || '').replace('#', '');
+        if (c.length >= 6) {
+          cr = parseInt(c.substring(0, 2), 16) || 100;
+          cg = parseInt(c.substring(2, 4), 16) || 80;
+          cb = parseInt(c.substring(4, 6), 16) || 60;
+        }
       }
-    } else if (isLarge) {
-      // Generic large angular
-      ctx.beginPath();
-      ctx.moveTo(0, -sz);
-      ctx.lineTo(sz * 0.7, -sz * 0.5);
-      ctx.lineTo(sz * 0.8, sz * 0.3);
-      ctx.lineTo(sz * 0.4, sz);
-      ctx.lineTo(-sz * 0.4, sz);
-      ctx.lineTo(-sz * 0.8, sz * 0.3);
-      ctx.lineTo(-sz * 0.7, -sz * 0.5);
-      ctx.closePath();
-      ctx.fill();
-    } else {
-      // Organic bezier body for normal enemies
-      ctx.beginPath();
-      ctx.moveTo(0, -sz);
-      ctx.bezierCurveTo(sz * 0.8, -sz * 0.9, sz, -sz * 0.2, sz * 0.7, sz * 0.5);
-      ctx.bezierCurveTo(sz * 0.5, sz, -sz * 0.5, sz, -sz * 0.7, sz * 0.5);
-      ctx.bezierCurveTo(-sz, -sz * 0.2, -sz * 0.8, -sz * 0.9, 0, -sz);
-      ctx.fill();
-    }
 
-    // Body outline
-    ctx.strokeStyle = `rgba(0,0,0,0.3)`;
-    ctx.lineWidth = 0.7;
-    ctx.stroke();
-
-    // Segment joint line
-    ctx.strokeStyle = `rgba(0,0,0,0.15)`;
-    ctx.lineWidth = 0.5;
-    ctx.beginPath();
-    ctx.moveTo(-sz * 0.5, -sz * 0.1);
-    ctx.quadraticCurveTo(0, -sz * 0.05, sz * 0.5, -sz * 0.1);
-    ctx.stroke();
-    if (isLarge) {
-      ctx.beginPath();
-      ctx.moveTo(-sz * 0.4, sz * 0.3);
-      ctx.quadraticCurveTo(0, sz * 0.35, sz * 0.4, sz * 0.3);
-      ctx.stroke();
-    }
-
-    // Specular highlight
-    ctx.fillStyle = flash ? 'rgba(255,255,255,0.45)' : 'rgba(255,255,255,0.18)';
-    ctx.beginPath(); ctx.ellipse(-sz * 0.2, -sz * 0.4, sz * 0.3, sz * 0.2, -0.3, 0, PI2); ctx.fill();
-
-    // Secondary softer highlight
-    ctx.fillStyle = flash ? 'rgba(255,255,255,0.2)' : 'rgba(255,255,255,0.06)';
-    ctx.beginPath(); ctx.ellipse(sz * 0.15, -sz * 0.1, sz * 0.2, sz * 0.15, 0.2, 0, PI2); ctx.fill();
-
-    // Rim light on body edge
-    ctx.strokeStyle = flash ? 'rgba(255,255,255,0.3)' : `rgba(255,220,180,0.1)`;
-    ctx.lineWidth = 0.8;
-    ctx.beginPath(); ctx.arc(0, 0, sz * 0.9, -2, -1); ctx.stroke();
-
-    // === GLOWING EYES (track player direction) ===
-    let eyeDir = 0;
-    if (G.player) {
-      eyeDir = Math.atan2(G.player.y - e.y, G.player.x - e.x);
-    }
-    const eyeTrackX = Math.cos(eyeDir) * 1.5;
-    const eyeTrackY = Math.sin(eyeDir) * 1;
-    const eyeCount = isLarge ? 4 : 2;
-
-    for (let ei = 0; ei < eyeCount; ei++) {
-      const eyeSpacing = eyeCount === 2 ? (ei === 0 ? -1 : 1) : (ei - (eyeCount - 1) / 2) * 0.7;
-      const ex = eyeSpacing * sz * 0.25 + eyeTrackX;
-      const ey = -sz * 0.55 + eyeTrackY + (eyeCount > 2 ? (ei % 2) * sz * 0.1 : 0);
-      const eyeSize = isLarge ? 2.2 : 1.8;
-
-      // Eye glow bloom
-      const eyeGlow = ctx.createRadialGradient(ex, ey, 0.5, ex, ey, 7);
-      const eyeGlowCol = enraged ? 'rgba(255,30,10,' : hpRatio < 0.5 ? 'rgba(255,150,30,' : 'rgba(255,200,100,';
-      eyeGlow.addColorStop(0, eyeGlowCol + '0.6)');
-      eyeGlow.addColorStop(0.4, eyeGlowCol + '0.2)');
-      eyeGlow.addColorStop(1, eyeGlowCol + '0)');
-      ctx.fillStyle = eyeGlow;
-      ctx.fillRect(ex - 7, ey - 7, 14, 14);
-
-      // Eye dot
-      ctx.fillStyle = enraged ? '#ff2200' : hpRatio < 0.5 ? '#ffaa22' : '#ffdd66';
-      ctx.beginPath(); ctx.arc(ex, ey, eyeSize, 0, PI2); ctx.fill();
-
-      // Eye highlight
-      ctx.fillStyle = '#fff';
-      ctx.beginPath(); ctx.arc(ex - 0.4, ey - 0.4, eyeSize * 0.4, 0, PI2); ctx.fill();
-
-      // Pupil slit (for aggressive look)
-      if (enraged || isSpiky) {
-        ctx.fillStyle = '#220000';
+      // Body shape varies by type
+      if (isArmored) {
+        // Armored: plates
+        const bodyGrad = ctx.createRadialGradient(-2, -sz * 0.1, 1, 2, sz * 0.2, sz);
+        bodyGrad.addColorStop(0, `rgb(${cr + 30},${cg + 20},${cb + 10})`);
+        bodyGrad.addColorStop(0.4, `rgb(${cr},${cg},${cb})`);
+        bodyGrad.addColorStop(0.8, `rgb(${cr - 30},${cg - 25},${cb - 15})`);
+        bodyGrad.addColorStop(1, `rgb(${cr - 50},${cg - 40},${cb - 20})`);
+        ctx.fillStyle = bodyGrad;
+        ctx.beginPath(); ctx.ellipse(0, 0, sz * 0.9, sz, 0, 0, PI2); ctx.fill();
+        // Armor plates
+        ctx.strokeStyle = `rgba(${cr - 30},${cg - 25},${cb - 15},0.4)`;
+        ctx.lineWidth = 0.6;
+        for (let pi = 0; pi < 4; pi++) {
+          const py = -sz * 0.5 + pi * sz * 0.35;
+          const pw = sz * 0.8 * Math.sin((pi + 1) / 5 * PI);
+          ctx.beginPath(); ctx.moveTo(-pw, py); ctx.quadraticCurveTo(0, py + 1.5, pw, py); ctx.stroke();
+        }
+      } else if (isFast) {
+        // Sleek teardrop
+        const bodyGrad = ctx.createRadialGradient(-1, -sz * 0.2, 1, 1, sz * 0.1, sz);
+        bodyGrad.addColorStop(0, `rgb(${cr + 25},${cg + 15},${cb + 8})`);
+        bodyGrad.addColorStop(0.5, `rgb(${cr},${cg},${cb})`);
+        bodyGrad.addColorStop(1, `rgb(${cr - 40},${cg - 30},${cb - 15})`);
+        ctx.fillStyle = bodyGrad;
         ctx.beginPath();
-        ctx.ellipse(ex + eyeTrackX * 0.3, ey + eyeTrackY * 0.2, eyeSize * 0.15, eyeSize * 0.6, 0, 0, PI2);
+        ctx.moveTo(0, -sz * 1.1);
+        ctx.bezierCurveTo(-sz * 0.6, -sz * 0.3, -sz * 0.7, sz * 0.5, 0, sz);
+        ctx.bezierCurveTo(sz * 0.7, sz * 0.5, sz * 0.6, -sz * 0.3, 0, -sz * 1.1);
         ctx.fill();
+      } else {
+        // Default organic body
+        const bodyGrad = ctx.createRadialGradient(-2, -sz * 0.15, 1, 2, sz * 0.15, sz + 2);
+        bodyGrad.addColorStop(0, `rgb(${cr + 25},${cg + 15},${cb + 8})`);
+        bodyGrad.addColorStop(0.3, `rgb(${cr},${cg},${cb})`);
+        bodyGrad.addColorStop(0.7, `rgb(${cr - 25},${cg - 20},${cb - 10})`);
+        bodyGrad.addColorStop(1, `rgb(${cr - 45},${cg - 35},${cb - 18})`);
+        ctx.fillStyle = bodyGrad;
+        ctx.beginPath(); ctx.ellipse(0, 0, sz * 0.75, sz, 0, 0, PI2); ctx.fill();
       }
-    }
 
-    // === ATTACK TELEGRAPH ===
-    if (e.aiState === 'chase' && G.player) {
-      const d = Math.hypot(e.x - G.player.x, e.y - G.player.y);
-      if (d < (e.range || 40) * 0.6) {
-        const telAlpha = Math.sin(time * 10) * 0.18 + 0.18;
-        // Pulsing warning ring
-        ctx.strokeStyle = `rgba(255,80,40,${telAlpha})`;
-        ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(0, 0, sz + 5, 0, PI2); ctx.stroke();
-        // Motion lines (wind-up)
-        ctx.strokeStyle = `rgba(255,100,50,${telAlpha * 0.6})`;
-        ctx.lineWidth = 0.8;
-        const atkDir = Math.atan2(G.player.y - e.y, G.player.x - e.x);
-        for (let mi = -1; mi <= 1; mi++) {
-          const mx = Math.cos(atkDir + mi * 0.3) * (sz + 2);
-          const my = Math.sin(atkDir + mi * 0.3) * (sz + 2);
+      // Body outline
+      ctx.strokeStyle = `rgba(${cr - 50},${cg - 40},${cb - 25},0.35)`;
+      ctx.lineWidth = 0.7;
+      ctx.beginPath(); ctx.ellipse(0, 0, sz * 0.75, sz, 0, 0, PI2); ctx.stroke();
+
+      // Rim light
+      ctx.strokeStyle = `rgba(${cr + 50},${cg + 40},${cb + 25},0.1)`;
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.ellipse(0, 0, sz * 0.76, sz + 0.5, 0, -1, 0.5); ctx.stroke();
+
+      // Specular
+      ctx.fillStyle = `rgba(255,250,230,0.1)`;
+      ctx.beginPath(); ctx.ellipse(-sz * 0.2, -sz * 0.3, sz * 0.3, sz * 0.2, -0.3, 0, PI2); ctx.fill();
+
+      // Segment texture
+      ctx.strokeStyle = `rgba(${cr - 20},${cg - 15},${cb - 10},0.15)`;
+      ctx.lineWidth = 0.4;
+      for (let si = 0; si < 3; si++) {
+        const sy2 = -sz * 0.4 + si * sz * 0.4;
+        const sw = sz * 0.65 * Math.sin((si + 1) / 4 * PI);
+        ctx.beginPath(); ctx.moveTo(-sw, sy2); ctx.quadraticCurveTo(0, sy2 + 1, sw, sy2); ctx.stroke();
+      }
+
+      // Eyes tracking player
+      const dirToPlayer = G.player ? Math.atan2(G.player.y - e.y, G.player.x - e.x) : 0;
+      for (let eSide = -1; eSide <= 1; eSide += 2) {
+        const eyeBaseX = eSide * sz * 0.4;
+        const eyeBaseY = -sz * 0.6;
+        const eyeTrackX = Math.cos(dirToPlayer) * 1;
+        const eyeTrackY = Math.sin(dirToPlayer) * 0.5;
+        const eyeSize = isLarge ? 2.5 : 1.8;
+
+        // Eye socket
+        ctx.fillStyle = '#0a0505';
+        ctx.beginPath(); ctx.arc(eyeBaseX, eyeBaseY, eyeSize, 0, PI2); ctx.fill();
+        // Iris
+        const irisColor = enraged ? `rgb(255,60,30)` : `rgb(${cr + 50},${cg + 80},${cb})`;
+        ctx.fillStyle = irisColor;
+        ctx.beginPath(); ctx.arc(eyeBaseX + eyeTrackX, eyeBaseY + eyeTrackY, eyeSize * 0.65, 0, PI2); ctx.fill();
+        // Pupil
+        const pupilW = isSpider || enraged ? eyeSize * 0.15 : eyeSize * 0.3;
+        ctx.fillStyle = '#000';
+        ctx.beginPath(); ctx.ellipse(eyeBaseX + eyeTrackX, eyeBaseY + eyeTrackY, pupilW, eyeSize * 0.4, 0, 0, PI2); ctx.fill();
+        // Highlight
+        ctx.fillStyle = 'rgba(255,255,255,0.4)';
+        ctx.beginPath(); ctx.arc(eyeBaseX - 0.5, eyeBaseY - 0.5, eyeSize * 0.25, 0, PI2); ctx.fill();
+        // Eye glow
+        const eyeGlow = ctx.createRadialGradient(eyeBaseX, eyeBaseY, eyeSize, eyeBaseX, eyeBaseY, eyeSize * 2.5);
+        eyeGlow.addColorStop(0, enraged ? 'rgba(255,40,20,0.12)' : `rgba(${cr + 50},${cg + 80},${cb},0.06)`);
+        eyeGlow.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = eyeGlow;
+        ctx.fillRect(eyeBaseX - eyeSize * 3, eyeBaseY - eyeSize * 3, eyeSize * 6, eyeSize * 6);
+      }
+
+      // Mouth / mandibles (large enemies)
+      if (isLarge || isSpider) {
+        const mandOpen = e.attacking ? 3 + Math.sin(time * 12) * 2 : 1;
+        for (let ms = -1; ms <= 1; ms += 2) {
+          ctx.strokeStyle = `rgb(${cr - 40},${cg - 30},${cb - 20})`;
+          ctx.lineWidth = 1.5;
           ctx.beginPath();
-          ctx.moveTo(mx, my);
-          ctx.lineTo(mx + Math.cos(atkDir) * 8, my + Math.sin(atkDir) * 8);
+          ctx.moveTo(ms * 1, -sz * 0.3);
+          ctx.quadraticCurveTo(ms * (2 + mandOpen), -sz * 0.15, ms * (1.5 + mandOpen), -sz * 0.05 + 2);
           ctx.stroke();
         }
       }
+
+      // Wings for flying types
+      if (isFlying) {
+        const wingBuzz = Math.sin(time * 30 + e.x) * 3;
+        for (let ws = -1; ws <= 1; ws += 2) {
+          ctx.fillStyle = `rgba(${cr + 60},${cg + 60},${cb + 80},0.15)`;
+          ctx.beginPath();
+          ctx.moveTo(ws * 2, -sz * 0.3);
+          ctx.bezierCurveTo(ws * sz * 1.5, -sz * 0.8 + wingBuzz, ws * sz * 1.2, -sz * 0.1, ws * 3, sz * 0.2);
+          ctx.fill();
+          // Wing veins
+          ctx.strokeStyle = `rgba(${cr + 40},${cg + 40},${cb + 60},0.08)`;
+          ctx.lineWidth = 0.3;
+          ctx.beginPath(); ctx.moveTo(ws * 2, -sz * 0.3); ctx.lineTo(ws * sz, -sz * 0.5 + wingBuzz * 0.5); ctx.stroke();
+        }
+      }
+
+      // Spines for spiky types
+      if (tn.includes('thorn') || tn.includes('spike') || tn.includes('hornet') || tn.includes('wasp')) {
+        for (let spi = 0; spi < 6; spi++) {
+          const spa = spi * PI2 / 6 + 0.3;
+          const spx = Math.cos(spa) * sz * 0.7;
+          const spy = Math.sin(spa) * sz * 0.7;
+          const spLen = sz * 0.4;
+          ctx.strokeStyle = `rgb(${cr - 20},${cg - 15},${cb - 10})`;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(spx, spy);
+          ctx.lineTo(spx + Math.cos(spa) * spLen, spy + Math.sin(spa) * spLen);
+          ctx.stroke();
+        }
+      }
+
+      // Stinger for bee/wasp/scorpion
+      if (tn.includes('bee') || tn.includes('wasp') || tn.includes('scorpion')) {
+        ctx.strokeStyle = '#2a1a0a';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(0, sz * 0.9);
+        ctx.quadraticCurveTo(2, sz * 1.3, 0, sz * 1.5);
+        ctx.stroke();
+        ctx.fillStyle = '#1a0a04';
+        ctx.beginPath(); ctx.arc(0, sz * 1.5, 1, 0, PI2); ctx.fill();
+      }
     }
 
-    // === 3D BEVELED HEALTH BAR ===
-    if (e.hp < e.maxHp) {
-      const barW = Math.max(sz * 2.5, 20);
-      const barH = 5;
+    // Enraged flames
+    if (enraged) {
+      for (let fi = 0; fi < 10; fi++) {
+        const fa = time * 5 + fi * 0.6;
+        const fx = Math.sin(fa + fi) * sz * 0.6;
+        const fy = -sz * 0.5 - fi * 1.5 - Math.abs(Math.sin(fa * 2)) * 5;
+        const fSize = 2 + Math.sin(fa * 3) * 1.5;
+        const flameGrad = ctx.createRadialGradient(fx, fy, 0, fx, fy, fSize);
+        flameGrad.addColorStop(0, `rgba(255,${200 - fi * 15},${50 - fi * 5},0.5)`);
+        flameGrad.addColorStop(1, 'rgba(255,100,0,0)');
+        ctx.fillStyle = flameGrad;
+        ctx.fillRect(fx - fSize, fy - fSize, fSize * 2, fSize * 2);
+      }
+    }
+
+    // Attack telegraph
+    if (e.attacking) {
+      ctx.strokeStyle = `rgba(255,100,50,${0.15 + Math.sin(time * 10) * 0.1})`;
+      ctx.lineWidth = 0.8;
+      for (let mi = 0; mi < 3; mi++) {
+        const mx = (mi - 1) * 5;
+        const my = -sz - 3 - mi * 3;
+        ctx.beginPath(); ctx.moveTo(mx, -sz); ctx.lineTo(mx, my); ctx.stroke();
+      }
+    }
+
+    // Flash damage
+    if (flash) {
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = 'rgba(255,255,255,0.4)';
+      ctx.beginPath(); ctx.ellipse(0, 0, sz, sz, 0, 0, PI2); ctx.fill();
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    // 3D beveled health bar (shown when damaged)
+    if (hpRatio < 1) {
+      const barW = sz * 2.5;
+      const barH = 4;
       const barX = -barW / 2;
-      const barY = -sz - 14;
+      const barY = -sz - 12;
 
-      // Drop shadow
+      // Shadow
       ctx.fillStyle = 'rgba(0,0,0,0.3)';
-      ctx.fillRect(barX + 1, barY + 1, barW + 2, barH + 2);
-
-      // Outer bevel (dark)
-      ctx.fillStyle = '#0a0a0a';
-      ctx.fillRect(barX - 1, barY - 1, barW + 2, barH + 2);
-
-      // Inner background
-      ctx.fillStyle = '#1a1a1a';
+      ctx.fillRect(barX + 1, barY + 1, barW, barH);
+      // Background
+      ctx.fillStyle = '#1a0a05';
       ctx.fillRect(barX, barY, barW, barH);
-
-      // HP fill with gradient
+      // Fill gradient
       const fillW = barW * hpRatio;
-      const hpGrad = ctx.createLinearGradient(barX, barY, barX, barY + barH);
-      const hpCol = hpRatio > 0.5 ? [80, 220, 60] : hpRatio > 0.25 ? [220, 180, 40] : [220, 50, 40];
-      hpGrad.addColorStop(0, `rgb(${hpCol[0] + 50},${hpCol[1] + 50},${hpCol[2] + 30})`);
-      hpGrad.addColorStop(0.3, `rgb(${hpCol[0] + 20},${hpCol[1] + 20},${hpCol[2] + 10})`);
-      hpGrad.addColorStop(0.6, `rgb(${hpCol[0]},${hpCol[1]},${hpCol[2]})`);
-      hpGrad.addColorStop(1, `rgb(${clamp(hpCol[0] - 30, 0, 255)},${clamp(hpCol[1] - 30, 0, 255)},${clamp(hpCol[2] - 20, 0, 255)})`);
-      ctx.fillStyle = hpGrad;
+      const fillGrad = ctx.createLinearGradient(barX, barY, barX, barY + barH);
+      const hpR = enraged ? 255 : clamp(255 - hpRatio * 200, 0, 255);
+      const hpG = clamp(hpRatio * 255, 0, 255);
+      fillGrad.addColorStop(0, `rgb(${hpR + 30},${hpG + 30},20)`);
+      fillGrad.addColorStop(0.5, `rgb(${hpR},${hpG},10)`);
+      fillGrad.addColorStop(1, `rgb(${hpR - 30},${hpG - 20},5)`);
+      ctx.fillStyle = fillGrad;
       ctx.fillRect(barX, barY, fillW, barH);
-
-      // Animated shine sweep
-      const shineX = barX + ((time * 35 + e.x) % (barW + 15)) - 5;
-      ctx.fillStyle = 'rgba(255,255,255,0.22)';
-      ctx.fillRect(clamp(shineX, barX, barX + fillW - 4), barY, 4, barH * 0.45);
-
-      // Top bevel highlight
-      ctx.fillStyle = 'rgba(255,255,255,0.12)';
-      ctx.fillRect(barX, barY, fillW, 1);
-
-      // Bottom bevel dark
-      ctx.fillStyle = 'rgba(0,0,0,0.15)';
-      ctx.fillRect(barX, barY + barH - 1, fillW, 1);
-
-      // Tick marks at 25% and 75%
-      ctx.fillStyle = 'rgba(255,255,255,0.08)';
-      ctx.fillRect(barX + barW * 0.25, barY, 1, barH);
-      ctx.fillRect(barX + barW * 0.5, barY, 1, barH);
-      ctx.fillRect(barX + barW * 0.75, barY, 1, barH);
+      // Shine sweep
+      const shineX = barX + ((time * 30) % (barW + 10)) - 5;
+      const shineGrad = ctx.createLinearGradient(shineX - 3, 0, shineX + 3, 0);
+      shineGrad.addColorStop(0, 'rgba(255,255,255,0)');
+      shineGrad.addColorStop(0.5, 'rgba(255,255,255,0.15)');
+      shineGrad.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = shineGrad;
+      ctx.fillRect(barX, barY, fillW, barH);
+      // Border
+      ctx.strokeStyle = '#3a2a1a';
+      ctx.lineWidth = 0.8;
+      ctx.strokeRect(barX, barY, barW, barH);
+      // Top bevel
+      ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+      ctx.beginPath(); ctx.moveTo(barX + 1, barY + 1); ctx.lineTo(barX + barW - 1, barY + 1); ctx.stroke();
+      // Tick marks
+      ctx.strokeStyle = 'rgba(0,0,0,0.2)';
+      ctx.lineWidth = 0.5;
+      for (let ti = 1; ti < 4; ti++) {
+        const tx = barX + barW * ti / 4;
+        ctx.beginPath(); ctx.moveTo(tx, barY); ctx.lineTo(tx, barY + barH); ctx.stroke();
+      }
     }
 
     ctx.restore();
@@ -10984,660 +11956,670 @@ function renderEnemies() {
 }
 
 // ============================================================
-// COLOR UTILITY
+// UTILITY
 // ============================================================
 function lightenColor(hex, amt) {
-  if (!hex || typeof hex !== 'string') return '#888888';
-  let col = hex.replace('#', '');
-  if (col.length === 3) col = col[0] + col[0] + col[1] + col[1] + col[2] + col[2];
-  const num = parseInt(col, 16);
-  if (isNaN(num)) return '#888888';
-  const r = clamp(((num >> 16) & 0xff) + amt, 0, 255);
-  const g = clamp(((num >> 8) & 0xff) + amt, 0, 255);
-  const b = clamp((num & 0xff) + amt, 0, 255);
-  return '#' + ((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1);
+  let c = (hex || '#888888').replace('#', '');
+  if (c.length === 3) c = c[0] + c[0] + c[1] + c[1] + c[2] + c[2];
+  const r = clamp((parseInt(c.substring(0, 2), 16) || 0) + amt, 0, 255);
+  const g = clamp((parseInt(c.substring(2, 4), 16) || 0) + amt, 0, 255);
+  const b = clamp((parseInt(c.substring(4, 6), 16) || 0) + amt, 0, 255);
+  return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
 }
 
 // ============================================================
-// ULTRA-DETAILED BOSS RENDERING (epic cinematic presence)
+// MEGA-DETAILED BOSS RENDERING (cinematic presence)
 // ============================================================
 function renderBoss() {
   const b = G.boss;
   if (!b) return;
   const sx = b.x - G.camera.x, sy = b.y - G.camera.y;
-  if (sx < -150 || sx > canvas.width + 150 || sy < -150 || sy > canvas.height + 150) return;
+  if (sx < -160 || sx > canvas.width + 160 || sy < -160 || sy > canvas.height + 160) return;
 
+  const PI2 = Math.PI * 2;
+  const PI = Math.PI;
   const flash = b.flashTimer > 0;
   const hpRatio = b.hp / b.maxHp;
   const stunned = b.phase === 'stunned';
   const phase2 = hpRatio < 0.5;
   const phase3 = hpRatio < 0.25;
-  const breath = 1 + Math.sin(G.time * 1.8) * (phase3 ? 0.1 : 0.04);
+  const breath = 1 + Math.sin(G.time * 1.8) * (phase3 ? 0.12 : 0.045);
   const sz = b.size * breath;
   const time = G.time;
 
+  // Parse orb color
+  let oc = (b.orbColor || '#ffaa00').replace('#', '');
+  if (oc.length === 3) oc = oc[0] + oc[0] + oc[1] + oc[1] + oc[2] + oc[2];
+  const ocR = parseInt(oc.substring(0, 2), 16) || 200;
+  const ocG = parseInt(oc.substring(2, 4), 16) || 150;
+  const ocB = parseInt(oc.substring(4, 6), 16) || 50;
+
   ctx.save();
   ctx.translate(sx, sy);
-
-  // Phase 3 screen shake (subtle translation)
   if (phase3 && !stunned) {
-    ctx.translate(Math.sin(time * 12) * 2, Math.cos(time * 10) * 1.5);
+    ctx.translate(Math.sin(time * 12) * 2.5, Math.cos(time * 10) * 2);
   }
 
-  // === 3-LAYER SHADOW WITH GROUND EFFECTS ===
-  ctx.fillStyle = 'rgba(0,0,0,0.1)';
-  ctx.beginPath(); ctx.ellipse(6, sz + 12, sz * 1.6, sz * 0.55, 0.1, 0, PI2); ctx.fill();
+  // ==========================================
+  // 1. 3-LAYER SHADOW WITH GROUND CRACKS
+  // ==========================================
+  // Outer
+  const outerS = ctx.createRadialGradient(6, sz + 12, 2, 6, sz + 12, sz * 1.8);
+  outerS.addColorStop(0, 'rgba(0,0,0,0.12)');
+  outerS.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = outerS;
+  ctx.beginPath(); ctx.ellipse(6, sz + 12, sz * 1.8, sz * 0.6, 0.1, 0, PI2); ctx.fill();
+  // Mid
   ctx.fillStyle = 'rgba(0,0,0,0.22)';
-  ctx.beginPath(); ctx.ellipse(3, sz + 7, sz * 1.2, sz * 0.42, 0.05, 0, PI2); ctx.fill();
-  ctx.fillStyle = 'rgba(0,0,0,0.42)';
-  ctx.beginPath(); ctx.ellipse(1, sz + 3, sz * 0.9, sz * 0.32, 0, 0, PI2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(3, sz + 7, sz * 1.3, sz * 0.45, 0.05, 0, PI2); ctx.fill();
+  // Core
+  const coreS = ctx.createRadialGradient(1, sz + 3, 1, 1, sz + 3, sz);
+  coreS.addColorStop(0, 'rgba(0,0,0,0.45)');
+  coreS.addColorStop(0.7, 'rgba(0,0,0,0.2)');
+  coreS.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = coreS;
+  ctx.beginPath(); ctx.ellipse(1, sz + 3, sz, sz * 0.35, 0, 0, PI2); ctx.fill();
 
-  // === GROUND CRACK PATTERN (phase 3) ===
-  if (phase3) {
-    const groundPulse = Math.sin(time * 6) * 0.15 + 0.25;
-    const groundR = sz * 3 + Math.sin(time * 3) * 12;
-
-    // Ground glow
-    const gfx = ctx.createRadialGradient(0, sz * 0.5, sz * 0.3, 0, sz * 0.5, groundR);
-    gfx.addColorStop(0, `rgba(255,50,20,${groundPulse * 0.35})`);
-    gfx.addColorStop(0.4, `rgba(200,30,10,${groundPulse * 0.15})`);
-    gfx.addColorStop(0.7, `rgba(150,20,10,${groundPulse * 0.05})`);
-    gfx.addColorStop(1, 'rgba(100,10,5,0)');
-    ctx.fillStyle = gfx;
-    ctx.beginPath(); ctx.ellipse(0, sz * 0.5, groundR, groundR * 0.4, 0, 0, PI2); ctx.fill();
-
-    // Crack lines radiating from center
-    for (let ci = 0; ci < 12; ci++) {
-      const ca = ci * PI2 / 12 + time * 0.2;
-      const crLen = sz * 1.5 + Math.sin(time * 2 + ci * 1.3) * 8;
-      ctx.strokeStyle = `rgba(255,${80 + Math.sin(time * 3 + ci) * 40},20,${groundPulse * 0.6})`;
-      ctx.lineWidth = 1.2 + Math.sin(time * 4 + ci) * 0.5;
+  // Ground crack network
+  if (phase2) {
+    const crackIntensity = phase3 ? 0.6 : 0.3;
+    ctx.strokeStyle = `rgba(${ocR},${ocG},${ocB},${crackIntensity})`;
+    ctx.lineWidth = phase3 ? 1.5 : 0.8;
+    for (let ci = 0; ci < 14; ci++) {
+      const ca = ci * PI2 / 14 + hash(ci, 0) * 0.4;
+      const crLen = sz * 1.2 + hash(ci, 1) * sz * 0.8;
       ctx.beginPath();
-      ctx.moveTo(Math.cos(ca) * sz * 0.4, sz * 0.5 + Math.sin(ca) * sz * 0.15);
-      // Jagged crack with midpoints
-      const midX = Math.cos(ca) * crLen * 0.5 + Math.sin(time * 5 + ci) * 3;
-      const midY = sz * 0.5 + Math.sin(ca) * crLen * 0.2;
-      ctx.lineTo(midX, midY);
-      ctx.lineTo(Math.cos(ca) * crLen, sz * 0.5 + Math.sin(ca) * crLen * 0.35);
+      let cx = 0, cy = sz + 3;
+      ctx.moveTo(cx, cy);
+      for (let seg = 0; seg < 5; seg++) {
+        const t = (seg + 1) / 5;
+        cx = Math.cos(ca) * crLen * t + (hash(ci, seg + 2) - 0.5) * 6;
+        cy = sz + 3 + Math.sin(ca) * crLen * t * 0.3 + (hash(ci, seg + 7) - 0.5) * 4;
+        ctx.lineTo(cx, cy);
+      }
       ctx.stroke();
       // Branch cracks
-      if (ci % 3 === 0) {
-        ctx.lineWidth = 0.6;
-        ctx.beginPath();
-        ctx.moveTo(midX, midY);
-        ctx.lineTo(midX + Math.cos(ca + 0.5) * crLen * 0.3, midY + Math.sin(ca + 0.5) * crLen * 0.1);
+      if (ci % 2 === 0) {
+        const branchA = ca + (hash(ci, 20) - 0.5) * 1.2;
+        const branchLen = crLen * 0.4;
+        const bx = Math.cos(ca) * crLen * 0.5;
+        const by = sz + 3 + Math.sin(ca) * crLen * 0.15;
+        ctx.beginPath(); ctx.moveTo(bx, by);
+        ctx.lineTo(bx + Math.cos(branchA) * branchLen, by + Math.sin(branchA) * branchLen * 0.3);
         ctx.stroke();
       }
     }
-  }
-
-  // === RED MIST / ENERGY FIELD (phase 2+) ===
-  if (phase2) {
-    const mistAlpha = phase3 ? 0.15 : 0.07;
-    for (let mi = 0; mi < 8; mi++) {
-      const mx = Math.sin(time * 1.5 + mi * 1.3) * sz * 1.2;
-      const my = Math.cos(time * 1.2 + mi * 1.7) * sz * 0.7;
-      const mr = 10 + Math.sin(time * 2 + mi) * 4;
-      const mg = ctx.createRadialGradient(mx, my, 0, mx, my, mr);
-      mg.addColorStop(0, `rgba(200,30,30,${mistAlpha})`);
-      mg.addColorStop(1, 'rgba(200,30,30,0)');
-      ctx.fillStyle = mg;
-      ctx.beginPath(); ctx.arc(mx, my, mr, 0, PI2); ctx.fill();
+    // Crack glow
+    if (phase3) {
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.strokeStyle = `rgba(${ocR},${ocG},${ocB},0.15)`;
+      ctx.lineWidth = 4;
+      for (let ci = 0; ci < 8; ci++) {
+        const ca = ci * PI2 / 8;
+        const crLen = sz * 0.8;
+        ctx.beginPath();
+        ctx.moveTo(0, sz + 3);
+        ctx.lineTo(Math.cos(ca) * crLen, sz + 3 + Math.sin(ca) * crLen * 0.3);
+        ctx.stroke();
+      }
+      ctx.globalCompositeOperation = 'source-over';
     }
   }
 
-  // === ORBITING ENERGY PARTICLES ===
-  const particleCount = phase3 ? 16 : phase2 ? 12 : 8;
-  const orbitSpeed = phase3 ? 4.5 : phase2 ? 3 : 1.8;
-  const orbitR = sz * 1.6 + (phase3 ? Math.sin(time * 5) * 10 : 0);
-  const orbCol = b.orbColor || '#aaaaff';
-  const orbColR = parseInt(orbCol.replace('#', '').substring(0, 2), 16) || 180;
-  const orbColG = parseInt(orbCol.replace('#', '').substring(2, 4), 16) || 180;
-  const orbColB = parseInt(orbCol.replace('#', '').substring(4, 6), 16) || 255;
-
-  for (let i = 0; i < particleCount; i++) {
-    const angle = time * orbitSpeed + i * PI2 / particleCount;
-    const chaotic = phase3 ? Math.sin(time * 8 + i * 3) * 8 : phase2 ? Math.sin(time * 4 + i * 2) * 3 : 0;
-    const vertOff = Math.sin(angle * 2 + time) * (phase3 ? 6 : 3);
-    const px = Math.cos(angle) * (orbitR + chaotic);
-    const py = Math.sin(angle) * (orbitR * 0.5 + chaotic * 0.5) + vertOff;
-    const pSize = 2.5 + Math.sin(time * 3 + i) * 1;
-
-    // Particle outer glow
-    const pGlow = ctx.createRadialGradient(px, py, 0, px, py, 10);
-    const pR = phase3 ? 255 : phase2 ? clamp(orbColR + 50, 0, 255) : orbColR;
-    const pG = phase3 ? 80 : phase2 ? clamp(orbColG - 20, 0, 255) : orbColG;
-    const pB = phase3 ? 40 : phase2 ? clamp(orbColB - 40, 0, 255) : orbColB;
-    pGlow.addColorStop(0, `rgba(${pR},${pG},${pB},0.7)`);
-    pGlow.addColorStop(0.4, `rgba(${pR},${pG},${pB},0.25)`);
-    pGlow.addColorStop(1, `rgba(${pR},${pG},${pB},0)`);
-    ctx.fillStyle = pGlow;
-    ctx.fillRect(px - 10, py - 10, 20, 20);
-
-    // Particle core (white hot center)
-    ctx.fillStyle = `rgba(255,255,255,0.85)`;
-    ctx.beginPath(); ctx.arc(px, py, pSize, 0, PI2); ctx.fill();
-
-    // Trail
-    const trailLen = phase3 ? 5 : 3;
-    for (let ti = 1; ti <= trailLen; ti++) {
-      const tAngle = angle - ti * 0.12;
-      const tx = Math.cos(tAngle) * orbitR;
-      const ty = Math.sin(tAngle) * orbitR * 0.5;
-      ctx.fillStyle = `rgba(${pR},${pG},${pB},${0.35 / ti})`;
-      ctx.beginPath(); ctx.arc(tx, ty, pSize * (1 - ti * 0.15), 0, PI2); ctx.fill();
+  // Ground pulse rings (phase 2+)
+  if (phase2) {
+    const ringCount = phase3 ? 4 : 2;
+    for (let ri = 0; ri < ringCount; ri++) {
+      const rPhase = (time * 2 + ri * 1.5) % 4;
+      const rr = sz + rPhase * sz * 0.8;
+      const rAlpha = clamp(0.2 - rPhase * 0.05, 0, 0.2);
+      ctx.strokeStyle = `rgba(${ocR},${ocG},${ocB},${rAlpha})`;
+      ctx.lineWidth = 1.5 - rPhase * 0.3;
+      ctx.beginPath(); ctx.ellipse(0, sz * 0.5, rr, rr * 0.35, 0, 0, PI2); ctx.stroke();
     }
   }
 
-  // === MAIN BODY ===
-  // Inner magma/energy glow (phase 2+)
-  if (phase2) {
-    const innerGlow = ctx.createRadialGradient(0, 0, sz * 0.2, 0, 0, sz);
-    const ig = phase3 ? 0.45 : 0.2;
-    innerGlow.addColorStop(0, `rgba(255,120,30,${ig})`);
-    innerGlow.addColorStop(0.4, `rgba(255,60,10,${ig * 0.6})`);
-    innerGlow.addColorStop(0.7, `rgba(200,40,10,${ig * 0.2})`);
-    innerGlow.addColorStop(1, 'rgba(150,20,5,0)');
-    ctx.fillStyle = innerGlow;
-    ctx.beginPath(); ctx.arc(0, 0, sz, 0, PI2); ctx.fill();
+  // ==========================================
+  // 2. BOSS BODY WITH ARMOR PLATES
+  // ==========================================
+  // Legs (8 for boss)
+  const bossLegPhase = time * 1.5;
+  for (let li = 0; li < 8; li++) {
+    const side = li % 2 === 0 ? -1 : 1;
+    const yIdx = Math.floor(li / 2);
+    const yOff = -sz * 0.6 + yIdx * (sz * 0.4);
+    const phase = li % 2 === 0 ? Math.sin(bossLegPhase + li * 0.8) : Math.sin(bossLegPhase + li * 0.8 + PI);
+    const liftAmt = stunned ? 0 : Math.max(0, phase) * 4;
+    const baseX = side * sz * 0.6;
+    const baseY = yOff;
+    const targetX = baseX + side * sz * 1.5;
+    const targetY = baseY + sz * 0.4 - liftAmt;
+    const midX = (baseX + targetX) / 2 + side * 3;
+    const midY = (baseY + targetY) / 2 - 4;
+
+    ctx.strokeStyle = `rgb(${ocR - 60},${ocG - 40},${ocB - 30})`;
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(baseX, baseY); ctx.quadraticCurveTo(midX, midY - 2, midX, midY); ctx.stroke();
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(midX, midY); ctx.lineTo(targetX, targetY); ctx.stroke();
+    // Joint sphere
+    const jGrad = ctx.createRadialGradient(midX - 0.5, midY - 0.5, 0, midX, midY, 2.5);
+    jGrad.addColorStop(0, `rgb(${ocR},${ocG},${ocB})`);
+    jGrad.addColorStop(1, `rgb(${ocR - 50},${ocG - 40},${ocB - 30})`);
+    ctx.fillStyle = jGrad;
+    ctx.beginPath(); ctx.arc(midX, midY, 2.5, 0, PI2); ctx.fill();
+    // Claws
+    ctx.strokeStyle = '#1a0a04';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(targetX, targetY);
+    ctx.quadraticCurveTo(targetX + side * 2, targetY + 1, targetX + side * 3, targetY + 3);
+    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(targetX, targetY);
+    ctx.lineTo(targetX + side * 1, targetY + 3);
+    ctx.stroke();
   }
 
-  // Armor plates (6 overlapping sections with cracks)
-  const plateCount = 6;
-  for (let pi = 0; pi < plateCount; pi++) {
-    const plateAngle = pi * PI2 / plateCount + (stunned ? Math.sin(time * 8 + pi) * 0.25 : 0);
-    const plateR = sz * 0.88;
-    const plateCx = Math.cos(plateAngle) * sz * 0.15 + (stunned ? Math.sin(time * 6 + pi * 2) * 4 : 0);
-    const plateCy = Math.sin(plateAngle) * sz * 0.15 + (stunned ? Math.cos(time * 6 + pi * 2) * 4 : 0);
-    const platePulse = 1 + Math.sin(time * 2 + pi * 1.2) * (phase3 ? 0.08 : 0.025);
+  // Main body
+  const bodyGrad = ctx.createRadialGradient(-3, -sz * 0.1, 2, 3, sz * 0.2, sz + 5);
+  bodyGrad.addColorStop(0, `rgb(${ocR + 40},${ocG + 25},${ocB + 15})`);
+  bodyGrad.addColorStop(0.2, `rgb(${ocR + 10},${ocG + 5},${ocB})`);
+  bodyGrad.addColorStop(0.5, `rgb(${ocR - 20},${ocG - 15},${ocB - 10})`);
+  bodyGrad.addColorStop(0.8, `rgb(${ocR - 50},${ocG - 40},${ocB - 25})`);
+  bodyGrad.addColorStop(1, `rgb(${ocR - 80},${ocG - 60},${ocB - 35})`);
+  ctx.fillStyle = bodyGrad;
+  ctx.beginPath(); ctx.ellipse(0, 0, sz * 0.9, sz * 1.1, 0, 0, PI2); ctx.fill();
+
+  // Body outline
+  ctx.strokeStyle = `rgba(${ocR - 60},${ocG - 50},${ocB - 30},0.5)`;
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.ellipse(0, 0, sz * 0.9, sz * 1.1, 0, 0, PI2); ctx.stroke();
+
+  // Armor plates (10 around the body)
+  for (let pi = 0; pi < 10; pi++) {
+    const pa = pi * PI2 / 10 + 0.15;
+    const plateX = Math.cos(pa) * sz * 0.65;
+    const plateY = Math.sin(pa) * sz * 0.8;
+    const plateW = sz * 0.35;
+    const plateH = sz * 0.25;
+    const plateAngle = pa + PI / 2;
+
+    ctx.save();
+    ctx.translate(plateX, plateY);
+    ctx.rotate(plateAngle);
 
     // Plate gradient
-    const pGrad = ctx.createRadialGradient(plateCx - sz * 0.15, plateCy - sz * 0.15, sz * 0.05, plateCx, plateCy, plateR * platePulse);
-    pGrad.addColorStop(0, flash ? '#fff' : lightenColor(b.color, 60));
-    pGrad.addColorStop(0.25, flash ? '#eee' : lightenColor(b.color, 30));
-    pGrad.addColorStop(0.55, flash ? '#bbb' : b.color);
-    pGrad.addColorStop(0.85, flash ? '#888' : lightenColor(b.color, -40));
-    pGrad.addColorStop(1, flash ? '#666' : lightenColor(b.color, -60));
+    const pGrad = ctx.createLinearGradient(-plateW / 2, -plateH / 2, plateW / 2, plateH / 2);
+    pGrad.addColorStop(0, `rgb(${ocR + 20},${ocG + 12},${ocB + 8})`);
+    pGrad.addColorStop(0.3, `rgb(${ocR},${ocG},${ocB})`);
+    pGrad.addColorStop(0.7, `rgb(${ocR - 25},${ocG - 20},${ocB - 12})`);
+    pGrad.addColorStop(1, `rgb(${ocR - 45},${ocG - 35},${ocB - 20})`);
     ctx.fillStyle = pGrad;
-
     ctx.beginPath();
-    const aStart = plateAngle - Math.PI / plateCount;
-    const aEnd = plateAngle + Math.PI / plateCount;
-    ctx.moveTo(plateCx, plateCy);
-    ctx.arc(plateCx, plateCy, plateR * platePulse, aStart, aEnd);
-    ctx.closePath();
+    ctx.ellipse(0, 0, plateW, plateH, 0, 0, PI2);
     ctx.fill();
 
     // Plate edge highlight
-    ctx.strokeStyle = `rgba(255,255,255,0.08)`;
-    ctx.lineWidth = 0.5;
-    ctx.beginPath(); ctx.arc(plateCx, plateCy, plateR * platePulse, aStart, aStart + 0.3); ctx.stroke();
+    ctx.strokeStyle = `rgba(${ocR + 40},${ocG + 30},${ocB + 20},0.2)`;
+    ctx.lineWidth = 0.6;
+    ctx.beginPath(); ctx.ellipse(0, 0, plateW, plateH, 0, -PI, 0); ctx.stroke();
+    // Edge shadow
+    ctx.strokeStyle = `rgba(${ocR - 60},${ocG - 50},${ocB - 30},0.25)`;
+    ctx.beginPath(); ctx.ellipse(0, 0, plateW, plateH, 0, 0, PI); ctx.stroke();
 
-    // Plate edge shadow
-    ctx.strokeStyle = `rgba(0,0,0,0.35)`;
-    ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.arc(plateCx, plateCy, plateR * platePulse, aEnd - 0.1, aEnd); ctx.stroke();
-
-    // Crack lines (progressive with damage)
-    const crackIntensity = 1 - hpRatio; // 0 at full HP, 1 at zero
-    if (crackIntensity > 0.2 && pi % (crackIntensity > 0.6 ? 1 : 2) === 0) {
-      const crackAlpha = clamp(crackIntensity * 0.8, 0, 0.7);
-      ctx.strokeStyle = `rgba(255,${phase3 ? 80 : 150},${phase3 ? 20 : 60},${crackAlpha})`;
-      ctx.lineWidth = phase3 ? 1.8 : 1;
-      const crackX = Math.cos(plateAngle) * sz * 0.3;
-      const crackY = Math.sin(plateAngle) * sz * 0.3;
-      const crEnd = sz * (0.3 + crackIntensity * 0.3);
+    // Crack damage (more cracks as HP decreases)
+    const crackCount = Math.floor((1 - hpRatio) * 4);
+    for (let ci = 0; ci < crackCount && ci < 3; ci++) {
+      const cx1 = -plateW * 0.3 + hash(pi, ci) * plateW * 0.6;
+      const cy1 = -plateH * 0.3 + hash(pi, ci + 10) * plateH * 0.6;
+      ctx.strokeStyle = `rgba(20,10,5,${0.3 + ci * 0.1})`;
+      ctx.lineWidth = 0.8;
       ctx.beginPath();
-      ctx.moveTo(crackX, crackY);
-      // Multiple jagged segments
-      const crMid1X = crackX + Math.cos(plateAngle + 0.2) * crEnd * 0.4;
-      const crMid1Y = crackY + Math.sin(plateAngle + 0.2) * crEnd * 0.4;
-      const crMid2X = crMid1X + Math.cos(plateAngle - 0.15) * crEnd * 0.3;
-      const crMid2Y = crMid1Y + Math.sin(plateAngle - 0.15) * crEnd * 0.3;
-      ctx.lineTo(crMid1X, crMid1Y);
-      ctx.lineTo(crMid2X, crMid2Y);
-      ctx.lineTo(crMid2X + Math.cos(plateAngle + 0.4) * crEnd * 0.3, crMid2Y + Math.sin(plateAngle + 0.4) * crEnd * 0.25);
+      ctx.moveTo(cx1, cy1);
+      ctx.lineTo(cx1 + (hash(pi, ci + 20) - 0.5) * plateW * 0.5, cy1 + (hash(pi, ci + 30) - 0.5) * plateH * 0.5);
       ctx.stroke();
-      // Branch crack
-      if (crackIntensity > 0.5) {
-        ctx.lineWidth = 0.6;
+      // Glow through cracks
+      if (phase2) {
+        ctx.strokeStyle = `rgba(${ocR},${ocG},${ocB},${phase3 ? 0.4 : 0.15})`;
+        ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(crMid1X, crMid1Y);
-        ctx.lineTo(crMid1X + Math.cos(plateAngle + 0.8) * crEnd * 0.25, crMid1Y + Math.sin(plateAngle + 0.8) * crEnd * 0.2);
+        ctx.moveTo(cx1, cy1);
+        ctx.lineTo(cx1 + (hash(pi, ci + 20) - 0.5) * plateW * 0.4, cy1 + (hash(pi, ci + 30) - 0.5) * plateH * 0.4);
         ctx.stroke();
       }
+    }
+
+    ctx.restore();
+  }
+
+  // Inner magma/energy glow through body (phase 2+)
+  if (phase2) {
+    const glowIntensity = phase3 ? 0.25 : 0.1;
+    const innerGlow = ctx.createRadialGradient(0, 0, sz * 0.1, 0, 0, sz * 0.9);
+    innerGlow.addColorStop(0, `rgba(${ocR},${ocG},${ocB},${glowIntensity + Math.sin(time * 3) * 0.05})`);
+    innerGlow.addColorStop(0.5, `rgba(${ocR},${ocG},${ocB},${glowIntensity * 0.4})`);
+    innerGlow.addColorStop(1, `rgba(${ocR},${ocG},${ocB},0)`);
+    ctx.fillStyle = innerGlow;
+    ctx.beginPath(); ctx.ellipse(0, 0, sz * 0.85, sz, 0, 0, PI2); ctx.fill();
+  }
+
+  // Orbiting energy particles
+  const orbCount = phase3 ? 16 : phase2 ? 12 : 8;
+  const orbSpeed = phase3 ? 3.5 : phase2 ? 2.5 : 1.5;
+  for (let oi = 0; oi < orbCount; oi++) {
+    const oa = time * orbSpeed + oi * PI2 / orbCount;
+    const orR = sz * 1.1 + Math.sin(time * 2 + oi) * 5 + oi * 0.5;
+    const ox = Math.cos(oa) * orR;
+    const oy = Math.sin(oa) * orR * 0.4;
+    const oSize = 2.5 + Math.sin(time * 4 + oi) * 1;
+
+    // Trail
+    for (let ti = 0; ti < 6; ti++) {
+      const toa = oa - ti * 0.12;
+      const tor = orR - ti * 0.3;
+      const tox = Math.cos(toa) * tor;
+      const toy = Math.sin(toa) * tor * 0.4;
+      ctx.fillStyle = `rgba(${ocR},${ocG},${ocB},${(0.35 - ti * 0.05)})`;
+      ctx.beginPath(); ctx.arc(tox, toy, oSize * (1 - ti * 0.12), 0, PI2); ctx.fill();
+    }
+    // Core
+    ctx.fillStyle = `rgba(${clamp(ocR + 50, 0, 255)},${clamp(ocG + 40, 0, 255)},${clamp(ocB + 30, 0, 255)},0.8)`;
+    ctx.beginPath(); ctx.arc(ox, oy, oSize, 0, PI2); ctx.fill();
+    // Particle glow
+    const pGlow = ctx.createRadialGradient(ox, oy, 0, ox, oy, oSize * 4);
+    pGlow.addColorStop(0, `rgba(${ocR},${ocG},${ocB},0.2)`);
+    pGlow.addColorStop(1, `rgba(${ocR},${ocG},${ocB},0)`);
+    ctx.fillStyle = pGlow;
+    ctx.fillRect(ox - oSize * 4, oy - oSize * 4, oSize * 8, oSize * 8);
+  }
+
+  // Eyes (large, glowing)
+  for (let eSide = -1; eSide <= 1; eSide += 2) {
+    const eyeX = eSide * sz * 0.35;
+    const eyeY = -sz * 0.65;
+    const eyeR = sz * 0.14;
+
+    // Eye socket
+    ctx.fillStyle = '#0a0505';
+    ctx.beginPath(); ctx.arc(eyeX, eyeY, eyeR + 1, 0, PI2); ctx.fill();
+
+    // Eye glow
+    const eyeGrad = ctx.createRadialGradient(eyeX, eyeY, 0, eyeX, eyeY, eyeR);
+    const eyeBright = phase3 ? 1 : phase2 ? 0.7 : 0.5;
+    eyeGrad.addColorStop(0, `rgba(${clamp(ocR + 80, 0, 255)},${clamp(ocG + 60, 0, 255)},${clamp(ocB + 40, 0, 255)},${eyeBright})`);
+    eyeGrad.addColorStop(0.5, `rgba(${ocR},${ocG},${ocB},${eyeBright * 0.6})`);
+    eyeGrad.addColorStop(1, `rgba(${ocR - 30},${ocG - 20},${ocB - 10},0.1)`);
+    ctx.fillStyle = eyeGrad;
+    ctx.beginPath(); ctx.arc(eyeX, eyeY, eyeR, 0, PI2); ctx.fill();
+
+    // Pupil (slit)
+    ctx.fillStyle = '#000';
+    const pupilW = phase3 ? eyeR * 0.1 : eyeR * 0.25;
+    ctx.beginPath(); ctx.ellipse(eyeX, eyeY, pupilW, eyeR * 0.7, 0, 0, PI2); ctx.fill();
+
+    // Specular
+    ctx.fillStyle = 'rgba(255,255,255,0.4)';
+    ctx.beginPath(); ctx.arc(eyeX - eyeR * 0.3, eyeY - eyeR * 0.3, eyeR * 0.2, 0, PI2); ctx.fill();
+
+    // Eye glow aura
+    const eGlow = ctx.createRadialGradient(eyeX, eyeY, eyeR, eyeX, eyeY, eyeR * 4);
+    eGlow.addColorStop(0, `rgba(${ocR},${ocG},${ocB},${phase3 ? 0.2 : 0.08})`);
+    eGlow.addColorStop(1, `rgba(${ocR},${ocG},${ocB},0)`);
+    ctx.fillStyle = eGlow;
+    ctx.fillRect(eyeX - eyeR * 4, eyeY - eyeR * 4, eyeR * 8, eyeR * 8);
+
+    // Phase 3 eye beams
+    if (phase3 && !stunned) {
+      const beamDir = G.player ? Math.atan2(G.player.y - b.y, G.player.x - b.x) : 0;
+      const beamLen = sz * 2;
+      ctx.strokeStyle = `rgba(${ocR},${ocG},${ocB},${0.15 + Math.sin(time * 6) * 0.08})`;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(eyeX, eyeY);
+      ctx.lineTo(eyeX + Math.cos(beamDir) * beamLen, eyeY + Math.sin(beamDir) * beamLen);
+      ctx.stroke();
     }
   }
 
-  // Central body core
-  const coreGrad = ctx.createRadialGradient(-sz * 0.15, -sz * 0.15, sz * 0.08, 0, 0, sz * 0.6);
-  coreGrad.addColorStop(0, flash ? '#fff' : lightenColor(b.color, 50));
-  coreGrad.addColorStop(0.4, flash ? '#ddd' : lightenColor(b.color, 15));
-  coreGrad.addColorStop(1, flash ? '#aaa' : lightenColor(b.color, -25));
-  ctx.fillStyle = coreGrad;
-  ctx.beginPath(); ctx.arc(0, 0, sz * 0.5, 0, PI2); ctx.fill();
-  // Core specular
-  ctx.fillStyle = 'rgba(255,255,255,0.1)';
-  ctx.beginPath(); ctx.ellipse(-sz * 0.1, -sz * 0.15, sz * 0.2, sz * 0.12, -0.3, 0, PI2); ctx.fill();
+  // ==========================================
+  // 3. BOSS-SPECIFIC DETAILS
+  // ==========================================
+  const bossType = (b.type || '').toLowerCase();
 
-  // === BOSS-SPECIFIC VISUAL DETAILS ===
-  const bType = b.type || '';
-  if (bType === 'thornclaw') {
-    // Massive thorned claws extending from body
-    for (let ci = 0; ci < 2; ci++) {
-      const clawSide = ci === 0 ? -1 : 1;
-      const clawAngle = clawSide * 0.6 + Math.sin(time * 1.5) * 0.15;
-      ctx.save();
-      ctx.rotate(clawAngle);
-
-      // Claw arm (thick organic limb)
-      ctx.strokeStyle = flash ? '#ddd' : '#5a2a1a';
+  if (bossType === 'thornclaw') {
+    // 4 massive claws
+    for (let ci = 0; ci < 4; ci++) {
+      const ca = [-0.8, 0.8, -2.3, 2.3][ci];
+      const clawX = Math.cos(ca) * sz * 0.9;
+      const clawY = Math.sin(ca) * sz * 0.9;
+      const clawLen = sz * 0.8;
+      ctx.strokeStyle = '#2a4a0a';
       ctx.lineWidth = 4;
-      ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.moveTo(clawSide * sz * 0.4, -sz * 0.1);
-      ctx.quadraticCurveTo(clawSide * sz * 0.9, -sz * 0.3, clawSide * sz * 1.3, -sz * 0.1);
+      ctx.moveTo(clawX, clawY);
+      ctx.quadraticCurveTo(clawX + Math.cos(ca) * clawLen * 0.5, clawY + Math.sin(ca) * clawLen * 0.5 - 5,
+        clawX + Math.cos(ca) * clawLen, clawY + Math.sin(ca) * clawLen);
       ctx.stroke();
-
-      // Claw pincer
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(clawSide * sz * 1.3, -sz * 0.1);
-      ctx.quadraticCurveTo(clawSide * sz * 1.6, -sz * 0.4, clawSide * sz * 1.5, -sz * 0.6);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(clawSide * sz * 1.3, -sz * 0.1);
-      ctx.quadraticCurveTo(clawSide * sz * 1.6, sz * 0.1, clawSide * sz * 1.5, sz * 0.3);
-      ctx.stroke();
-
-      // Thorns along arm
-      ctx.strokeStyle = flash ? '#ccc' : '#7a3a1a';
-      ctx.lineWidth = 1.5;
+      // Thorns on claw
       for (let ti = 0; ti < 4; ti++) {
-        const tt = 0.2 + ti * 0.2;
-        const tx = lerp(clawSide * sz * 0.4, clawSide * sz * 1.3, tt);
-        const ty = lerp(-sz * 0.1, -sz * 0.1, tt) - 2;
-        ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx + clawSide * 2, ty - 5 - Math.sin(time + ti) * 1); ctx.stroke();
+        const t = 0.2 + ti * 0.2;
+        const tx = lerp(clawX, clawX + Math.cos(ca) * clawLen, t);
+        const ty = lerp(clawY, clawY + Math.sin(ca) * clawLen, t);
+        ctx.strokeStyle = '#1a3a05';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx + 3, ty - 4); ctx.stroke();
       }
-
-      // Plant growth (vines and tiny leaves)
-      ctx.strokeStyle = flash ? 'rgba(200,220,180,0.3)' : 'rgba(80,140,50,0.4)';
-      ctx.lineWidth = 0.8;
-      for (let vi = 0; vi < 3; vi++) {
-        const vx = lerp(clawSide * sz * 0.5, clawSide * sz * 1.1, vi / 3);
-        const vy = -sz * 0.05;
-        ctx.beginPath();
-        ctx.moveTo(vx, vy);
-        ctx.quadraticCurveTo(vx + 3, vy + 5 + Math.sin(time + vi) * 2, vx + 1, vy + 10);
-        ctx.stroke();
-        // Tiny leaf
-        ctx.fillStyle = flash ? 'rgba(200,220,180,0.2)' : 'rgba(80,160,50,0.35)';
-        ctx.beginPath(); ctx.arc(vx + 1, vy + 10, 2, 0, PI2); ctx.fill();
+      // Poison drip
+      const dripPhase = (time * 2 + ci) % 3;
+      if (dripPhase < 1.5) {
+        const dx = clawX + Math.cos(ca) * clawLen;
+        const dy = clawY + Math.sin(ca) * clawLen + dripPhase * 8;
+        ctx.fillStyle = `rgba(80,200,30,${0.5 - dripPhase * 0.3})`;
+        ctx.beginPath(); ctx.ellipse(dx, dy, 1.5, 2 + dripPhase, 0, 0, PI2); ctx.fill();
       }
-
-      ctx.restore();
     }
-
-    // Central thorny spines
-    ctx.strokeStyle = flash ? '#ddd' : '#5a2a1a';
-    ctx.lineWidth = 2.5;
-    ctx.lineCap = 'round';
+    // Vine tendrils from ground
+    for (let vi = 0; vi < 8; vi++) {
+      const va = vi * PI2 / 8 + time * 0.2;
+      const vr = sz * 1.2 + Math.sin(time + vi) * 5;
+      ctx.strokeStyle = `rgba(60,140,20,${0.3 + Math.sin(time * 2 + vi) * 0.1})`;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      const vx = Math.cos(va) * vr;
+      const vy = sz + Math.sin(va) * vr * 0.3;
+      ctx.moveTo(vx, vy);
+      ctx.quadraticCurveTo(vx * 0.5, vy - 10 - Math.sin(time + vi) * 5, vx * 0.3, -sz * 0.3);
+      ctx.stroke();
+      // Leaf on vine
+      ctx.fillStyle = 'rgba(80,160,30,0.3)';
+      const lx = vx * 0.6, ly = vy * 0.4 - 5;
+      ctx.beginPath(); ctx.ellipse(lx, ly, 3, 1.5, va, 0, PI2); ctx.fill();
+    }
+  } else if (bossType === 'stoneshell') {
+    // Rocky texture overlay
+    for (let ri = 0; ri < 15; ri++) {
+      const rx = (hash(ri, 50) - 0.5) * sz * 1.4;
+      const ry = (hash(ri, 51) - 0.5) * sz * 1.8;
+      if (Math.hypot(rx, ry) < sz * 0.85) {
+        ctx.fillStyle = `rgba(120,110,90,${0.1 + hash(ri, 52) * 0.1})`;
+        ctx.beginPath(); ctx.arc(rx, ry, 2 + hash(ri, 53) * 3, 0, PI2); ctx.fill();
+      }
+    }
+    // Gem deposits
+    const gemColors = ['#ff4040', '#40ff40', '#4040ff', '#ffff40', '#ff40ff', '#40ffff'];
+    for (let gi = 0; gi < 6; gi++) {
+      const ga = gi * PI2 / 6 + 0.5;
+      const gx = Math.cos(ga) * sz * 0.5;
+      const gy = Math.sin(ga) * sz * 0.6;
+      const gSize = 3 + hash(gi, 60) * 2;
+      const gGrad = ctx.createRadialGradient(gx - 0.5, gy - 0.5, 0, gx, gy, gSize);
+      gGrad.addColorStop(0, 'rgba(255,255,255,0.6)');
+      gGrad.addColorStop(0.3, gemColors[gi]);
+      gGrad.addColorStop(1, `rgba(0,0,0,0.3)`);
+      ctx.fillStyle = gGrad;
+      ctx.beginPath();
+      ctx.moveTo(gx, gy - gSize); ctx.lineTo(gx + gSize, gy); ctx.lineTo(gx, gy + gSize);
+      ctx.lineTo(gx - gSize, gy); ctx.closePath(); ctx.fill();
+    }
+  } else if (bossType === 'tidejaw') {
+    // Bioluminescent markings
+    ctx.strokeStyle = `rgba(80,180,255,${0.3 + Math.sin(time * 2) * 0.1})`;
+    ctx.lineWidth = 1.5;
+    for (let mi = 0; mi < 6; mi++) {
+      const my = -sz * 0.6 + mi * sz * 0.25;
+      const mw = sz * 0.6 * Math.sin((mi + 1) / 7 * PI);
+      ctx.beginPath(); ctx.moveTo(-mw, my); ctx.quadraticCurveTo(0, my + 2, mw, my); ctx.stroke();
+    }
+    // Water tendrils
+    for (let ti = 0; ti < 10; ti++) {
+      const ta = ti * PI2 / 10 + time * 0.5;
+      const tr = sz * 1.3 + Math.sin(time * 2 + ti) * 5;
+      ctx.strokeStyle = `rgba(60,160,220,${0.2 + Math.sin(time + ti) * 0.08})`;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(ta) * sz * 0.8, Math.sin(ta) * sz * 0.8);
+      ctx.quadraticCurveTo(Math.cos(ta + 0.3) * tr * 0.7, Math.sin(ta + 0.3) * tr * 0.7,
+        Math.cos(ta + 0.5) * tr, Math.sin(ta + 0.5) * tr * 0.4);
+      ctx.stroke();
+    }
+    // Dripping water
+    for (let di = 0; di < 5; di++) {
+      const dripY = sz * 0.8 + ((time * 30 + di * 7) % 20);
+      const dripX = -sz * 0.4 + di * sz * 0.2;
+      ctx.fillStyle = `rgba(100,180,240,${0.3 - (dripY - sz * 0.8) * 0.015})`;
+      ctx.beginPath(); ctx.ellipse(dripX, dripY, 1, 2, 0, 0, PI2); ctx.fill();
+    }
+  } else if (bossType === 'sporeblight') {
+    // Mushroom cap crown
+    const capGrad = ctx.createRadialGradient(0, -sz * 0.7, 2, 0, -sz * 0.7, sz * 0.5);
+    capGrad.addColorStop(0, 'rgba(180,60,180,0.4)');
+    capGrad.addColorStop(0.5, 'rgba(140,40,140,0.3)');
+    capGrad.addColorStop(1, 'rgba(100,20,100,0)');
+    ctx.fillStyle = capGrad;
+    ctx.beginPath(); ctx.ellipse(0, -sz * 0.7, sz * 0.5, sz * 0.3, 0, 0, PI2); ctx.fill();
+    // Spots on cap
     for (let si = 0; si < 8; si++) {
-      const sa = si * PI2 / 8 + Math.sin(time * 0.5) * 0.1;
-      const sLen = sz * 0.5 + Math.sin(time * 2 + si) * 3;
-      ctx.beginPath();
-      ctx.moveTo(Math.cos(sa) * sz * 0.6, Math.sin(sa) * sz * 0.6);
-      ctx.lineTo(Math.cos(sa) * (sz * 0.6 + sLen), Math.sin(sa) * (sz * 0.6 + sLen));
-      ctx.stroke();
-      ctx.fillStyle = flash ? '#eee' : '#8a3a1a';
-      ctx.beginPath(); ctx.arc(Math.cos(sa) * (sz * 0.6 + sLen), Math.sin(sa) * (sz * 0.6 + sLen), 2.5, 0, PI2); ctx.fill();
+      const sx2 = (hash(si, 70) - 0.5) * sz * 0.6;
+      const sy2 = -sz * 0.7 + (hash(si, 71) - 0.5) * sz * 0.3;
+      ctx.fillStyle = `rgba(255,200,255,${0.15 + Math.sin(time * 3 + si) * 0.05})`;
+      ctx.beginPath(); ctx.arc(sx2, sy2, 2 + hash(si, 72), 0, PI2); ctx.fill();
     }
+    // Toxic spore clouds
+    for (let spi = 0; spi < 20; spi++) {
+      const spa = time * 0.5 + spi * 0.3;
+      const spr = sz * 0.8 + spi * 2 + Math.sin(time + spi) * 5;
+      const spx = Math.cos(spa) * spr + Math.sin(time * 0.3 + spi) * 8;
+      const spy = -sz * 0.3 + Math.sin(spa * 0.5) * sz * 0.5 - spi * 1.5;
+      ctx.fillStyle = `rgba(160,80,180,${0.08 + Math.sin(time * 2 + spi) * 0.03})`;
+      ctx.beginPath(); ctx.arc(spx, spy, 4 + Math.sin(time + spi) * 2, 0, PI2); ctx.fill();
+    }
+  } else if (bossType === 'prismfang') {
+    // Crystal formations
+    for (let ci = 0; ci < 8; ci++) {
+      const ca = ci * PI2 / 8 + 0.2;
+      const cx = Math.cos(ca) * sz * 0.7;
+      const cy = Math.sin(ca) * sz * 0.8;
+      const cLen = sz * 0.5 + hash(ci, 80) * sz * 0.3;
+      const cAngle = ca + PI / 4;
 
-  } else if (bType === 'stoneshell') {
-    // Rocky armor plates with gem deposits
-    for (let ri = 0; ri < 8; ri++) {
-      const ra = ri * PI2 / 8 + 0.3;
-      const rx = Math.cos(ra) * sz * 0.45;
-      const ry = Math.sin(ra) * sz * 0.45;
-      const plateSize = 8 + hash(ri, 0) * 5;
-      // Stone plate
-      ctx.fillStyle = flash ? '#ccc' : `rgb(${80 + ri * 6},${76 + ri * 4},${68 + ri * 5})`;
+      // Crystal body
+      const cGrad = ctx.createLinearGradient(cx, cy, cx + Math.cos(cAngle) * cLen, cy + Math.sin(cAngle) * cLen);
+      const hue = (ci * 45 + time * 20) % 360;
+      cGrad.addColorStop(0, `hsla(${hue},80%,70%,0.5)`);
+      cGrad.addColorStop(0.5, `hsla(${hue + 30},80%,50%,0.4)`);
+      cGrad.addColorStop(1, `hsla(${hue + 60},80%,30%,0.2)`);
+      ctx.fillStyle = cGrad;
       ctx.beginPath();
-      ctx.moveTo(rx, ry - plateSize * 0.5);
-      ctx.lineTo(rx + plateSize * 0.6, ry - plateSize * 0.2);
-      ctx.lineTo(rx + plateSize * 0.7, ry + plateSize * 0.4);
-      ctx.lineTo(rx + plateSize * 0.2, ry + plateSize * 0.6);
-      ctx.lineTo(rx - plateSize * 0.3, ry + plateSize * 0.3);
-      ctx.lineTo(rx - plateSize * 0.4, ry - plateSize * 0.2);
-      ctx.closePath();
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineWidth = 0.6; ctx.stroke();
-    }
-    // Gem deposits (3 crystalline formations)
-    for (let gi = 0; gi < 3; gi++) {
-      const ga = gi * PI2 / 3 + 0.5;
-      const gx = Math.cos(ga) * sz * 0.3;
-      const gy = Math.sin(ga) * sz * 0.3;
-      const gemGlow = ctx.createRadialGradient(gx, gy, 0, gx, gy, 8);
-      gemGlow.addColorStop(0, flash ? 'rgba(255,255,255,0.5)' : 'rgba(100,200,255,0.4)');
-      gemGlow.addColorStop(1, 'rgba(100,200,255,0)');
-      ctx.fillStyle = gemGlow; ctx.fillRect(gx - 8, gy - 8, 16, 16);
-      ctx.fillStyle = flash ? '#ddf' : '#8ad8ff';
-      ctx.beginPath();
-      ctx.moveTo(gx, gy - 5); ctx.lineTo(gx + 3, gy); ctx.lineTo(gx, gy + 4);
-      ctx.lineTo(gx - 3, gy); ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = 0.5; ctx.stroke();
-    }
-
-  } else if (bType === 'tidejaw') {
-    // Water tendrils with dripping and bioluminescence
-    for (let ti = 0; ti < 8; ti++) {
-      const ta = ti * PI2 / 8 + time * 0.5;
-      const tLen = sz * 1 + Math.sin(time * 2 + ti) * 5;
-      // Tendril
-      ctx.strokeStyle = flash ? 'rgba(200,220,255,0.6)' : `rgba(60,140,200,${0.35 + Math.sin(time + ti) * 0.1})`;
-      ctx.lineWidth = 2.5 - ti * 0.15;
-      ctx.beginPath();
-      ctx.moveTo(Math.cos(ta) * sz * 0.5, Math.sin(ta) * sz * 0.5);
-      ctx.quadraticCurveTo(
-        Math.cos(ta + 0.5) * (sz * 0.5 + tLen * 0.5) + Math.sin(time * 3 + ti) * 5,
-        Math.sin(ta + 0.5) * (sz * 0.5 + tLen * 0.5),
-        Math.cos(ta + 0.3) * (sz * 0.5 + tLen),
-        Math.sin(ta + 0.3) * (sz * 0.5 + tLen)
-      );
+      ctx.moveTo(cx - 2, cy);
+      ctx.lineTo(cx + Math.cos(cAngle) * cLen, cy + Math.sin(cAngle) * cLen);
+      ctx.lineTo(cx + 2, cy);
+      ctx.closePath(); ctx.fill();
+      // Facet highlight
+      ctx.strokeStyle = `hsla(${hue},80%,80%,0.3)`;
+      ctx.lineWidth = 0.5;
       ctx.stroke();
-      // Bioluminescent dots along tendril
-      for (let bi = 0; bi < 3; bi++) {
-        const bt = 0.3 + bi * 0.25;
-        const bx = lerp(Math.cos(ta) * sz * 0.5, Math.cos(ta + 0.3) * (sz * 0.5 + tLen), bt);
-        const by = lerp(Math.sin(ta) * sz * 0.5, Math.sin(ta + 0.3) * (sz * 0.5 + tLen), bt);
-        ctx.fillStyle = `rgba(100,200,255,${0.3 + Math.sin(time * 4 + bi + ti) * 0.15})`;
-        ctx.beginPath(); ctx.arc(bx, by, 1.5, 0, PI2); ctx.fill();
+    }
+    // Prismatic refraction beams
+    if (phase2) {
+      for (let bi = 0; bi < 5; bi++) {
+        const ba = time * 1.5 + bi * PI2 / 5;
+        const bLen = sz * 2;
+        const hue = (bi * 72 + time * 50) % 360;
+        ctx.strokeStyle = `hsla(${hue},90%,60%,${phase3 ? 0.15 : 0.06})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(0, 0);
+        ctx.lineTo(Math.cos(ba) * bLen, Math.sin(ba) * bLen * 0.5);
+        ctx.stroke();
       }
     }
-    // Water drip particles
-    for (let di = 0; di < 4; di++) {
-      const dx = Math.sin(time * 1.5 + di * 2) * sz * 0.6;
-      const dropY = ((time * 20 + di * 7) % 20) - 5;
-      ctx.fillStyle = `rgba(100,180,240,${0.3 - dropY * 0.015})`;
-      ctx.beginPath(); ctx.ellipse(dx, sz * 0.3 + dropY, 1.5, 2, 0, 0, PI2); ctx.fill();
-    }
-
-  } else if (bType === 'sporeblight') {
-    // Mushroom cap growths
-    for (let mi = 0; mi < 5; mi++) {
-      const ma = mi * PI2 / 5 + 0.4;
-      const mx = Math.cos(ma) * sz * 0.5;
-      const my = Math.sin(ma) * sz * 0.5;
-      const capSize = 6 + hash(mi, 1) * 4;
-      // Mushroom stem
-      ctx.fillStyle = flash ? '#ddc' : '#a08860';
-      ctx.fillRect(mx - 1.5, my, 3, capSize * 0.7);
-      // Mushroom cap
-      const capGrad = ctx.createRadialGradient(mx, my - capSize * 0.2, 0, mx, my - capSize * 0.2, capSize);
-      capGrad.addColorStop(0, flash ? '#eed' : '#c090c0');
-      capGrad.addColorStop(0.5, flash ? '#ccb' : '#9060a0');
-      capGrad.addColorStop(1, flash ? '#aa9' : '#603080');
-      ctx.fillStyle = capGrad;
-      ctx.beginPath(); ctx.ellipse(mx, my - capSize * 0.2, capSize, capSize * 0.5, 0, Math.PI, PI2); ctx.fill();
-      // Spots on cap
-      ctx.fillStyle = 'rgba(255,255,200,0.2)';
-      ctx.beginPath(); ctx.arc(mx - 2, my - capSize * 0.3, 1.5, 0, PI2); ctx.fill();
-      ctx.beginPath(); ctx.arc(mx + 2, my - capSize * 0.4, 1, 0, PI2); ctx.fill();
-    }
-    // Toxic spore cloud
-    for (let si = 0; si < 10; si++) {
-      const sa = time * 0.8 + si * PI2 / 10;
-      const sr = sz * 0.8 + Math.sin(time * 2 + si) * 6;
-      const spx = Math.cos(sa) * sr;
-      const spy = Math.sin(sa) * sr;
-      const sporeGlow = ctx.createRadialGradient(spx, spy, 0, spx, spy, 6);
-      sporeGlow.addColorStop(0, flash ? 'rgba(255,255,220,0.25)' : `rgba(180,120,200,${0.18 + Math.sin(time * 3 + si) * 0.06})`);
-      sporeGlow.addColorStop(1, 'rgba(180,120,200,0)');
-      ctx.fillStyle = sporeGlow;
-      ctx.beginPath(); ctx.arc(spx, spy, 6, 0, PI2); ctx.fill();
-      ctx.fillStyle = flash ? 'rgba(255,255,220,0.3)' : `rgba(200,160,220,${0.2 + Math.sin(time * 3 + si) * 0.08})`;
-      ctx.beginPath(); ctx.arc(spx, spy, 2.5 + Math.sin(time + si) * 1, 0, PI2); ctx.fill();
-    }
-
-  } else if (bType === 'prismfang') {
-    // Crystal formations refracting prismatic light
-    for (let ci = 0; ci < 7; ci++) {
-      const ca = ci * PI2 / 7 + time * 0.15;
-      const cDist = sz * 0.4 + Math.sin(time + ci) * 3;
-      const cx = Math.cos(ca) * cDist;
-      const cy = Math.sin(ca) * cDist;
-      const cSize = 8 + hash(ci, 2) * 5;
-      const hue = (time * 30 + ci * 51) % 360;
-
-      // Crystal glow
-      const crystGlow = ctx.createRadialGradient(cx, cy, 0, cx, cy, cSize * 1.5);
-      crystGlow.addColorStop(0, `hsla(${hue},80%,70%,0.3)`);
-      crystGlow.addColorStop(1, `hsla(${hue},80%,70%,0)`);
-      ctx.fillStyle = crystGlow; ctx.fillRect(cx - cSize * 1.5, cy - cSize * 1.5, cSize * 3, cSize * 3);
-
-      // Crystal body (diamond shape)
-      ctx.fillStyle = flash ? 'rgba(255,255,255,0.5)' : `hsla(${hue},70%,60%,0.4)`;
-      ctx.beginPath();
-      ctx.moveTo(cx, cy - cSize);
-      ctx.lineTo(cx + cSize * 0.5, cy);
-      ctx.lineTo(cx, cy + cSize * 0.7);
-      ctx.lineTo(cx - cSize * 0.5, cy);
-      ctx.closePath();
-      ctx.fill();
-      // Crystal facet lines
-      ctx.strokeStyle = `hsla(${hue},60%,80%,0.3)`;
-      ctx.lineWidth = 0.5;
-      ctx.beginPath(); ctx.moveTo(cx, cy - cSize); ctx.lineTo(cx, cy + cSize * 0.7); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(cx - cSize * 0.5, cy); ctx.lineTo(cx + cSize * 0.5, cy); ctx.stroke();
-      // Specular highlight
-      ctx.fillStyle = 'rgba(255,255,255,0.3)';
-      ctx.beginPath(); ctx.arc(cx - 1, cy - cSize * 0.3, 1.5, 0, PI2); ctx.fill();
-    }
-    // Central prismatic light beam
-    if (phase2) {
-      const beamGrad = ctx.createRadialGradient(0, 0, 0, 0, 0, sz * 0.4);
-      beamGrad.addColorStop(0, `hsla(${(time * 60) % 360},80%,80%,0.2)`);
-      beamGrad.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = beamGrad;
-      ctx.beginPath(); ctx.arc(0, 0, sz * 0.4, 0, PI2); ctx.fill();
-    }
-
-  } else if (bType === 'duskwing') {
-    // Shadow wings (massive, animated)
-    const wingSpread = sz * 1.8 + Math.sin(time * 2) * 8;
-    const wingFlap = Math.sin(time * 3) * 0.15;
-
+  } else if (bossType === 'duskwing') {
+    // Massive shadow wings
+    const wingFlap = Math.sin(time * 2) * 0.3;
     for (let ws = -1; ws <= 1; ws += 2) {
       ctx.save();
+      ctx.translate(ws * sz * 0.3, -sz * 0.3);
       ctx.scale(ws, 1);
-
-      // Wing shape
-      const wingGrad = ctx.createLinearGradient(0, 0, wingSpread, 0);
-      wingGrad.addColorStop(0, flash ? 'rgba(200,200,220,0.4)' : 'rgba(30,15,50,0.45)');
-      wingGrad.addColorStop(0.5, flash ? 'rgba(180,180,200,0.3)' : 'rgba(50,25,80,0.35)');
-      wingGrad.addColorStop(1, 'rgba(20,10,40,0)');
+      // Wing membrane
+      const wingGrad = ctx.createLinearGradient(0, 0, sz * 2, 0);
+      wingGrad.addColorStop(0, 'rgba(40,20,60,0.5)');
+      wingGrad.addColorStop(0.5, 'rgba(30,10,50,0.35)');
+      wingGrad.addColorStop(1, 'rgba(20,5,40,0)');
       ctx.fillStyle = wingGrad;
       ctx.beginPath();
-      ctx.moveTo(sz * 0.3, -sz * 0.2);
-      ctx.bezierCurveTo(wingSpread * 0.5, -sz * 1 - wingFlap * 20, wingSpread, -sz * 0.5 - wingFlap * 15, wingSpread * 0.9, 0);
-      ctx.bezierCurveTo(wingSpread * 0.8, sz * 0.4, sz * 0.6, sz * 0.4, sz * 0.2, sz * 0.2);
-      ctx.closePath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(sz * 0.5, -sz * 0.8 + wingFlap * sz, sz * 1.5, -sz * 0.4 + wingFlap * sz * 0.5, sz * 2, 0);
+      ctx.bezierCurveTo(sz * 1.5, sz * 0.4, sz * 0.5, sz * 0.6, 0, sz * 0.3);
       ctx.fill();
-
-      // Wing bone structure
-      ctx.strokeStyle = flash ? 'rgba(180,180,200,0.3)' : 'rgba(80,40,120,0.25)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(sz * 0.3, 0);
-      ctx.quadraticCurveTo(wingSpread * 0.4, -sz * 0.3, wingSpread * 0.8, -sz * 0.2);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(sz * 0.3, 0);
-      ctx.quadraticCurveTo(wingSpread * 0.3, sz * 0.1, wingSpread * 0.6, sz * 0.15);
-      ctx.stroke();
-
-      // Shadow tendrils dripping from wing edges
-      ctx.strokeStyle = flash ? 'rgba(160,160,180,0.2)' : 'rgba(30,15,50,0.3)';
+      // Bone structure
+      ctx.strokeStyle = 'rgba(60,30,80,0.4)';
       ctx.lineWidth = 1.5;
-      for (let ti = 0; ti < 4; ti++) {
-        const tt = 0.3 + ti * 0.17;
-        const tx = wingSpread * tt;
-        const ty = lerp(-sz * 0.6, sz * 0.2, tt) + Math.sin(time * 2 + ti) * 3;
-        const tendrilLen = 8 + Math.sin(time * 1.5 + ti) * 4;
-        ctx.beginPath();
-        ctx.moveTo(tx, ty);
-        ctx.quadraticCurveTo(tx - 2, ty + tendrilLen * 0.6, tx - 1, ty + tendrilLen);
-        ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(sz * 0.8, -sz * 0.5 + wingFlap * sz * 0.5, sz * 1.8, -sz * 0.1); ctx.stroke();
+      for (let bi = 0; bi < 4; bi++) {
+        const t = 0.2 + bi * 0.2;
+        const bx = t * sz * 1.8;
+        const by = -sz * 0.4 * Math.sin(t * PI) + wingFlap * sz * t * 0.3;
+        ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx, by + sz * 0.4); ctx.stroke();
       }
-
       ctx.restore();
     }
-
+    // Shadow particles dripping
+    for (let di = 0; di < 12; di++) {
+      const dx = (hash(di, 90) - 0.5) * sz * 2;
+      const dy = -sz * 0.5 + ((time * 15 + di * 5) % (sz * 2));
+      ctx.fillStyle = `rgba(30,10,50,${0.3 - dy / (sz * 4)})`;
+      ctx.beginPath(); ctx.ellipse(dx, dy, 1.5, 3, 0, 0, PI2); ctx.fill();
+    }
     // Dark flame aura
-    for (let fi = 0; fi < 5; fi++) {
-      const fa = time * 2 + fi * 1.3;
-      const fx = Math.sin(fa) * sz * 0.5;
-      const fy = -sz * 0.3 + Math.cos(fa * 0.7) * sz * 0.3;
-      const fh = 6 + Math.sin(time * 4 + fi) * 3;
-      ctx.fillStyle = flash ? 'rgba(180,180,200,0.15)' : `rgba(60,30,100,${0.2 - fi * 0.03})`;
-      ctx.beginPath();
-      ctx.moveTo(fx - 3, fy);
-      ctx.quadraticCurveTo(fx, fy - fh, fx + 3, fy);
-      ctx.fill();
-    }
+    ctx.globalCompositeOperation = 'multiply';
+    const darkAura = ctx.createRadialGradient(0, 0, sz * 0.5, 0, 0, sz * 2);
+    darkAura.addColorStop(0, 'rgba(40,20,60,0)');
+    darkAura.addColorStop(0.5, `rgba(30,10,50,${phase3 ? 0.15 : 0.05})`);
+    darkAura.addColorStop(1, 'rgba(20,5,40,0)');
+    ctx.fillStyle = darkAura;
+    ctx.fillRect(-sz * 2, -sz * 2, sz * 4, sz * 4);
+    ctx.globalCompositeOperation = 'source-over';
   }
 
-  // === BOSS EYES (intense, phase-dependent glow) ===
-  const eyeGlowCol = phase3 ? '255,40,15' : phase2 ? '255,140,45' : '255,195,95';
-  const eyeSize = phase3 ? 4.5 : 3.5;
-  for (let ei = -1; ei <= 1; ei += 2) {
-    const ex = ei * sz * 0.22;
-    const ey = -sz * 0.32;
-
-    // Multi-layer eye glow
-    const eGlow = ctx.createRadialGradient(ex, ey, 0.5, ex, ey, 14);
-    eGlow.addColorStop(0, `rgba(${eyeGlowCol},0.8)`);
-    eGlow.addColorStop(0.3, `rgba(${eyeGlowCol},0.4)`);
-    eGlow.addColorStop(0.6, `rgba(${eyeGlowCol},0.1)`);
-    eGlow.addColorStop(1, `rgba(${eyeGlowCol},0)`);
-    ctx.fillStyle = eGlow;
-    ctx.fillRect(ex - 14, ey - 14, 28, 28);
-
-    // Eye iris
-    ctx.fillStyle = flash ? '#fff' : `rgb(${eyeGlowCol})`;
-    ctx.beginPath(); ctx.arc(ex, ey, eyeSize, 0, PI2); ctx.fill();
-
-    // Pupil (slit for menacing look)
-    ctx.fillStyle = phase3 ? '#200' : '#320';
-    ctx.beginPath(); ctx.ellipse(ex, ey, eyeSize * 0.15, eyeSize * 0.7, 0, 0, PI2); ctx.fill();
-
-    // Eye highlight
-    ctx.fillStyle = '#fff';
-    ctx.beginPath(); ctx.arc(ex - 1, ey - 1.5, 1.5, 0, PI2); ctx.fill();
-
-    // Phase 3: eye beam (brief flicker)
-    if (phase3 && Math.sin(time * 8 + ei) > 0.9) {
-      ctx.strokeStyle = `rgba(${eyeGlowCol},0.3)`;
-      ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(ex, ey);
-      ctx.lineTo(ex + ei * sz * 0.8, ey + sz * 0.5);
-      ctx.stroke();
-    }
-  }
-
-  // === STUNNED STATE (elaborate spinning stars with dizzy trails) ===
+  // Stunned stars
   if (stunned) {
-    for (let si = 0; si < 5; si++) {
-      const sa = time * 4 + si * PI2 / 5;
-      const sr = sz * 0.7;
-      const stx = Math.cos(sa) * sr;
-      const sty = -sz * 0.5 + Math.sin(sa * 0.5) * 4;
-      // Star glow
-      ctx.fillStyle = `rgba(255,255,100,${0.3 + Math.sin(time * 6 + si) * 0.1})`;
+    for (let si = 0; si < 6; si++) {
+      const sa = time * 3 + si * PI2 / 6;
+      const sr = sz * 0.8;
+      const starX = Math.cos(sa) * sr;
+      const starY = -sz - 8 + Math.sin(sa * 1.5) * 3;
+      ctx.fillStyle = `rgba(255,255,100,${0.5 + Math.sin(time * 5 + si) * 0.2})`;
       ctx.beginPath();
       for (let pi = 0; pi < 5; pi++) {
-        const pa = pi * PI2 / 5 - Math.PI / 2 + time * 3;
-        const pr = pi % 2 === 0 ? 4 : 2;
-        const px = stx + Math.cos(pa) * pr;
-        const py = sty + Math.sin(pa) * pr;
-        if (pi === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        const a = pi * PI2 / 5 - PI / 2 + time * 2;
+        const r1 = 3, r2 = 1.5;
+        ctx.lineTo(starX + Math.cos(a) * r1, starY + Math.sin(a) * r1);
+        ctx.lineTo(starX + Math.cos(a + PI2 / 10) * r2, starY + Math.sin(a + PI2 / 10) * r2);
       }
-      ctx.closePath();
-      ctx.fill();
-      // Trail
-      for (let ti = 1; ti <= 3; ti++) {
-        const ta = sa - ti * 0.4;
-        ctx.fillStyle = `rgba(255,255,100,${0.1 / ti})`;
-        ctx.beginPath(); ctx.arc(Math.cos(ta) * sr, sty, 2, 0, PI2); ctx.fill();
-      }
+      ctx.closePath(); ctx.fill();
     }
   }
 
-  // === CINEMATIC HEALTH BAR ===
-  if (hpRatio < 1) {
-    const barW = 120;
-    const barH = 10;
-    const barX = -barW / 2;
-    const barY = -sz - 30;
+  // Flash damage
+  if (flash) {
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.fillStyle = 'rgba(255,255,255,0.35)';
+    ctx.beginPath(); ctx.ellipse(0, 0, sz * 1.1, sz * 1.3, 0, 0, PI2); ctx.fill();
+    ctx.globalCompositeOperation = 'source-over';
+  }
 
-    // Bar shadow
-    ctx.fillStyle = 'rgba(0,0,0,0.4)';
-    ctx.fillRect(barX + 2, barY + 2, barW + 2, barH + 4);
+  // ==========================================
+  // 4. CINEMATIC HEALTH BAR
+  // ==========================================
+  const barW = Math.min(canvas.width * 0.6, 300);
+  const barH = 14;
+  const barX = -barW / 2;
+  const barY = sz + 25;
 
-    // Decorative frame (multi-layer)
-    ctx.fillStyle = '#1a1008';
-    ctx.fillRect(barX - 3, barY - 3, barW + 6, barH + 6);
-    ctx.fillStyle = '#3a2818';
-    ctx.fillRect(barX - 2, barY - 2, barW + 4, barH + 4);
-    ctx.fillStyle = '#0a0a0a';
-    ctx.fillRect(barX, barY, barW, barH);
+  // Shadow
+  ctx.fillStyle = 'rgba(0,0,0,0.5)';
+  ctx.fillRect(barX + 2, barY + 2, barW, barH + 4);
 
-    // HP fill gradient
-    const fillW = barW * hpRatio;
-    const hpGrad = ctx.createLinearGradient(barX, barY, barX, barY + barH);
-    if (phase3) {
-      hpGrad.addColorStop(0, '#ff6040'); hpGrad.addColorStop(0.5, '#cc3020'); hpGrad.addColorStop(1, '#aa2010');
-    } else if (phase2) {
-      hpGrad.addColorStop(0, '#ffcc40'); hpGrad.addColorStop(0.5, '#ddaa20'); hpGrad.addColorStop(1, '#bb8810');
-    } else {
-      hpGrad.addColorStop(0, '#80ee50'); hpGrad.addColorStop(0.5, '#50cc30'); hpGrad.addColorStop(1, '#30aa15');
-    }
-    ctx.fillStyle = hpGrad;
-    ctx.fillRect(barX, barY, fillW, barH);
+  // Outer frame (dark)
+  ctx.fillStyle = '#1a0a05';
+  ctx.fillRect(barX - 3, barY - 3, barW + 6, barH + 10);
 
-    // Animated shine sweep
-    const shineX = barX + ((time * 40) % (barW + 20)) - 10;
-    ctx.fillStyle = 'rgba(255,255,255,0.2)';
-    ctx.fillRect(clamp(shineX, barX, barX + fillW - 5), barY, 5, barH * 0.4);
+  // Inner gold border
+  const goldGrad = ctx.createLinearGradient(barX, barY, barX, barY + barH);
+  goldGrad.addColorStop(0, '#c8a040');
+  goldGrad.addColorStop(0.5, '#8a6020');
+  goldGrad.addColorStop(1, '#c8a040');
+  ctx.fillStyle = goldGrad;
+  ctx.fillRect(barX - 1, barY - 1, barW + 2, barH + 6);
 
-    // Phase markers (ticks at 50% and 25%)
-    ctx.fillStyle = 'rgba(255,255,255,0.15)';
-    ctx.fillRect(barX + barW * 0.5, barY, 1, barH);
-    ctx.fillRect(barX + barW * 0.25, barY, 1, barH);
+  // Background
+  ctx.fillStyle = '#0a0505';
+  ctx.fillRect(barX, barY, barW, barH);
 
-    // Top bevel
-    ctx.fillStyle = 'rgba(255,255,255,0.1)';
-    ctx.fillRect(barX, barY, fillW, 1);
+  // Fill
+  const fillW = barW * hpRatio;
+  const fillGrad = ctx.createLinearGradient(barX, barY, barX, barY + barH);
+  if (phase3) {
+    fillGrad.addColorStop(0, `rgb(${clamp(ocR + 60, 0, 255)},${clamp(ocG - 20, 0, 255)},${clamp(ocB - 20, 0, 255)})`);
+    fillGrad.addColorStop(0.5, `rgb(${ocR},${clamp(ocG - 40, 0, 255)},${clamp(ocB - 30, 0, 255)})`);
+    fillGrad.addColorStop(1, `rgb(${clamp(ocR - 30, 0, 255)},${clamp(ocG - 60, 0, 255)},${clamp(ocB - 40, 0, 255)})`);
+  } else if (phase2) {
+    fillGrad.addColorStop(0, `rgb(${clamp(ocR + 40, 0, 255)},${clamp(ocG + 20, 0, 255)},${clamp(ocB + 10, 0, 255)})`);
+    fillGrad.addColorStop(0.5, `rgb(${ocR},${ocG},${ocB})`);
+    fillGrad.addColorStop(1, `rgb(${clamp(ocR - 20, 0, 255)},${clamp(ocG - 15, 0, 255)},${clamp(ocB - 10, 0, 255)})`);
+  } else {
+    fillGrad.addColorStop(0, `rgb(${clamp(ocR + 50, 0, 255)},${clamp(ocG + 40, 0, 255)},${clamp(ocB + 30, 0, 255)})`);
+    fillGrad.addColorStop(0.5, `rgb(${ocR},${ocG},${ocB})`);
+    fillGrad.addColorStop(1, `rgb(${clamp(ocR - 30, 0, 255)},${clamp(ocG - 25, 0, 255)},${clamp(ocB - 15, 0, 255)})`);
+  }
+  ctx.fillStyle = fillGrad;
+  ctx.fillRect(barX, barY, fillW, barH);
 
-    // Corner decorations (small spikes)
-    ctx.fillStyle = '#3a2818';
-    for (const [cx, cy] of [[barX - 3, barY - 3], [barX + barW + 3, barY - 3], [barX - 3, barY + barH + 3], [barX + barW + 3, barY + barH + 3]]) {
-      ctx.beginPath();
-      ctx.moveTo(cx, cy - 3);
-      ctx.lineTo(cx + 2, cy);
-      ctx.lineTo(cx, cy + 3);
-      ctx.lineTo(cx - 2, cy);
-      ctx.closePath();
-      ctx.fill();
-    }
+  // Shine sweep
+  const shineX = barX + ((time * 40) % (barW + 20)) - 10;
+  const shineGrad = ctx.createLinearGradient(shineX - 5, 0, shineX + 5, 0);
+  shineGrad.addColorStop(0, 'rgba(255,255,255,0)');
+  shineGrad.addColorStop(0.5, 'rgba(255,255,255,0.18)');
+  shineGrad.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = shineGrad;
+  ctx.fillRect(barX, barY, fillW, barH);
 
-    // Boss name
-    ctx.fillStyle = 'rgba(0,0,0,0.5)';
-    ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
-    ctx.fillText(b.name || 'BOSS', 1, barY - 6);
-    ctx.fillStyle = phase3 ? '#ff8866' : phase2 ? '#ffcc88' : '#eeddcc';
-    ctx.fillText(b.name || 'BOSS', 0, barY - 7);
+  // Phase markers (diamonds at 50% and 25%)
+  for (const pm of [0.5, 0.25]) {
+    const pmx = barX + barW * pm;
+    ctx.fillStyle = '#c8a040';
+    ctx.beginPath();
+    ctx.moveTo(pmx, barY - 4); ctx.lineTo(pmx + 3, barY + barH / 2 + 1);
+    ctx.lineTo(pmx, barY + barH + 5); ctx.lineTo(pmx - 3, barY + barH / 2 + 1);
+    ctx.closePath(); ctx.fill();
+  }
+
+  // Boss name
+  ctx.fillStyle = `rgb(${ocR},${ocG},${ocB})`;
+  ctx.font = 'bold 10px monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText((b.name || 'BOSS').toUpperCase(), 0, barY - 6);
+  // Name shadow
+  ctx.fillStyle = 'rgba(0,0,0,0.5)';
+  ctx.fillText((b.name || 'BOSS').toUpperCase(), 1, barY - 5);
+  // Re-draw over shadow
+  ctx.fillStyle = `rgb(${ocR},${ocG},${ocB})`;
+  ctx.fillText((b.name || 'BOSS').toUpperCase(), 0, barY - 6);
+
+  // Corner spikes on health bar
+  for (let cs = -1; cs <= 1; cs += 2) {
+    const csx = cs === -1 ? barX - 3 : barX + barW + 3;
+    ctx.fillStyle = '#c8a040';
+    ctx.beginPath();
+    ctx.moveTo(csx, barY - 3); ctx.lineTo(csx + cs * 5, barY + barH / 2 + 1);
+    ctx.lineTo(csx, barY + barH + 5); ctx.closePath(); ctx.fill();
+  }
+
+  // Enraged border pulse
+  if (phase3) {
+    const pulseAlpha = 0.2 + Math.sin(time * 6) * 0.1;
+    ctx.strokeStyle = `rgba(255,40,20,${pulseAlpha})`;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(barX - 4, barY - 4, barW + 8, barH + 12);
   }
 
   ctx.restore();
