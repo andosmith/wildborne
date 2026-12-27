@@ -39,6 +39,15 @@ function lerp(a, b, t) { return a + (b - a) * t; }
 function hash(x, y) { let h = (x * 374761393 + y * 668265263) | 0; h = ((h ^ (h >> 13)) * 1274126177) | 0; return ((h ^ (h >> 16)) >>> 0); }
 function noiseAt(x, y) { const h = hash(x, y); return (h & 0xffff) / 65536; }
 function hashf(x, y) { return (hash(x, y) & 0xffff) / 65536; }
+function hexRGB(hex) {
+  if (!hex || typeof hex !== 'string') return [128, 128, 128];
+  hex = hex.replace('#', '');
+  if (hex.length === 3) hex = hex[0]+hex[0]+hex[1]+hex[1]+hex[2]+hex[2];
+  const r = parseInt(hex.substring(0, 2), 16);
+  const g = parseInt(hex.substring(2, 4), 16);
+  const b = parseInt(hex.substring(4, 6), 16);
+  return [isNaN(r) ? 128 : r, isNaN(g) ? 128 : g, isNaN(b) ? 128 : b];
+}
 
 // ============================================================
 // TILE THEMES
@@ -6336,14 +6345,15 @@ function renderTiles() {
       ctx.fillStyle = 'rgba(0,0,0,0.25)';
       ctx.beginPath(); ctx.ellipse(sx + 1, sy + 10, 14, 5, 0, 0, PI2); ctx.fill();
 
-      const tiers = [[14, 4, '#3a3a3a'], [11, 5, '#4a4a4a'], [8, 4, '#555']];
+      const tiers = [[14, 4, '#3a3a3a'], [11, 5, '#4a4a4a'], [8, 4, '#555555']];
       let tierY = sy + 6;
       for (const [tw, th2, col] of tiers) {
+        const [cR,cG,cB] = hexRGB(col);
         const tg3 = ctx.createLinearGradient(sx - tw, tierY, sx + tw, tierY);
-        tg3.addColorStop(0, col); tg3.addColorStop(0.5, `rgb(${parseInt(col.slice(1, 3), 16) + 20},${parseInt(col.slice(3, 5), 16) + 20},${parseInt(col.slice(5, 7), 16) + 20})`); tg3.addColorStop(1, col);
+        tg3.addColorStop(0, col); tg3.addColorStop(0.5, `rgb(${cR+20},${cG+20},${cB+20})`); tg3.addColorStop(1, col);
         ctx.fillStyle = tg3;
         ctx.fillRect(sx - tw, tierY - th2, tw * 2, th2);
-        ctx.fillStyle = `rgb(${parseInt(col.slice(1, 3), 16) + 15},${parseInt(col.slice(3, 5), 16) + 15},${parseInt(col.slice(5, 7), 16) + 15})`;
+        ctx.fillStyle = `rgb(${cR+15},${cG+15},${cB+15})`;
         ctx.fillRect(sx - tw, tierY - th2, tw * 2, 2);
         tierY -= th2;
       }
@@ -6402,11 +6412,12 @@ function renderTiles() {
     ctx.fillStyle = 'rgba(0,0,0,0.3)';
     ctx.beginPath(); ctx.ellipse(ox + 2, oy + 12, 18, 7, 0, 0, PI2); ctx.fill();
 
-    const altarTiers = [[18, 5, '#333'], [15, 5, '#3e3e3e'], [12, 5, '#4a4a4a'], [9, 4, '#555']];
+    const altarTiers = [[18, 5, '#333333'], [15, 5, '#3e3e3e'], [12, 5, '#4a4a4a'], [9, 4, '#555555']];
     let altY = oy + 8;
     for (const [aw, ah, ac] of altarTiers) {
+      const [aR,aG,aB] = hexRGB(ac);
       const atg = ctx.createLinearGradient(ox - aw, altY, ox + aw, altY);
-      atg.addColorStop(0, ac); atg.addColorStop(0.5, `rgb(${parseInt(ac.slice(1, 3), 16) + 25},${parseInt(ac.slice(3, 5), 16) + 25},${parseInt(ac.slice(5, 7), 16) + 25})`); atg.addColorStop(1, ac);
+      atg.addColorStop(0, ac); atg.addColorStop(0.5, `rgb(${aR+25},${aG+25},${aB+25})`); atg.addColorStop(1, ac);
       ctx.fillStyle = atg;
       ctx.fillRect(ox - aw, altY - ah, aw * 2, ah);
       ctx.fillStyle = `rgba(255,255,255,0.08)`;
@@ -14090,12 +14101,8 @@ function renderVictory(dt) {
     ctx.translate(confettiX, confettiY);
     ctx.rotate(confettiRot);
     ctx.scale(1, twist); // Twist effect
-    ctx.fillStyle = color.replace(')', `,${alpha})`).replace('rgb', 'rgba').replace('##', '#');
-    // Approximate RGBA from hex
-    const cr = parseInt(color.slice(1, 3), 16);
-    const cg = parseInt(color.slice(3, 5), 16);
-    const cb = parseInt(color.slice(5, 7), 16);
-    ctx.fillStyle = `rgba(${cr},${cg},${cb},${alpha})`;
+    const [cr,cg2,cb] = hexRGB(color);
+    ctx.fillStyle = `rgba(${cr},${cg2},${cb},${alpha})`;
     ctx.fillRect(-confettiW / 2, -confettiH / 2, confettiW, confettiH);
     // Highlight stripe on ribbon
     ctx.fillStyle = `rgba(255,255,255,${alpha * 0.3})`;
