@@ -6,6 +6,10 @@ const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
 const TILE = 32;
 const PI2 = Math.PI * 2;
+const WALL_HEIGHT = 32;
+const SHADOW_LEN = 20;
+const LIGHT_DIR_X = 0.45;
+const LIGHT_DIR_Y = 0.65;
 
 function resize() {
   canvas.width = window.innerWidth;
@@ -2421,6 +2425,19 @@ function renderDecoration(d) {
   ctx.save();
   ctx.translate(sx, sy);
 
+  // Universal cast shadow for all decorations
+  {
+    const shR = sz * 0.5;
+    const shOffX = LIGHT_DIR_X * sz * 0.4;
+    const shOffY = LIGHT_DIR_Y * sz * 0.3;
+    const shGrad = ctx.createRadialGradient(shOffX, shOffY + 4, 0, shOffX, shOffY + 4, shR);
+    shGrad.addColorStop(0, 'rgba(0,0,0,0.18)');
+    shGrad.addColorStop(0.6, 'rgba(0,0,0,0.08)');
+    shGrad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = shGrad;
+    ctx.beginPath(); ctx.ellipse(shOffX, shOffY + 4, shR, shR * 0.35, 0.15, 0, PI2); ctx.fill();
+  }
+
   switch (d.type) {
     case 'tree': {
       const trunkH = sz * 1.6;
@@ -3534,7 +3551,7 @@ function updateAmbient(dt) {
   const windX = Math.cos(_windAngle) * _windStrength;
   const windY = Math.sin(_windAngle) * _windStrength * 0.3;
 
-  _fogDensity = th === 'shadow' ? 0.85 : th === 'mushroom' ? 0.65 : th === 'underwater' ? 0.75 : th === 'crystal' ? 0.45 : 0.3;
+  _fogDensity = th === 'shadow' ? 1.2 : th === 'mushroom' ? 0.9 : th === 'underwater' ? 1.0 : th === 'crystal' ? 0.7 : 0.55;
   if (_weatherRain) _fogDensity += 0.25;
 
   const ambLights = {
@@ -3873,7 +3890,7 @@ function renderTiles() {
       const tileCX = x * TILE + TILE * 0.5;
       const tileCY = y * TILE + TILE * 0.5;
       const distFromCam = Math.sqrt((tileCX - camCX) ** 2 + (tileCY - camCY) ** 2);
-      const hazeFactor = Math.min(distFromCam / 800, 0.15);
+      const hazeFactor = Math.min(distFromCam / 500, 0.35);
 
       // ========== WATER TILES ==========
       if (tile === 2) {
@@ -4498,25 +4515,48 @@ function renderTiles() {
         baseB = checker ? gndB : gnd2B;
       }
 
-      // Terrain normal-map simulation
-      const vary = (n - 0.5) * 14;
+      // Terrain normal-map simulation with elevation
+      const vary = (n - 0.5) * 22;
       const nLeft = noiseAt(x - 1, y), nRight = noiseAt(x + 1, y);
       const nUp = noiseAt(x, y - 1), nDown = noiseAt(x, y + 1);
       const nDx = (nRight - nLeft) * 0.5;
       const nDy = (nDown - nUp) * 0.5;
-      const normalLight = clamp(0.5 + nDx * LIGHT_DIR_X * 16 + nDy * LIGHT_DIR_Y * 16, 0.25, 1.0) * globalLight;
-      const litR = clamp((baseR + vary) * normalLight, 0, 255) | 0;
-      const litG = clamp((baseG + vary) * normalLight, 0, 255) | 0;
-      const litB = clamp((baseB + vary) * normalLight, 0, 255) | 0;
+      const normalLight = clamp(0.5 + nDx * LIGHT_DIR_X * 28 + nDy * LIGHT_DIR_Y * 28, 0.15, 1.0) * globalLight;
+      const elevation = (n + noiseAt(x * 2, y * 2) * 0.5) * 0.67;
+      const elevBright = clamp(elevation * 18 - 4, -8, 12);
+      const litR = clamp((baseR + vary + elevBright) * normalLight, 0, 255) | 0;
+      const litG = clamp((baseG + vary + elevBright) * normalLight, 0, 255) | 0;
+      const litB = clamp((baseB + vary + elevBright) * normalLight, 0, 255) | 0;
       ctx.fillStyle = `rgb(${litR},${litG},${litB})`;
       ctx.fillRect(sx, sy, TILE + 1, TILE + 1);
+      // Elevation highlight edge (pseudo-3D terrain ridge)
+      if (nDy < -0.08) {
+        const ridgeAlpha = clamp(-nDy * 2.5, 0, 0.18);
+        ctx.fillStyle = `rgba(255,255,230,${ridgeAlpha})`;
+        ctx.fillRect(sx, sy, TILE, 2);
+      }
+      if (nDy > 0.08) {
+        const valleyAlpha = clamp(nDy * 2, 0, 0.14);
+        ctx.fillStyle = `rgba(0,0,0,${valleyAlpha})`;
+        ctx.fillRect(sx, sy + TILE - 2, TILE, 2);
+      }
+      if (nDx < -0.08) {
+        const edgeAlpha = clamp(-nDx * 2, 0, 0.12);
+        ctx.fillStyle = `rgba(255,255,230,${edgeAlpha})`;
+        ctx.fillRect(sx, sy, 2, TILE);
+      }
+      if (nDx > 0.08) {
+        const edgeAlpha = clamp(nDx * 2, 0, 0.1);
+        ctx.fillStyle = `rgba(0,0,0,${edgeAlpha})`;
+        ctx.fillRect(sx + TILE - 2, sy, 2, TILE);
+      }
 
       // Micro-texture noise overlay (3 layers)
       for (let bn = 0; bn < 3; bn++) {
         const bx = sx + (hashf(x * (41 + bn * 7), y * (43 + bn * 11)) % TILE);
         const by = sy + (hashf(x * (47 + bn * 11), y * (53 + bn * 7)) % TILE);
         const bumpN = noiseAt(x * 3 + bn, y * 3 + bn);
-        const bumpAlpha = bumpN > 0.5 ? (bumpN - 0.5) * 0.09 : 0;
+        const bumpAlpha = bumpN > 0.5 ? (bumpN - 0.5) * 0.16 : 0;
         if (bumpAlpha > 0.01) {
           ctx.fillStyle = `rgba(255,255,220,${bumpAlpha})`;
           ctx.beginPath(); ctx.arc(bx, by, 2 + bn, 0, PI2); ctx.fill();
@@ -5847,22 +5887,22 @@ function renderTiles() {
       const shadowOffX = Math.floor(LIGHT_DIR_X * WALL_HEIGHT * 0.6);
       const shadowOffY = Math.floor(LIGHT_DIR_Y * WALL_HEIGHT * 0.6);
       if (showFront) {
-        for (let ss = 0; ss < 4; ss++) {
-          ctx.fillStyle = `rgba(0,0,0,${0.13 - ss * 0.025})`;
+        for (let ss = 0; ss < 6; ss++) {
+          ctx.fillStyle = `rgba(0,0,0,${0.28 - ss * 0.04})`;
           ctx.fillRect(sx + shadowOffX - ss, sy + TILE + ss, TILE + ss * 2, shadowOffY - ss * 2);
         }
       }
       if (showRight) {
-        ctx.fillStyle = 'rgba(0,0,0,0.1)';
+        ctx.fillStyle = 'rgba(0,0,0,0.2)';
         ctx.fillRect(sx + TILE, sy + 2, shadowOffX, TILE - 2);
       }
 
       // ===== FRONT FACE =====
       if (showFront) {
         const faceGrad = ctx.createLinearGradient(sx, sy, sx, sy + TILE);
-        faceGrad.addColorStop(0, `rgb(${clamp(wr + 10, 0, 255)},${clamp(wg + 10, 0, 255)},${clamp(wb + 10, 0, 255)})`);
+        faceGrad.addColorStop(0, `rgb(${clamp(wr + 30, 0, 255)},${clamp(wg + 30, 0, 255)},${clamp(wb + 30, 0, 255)})`);
         faceGrad.addColorStop(0.3, `rgb(${wr},${wg},${wb})`);
-        faceGrad.addColorStop(0.8, `rgb(${clamp(wr - 15, 0, 255)},${clamp(wg - 15, 0, 255)},${clamp(wb - 15, 0, 255)})`);
+        faceGrad.addColorStop(0.8, `rgb(${clamp(wr - 35, 0, 255)},${clamp(wg - 35, 0, 255)},${clamp(wb - 35, 0, 255)})`);
         faceGrad.addColorStop(1, `rgb(${clamp(wr - 38, 0, 255)},${clamp(wg - 38, 0, 255)},${clamp(wb - 38, 0, 255)})`);
         ctx.fillStyle = faceGrad;
         ctx.fillRect(sx, sy, TILE, TILE);
@@ -6050,8 +6090,8 @@ function renderTiles() {
         const rTopY = showFront ? sy - WALL_HEIGHT : sy;
         const rH = showFront ? TILE + WALL_HEIGHT : TILE;
         const rightGrad = ctx.createLinearGradient(sx + TILE, sy, sx + TILE + rightW, sy);
-        rightGrad.addColorStop(0, `rgb(${clamp(wr - 18, 0, 255)},${clamp(wg - 18, 0, 255)},${clamp(wb - 18, 0, 255)})`);
-        rightGrad.addColorStop(1, `rgb(${clamp(wr - 42, 0, 255)},${clamp(wg - 42, 0, 255)},${clamp(wb - 42, 0, 255)})`);
+        rightGrad.addColorStop(0, `rgb(${clamp(wr - 30, 0, 255)},${clamp(wg - 30, 0, 255)},${clamp(wb - 30, 0, 255)})`);
+        rightGrad.addColorStop(1, `rgb(${clamp(wr - 65, 0, 255)},${clamp(wg - 65, 0, 255)},${clamp(wb - 65, 0, 255)})`);
         ctx.fillStyle = rightGrad;
         ctx.fillRect(sx + TILE, rTopY, rightW, rH);
         const rBrickRows = Math.ceil(rH / (TILE / 3));
@@ -6073,27 +6113,27 @@ function renderTiles() {
         const lTopY = showFront ? sy - WALL_HEIGHT : sy;
         const lH = showFront ? TILE + WALL_HEIGHT : TILE;
         const leftGrad = ctx.createLinearGradient(sx, sy, sx - leftW, sy);
-        leftGrad.addColorStop(0, `rgb(${clamp(wr - 10, 0, 255)},${clamp(wg - 10, 0, 255)},${clamp(wb - 10, 0, 255)})`);
-        leftGrad.addColorStop(1, `rgb(${clamp(wr - 30, 0, 255)},${clamp(wg - 30, 0, 255)},${clamp(wb - 30, 0, 255)})`);
+        leftGrad.addColorStop(0, `rgb(${clamp(wr - 20, 0, 255)},${clamp(wg - 20, 0, 255)},${clamp(wb - 20, 0, 255)})`);
+        leftGrad.addColorStop(1, `rgb(${clamp(wr - 50, 0, 255)},${clamp(wg - 50, 0, 255)},${clamp(wb - 50, 0, 255)})`);
         ctx.fillStyle = leftGrad;
         ctx.fillRect(sx - leftW, lTopY, leftW, lH);
       }
 
       // ===== CORNER BEVEL HIGHLIGHTS =====
       if (showFront) {
-        ctx.fillStyle = 'rgba(255,255,255,0.1)';
+        ctx.fillStyle = 'rgba(255,255,255,0.25)';
         ctx.beginPath();
         ctx.moveTo(sx, sy - WALL_HEIGHT);
-        ctx.lineTo(sx + 4, sy - WALL_HEIGHT + 2);
-        ctx.lineTo(sx, sy - WALL_HEIGHT + 4);
+        ctx.lineTo(sx + 6, sy - WALL_HEIGHT + 3);
+        ctx.lineTo(sx, sy - WALL_HEIGHT + 6);
         ctx.closePath(); ctx.fill();
         ctx.beginPath();
         ctx.moveTo(sx + TILE, sy - WALL_HEIGHT);
-        ctx.lineTo(sx + TILE - 4, sy - WALL_HEIGHT + 2);
-        ctx.lineTo(sx + TILE, sy - WALL_HEIGHT + 4);
+        ctx.lineTo(sx + TILE - 6, sy - WALL_HEIGHT + 3);
+        ctx.lineTo(sx + TILE, sy - WALL_HEIGHT + 6);
         ctx.closePath(); ctx.fill();
-        ctx.fillStyle = 'rgba(0,0,0,0.08)';
-        ctx.fillRect(sx, sy + TILE - 1, TILE, 1);
+        ctx.fillStyle = 'rgba(0,0,0,0.18)';
+        ctx.fillRect(sx, sy + TILE - 2, TILE, 2);
       }
 
       // ===== TOP FACE =====
@@ -7477,16 +7517,16 @@ function renderPostFX() {
     const fc = fogColors[th] || [80, 100, 70];
     const grad = ctx.createRadialGradient(px, py, h * 0.3, px, py, h * 0.9);
     grad.addColorStop(0, 'rgba(0,0,0,0)');
-    grad.addColorStop(0.5, `rgba(${fc[0]},${fc[1]},${fc[2]},${0.06 * _fogDensity})`);
-    grad.addColorStop(0.8, `rgba(${fc[0]},${fc[1]},${fc[2]},${0.15 * _fogDensity})`);
-    grad.addColorStop(1, `rgba(${fc[0]},${fc[1]},${fc[2]},${0.25 * _fogDensity})`);
+    grad.addColorStop(0.5, `rgba(${fc[0]},${fc[1]},${fc[2]},${0.1 * _fogDensity})`);
+    grad.addColorStop(0.8, `rgba(${fc[0]},${fc[1]},${fc[2]},${0.25 * _fogDensity})`);
+    grad.addColorStop(1, `rgba(${fc[0]},${fc[1]},${fc[2]},${0.4 * _fogDensity})`);
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, w, h);
   }
 
   // --- Pass 2: Atmospheric Rayleigh scattering ---
   {
-    const scatterAlpha = th === 'underwater' ? 0.06 : th === 'shadow' ? 0.04 : 0.02;
+    const scatterAlpha = th === 'underwater' ? 0.1 : th === 'shadow' ? 0.07 : 0.04;
     const grad = ctx.createLinearGradient(0, 0, 0, h);
     grad.addColorStop(0, `rgba(100,140,200,${scatterAlpha})`);
     grad.addColorStop(0.5, 'rgba(100,140,200,0)');
@@ -7499,9 +7539,9 @@ function renderPostFX() {
   {
     const grad = ctx.createRadialGradient(cx, cy, h * 0.35, cx, cy, h * 0.85);
     grad.addColorStop(0, 'rgba(0,0,0,0)');
-    grad.addColorStop(0.6, 'rgba(0,0,0,0)');
-    grad.addColorStop(0.85, 'rgba(0,0,0,0.12)');
-    grad.addColorStop(1, 'rgba(0,0,0,0.3)');
+    grad.addColorStop(0.5, 'rgba(0,0,0,0)');
+    grad.addColorStop(0.75, 'rgba(0,0,0,0.2)');
+    grad.addColorStop(1, 'rgba(0,0,0,0.5)');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, w, h);
   }
@@ -7510,8 +7550,8 @@ function renderPostFX() {
   {
     const corners = [[0, 0], [w, 0], [0, h], [w, h]];
     for (const [cx2, cy2] of corners) {
-      const g = ctx.createRadialGradient(cx2, cy2, 0, cx2, cy2, h * 0.4);
-      g.addColorStop(0, 'rgba(0,0,0,0.08)');
+      const g = ctx.createRadialGradient(cx2, cy2, 0, cx2, cy2, h * 0.5);
+      g.addColorStop(0, 'rgba(0,0,0,0.18)');
       g.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = g;
       ctx.fillRect(cx2 - h * 0.4, cy2 - h * 0.4, h * 0.8, h * 0.8);
@@ -7527,7 +7567,7 @@ function renderPostFX() {
       const angle = (r / 12) * PI2 + Math.sin(time * 0.15 + r) * 0.1;
       const len = h * 1.3;
       const rayW = 15 + Math.sin(time * 0.3 + r * 2) * 8;
-      const rayAlpha = 0.012 + Math.sin(time * 0.2 + r * 1.5) * 0.006;
+      const rayAlpha = 0.025 + Math.sin(time * 0.2 + r * 1.5) * 0.012;
       ctx.save();
       ctx.translate(sunX, sunY);
       ctx.rotate(angle);
@@ -7732,7 +7772,7 @@ function renderPostFX() {
 
   // --- Pass 17: Edge depth-of-field ---
   {
-    const dofAlpha = 0.008;
+    const dofAlpha = 0.025;
     ctx.globalAlpha = dofAlpha;
     ctx.drawImage(canvas, -1, -1, w + 2, h + 2);
     ctx.drawImage(canvas, 1, 1, w - 2, h - 2);
@@ -7741,11 +7781,18 @@ function renderPostFX() {
 
   // --- Pass 18: Screen-space ambient occlusion ---
   {
-    ctx.fillStyle = 'rgba(0,0,0,0.01)';
-    ctx.fillRect(0, 0, w, 2);
-    ctx.fillRect(0, 0, 2, h);
-    ctx.fillRect(w - 2, 0, 2, h);
-    ctx.fillRect(0, h - 2, w, 2);
+    const edgeG1 = ctx.createLinearGradient(0, 0, 0, 8);
+    edgeG1.addColorStop(0, 'rgba(0,0,0,0.06)'); edgeG1.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = edgeG1; ctx.fillRect(0, 0, w, 8);
+    const edgeG2 = ctx.createLinearGradient(0, 0, 8, 0);
+    edgeG2.addColorStop(0, 'rgba(0,0,0,0.04)'); edgeG2.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = edgeG2; ctx.fillRect(0, 0, 8, h);
+    const edgeG3 = ctx.createLinearGradient(w, 0, w - 8, 0);
+    edgeG3.addColorStop(0, 'rgba(0,0,0,0.04)'); edgeG3.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = edgeG3; ctx.fillRect(w - 8, 0, 8, h);
+    const edgeG4 = ctx.createLinearGradient(0, h, 0, h - 8);
+    edgeG4.addColorStop(0, 'rgba(0,0,0,0.06)'); edgeG4.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = edgeG4; ctx.fillRect(0, h - 8, w, 8);
   }
 
   // --- Pass 19: Tone mapping with per-theme curves ---
